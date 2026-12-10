@@ -120,3 +120,5 @@
   .app-frame { min-height: 100vh; display: grid; grid-template-columns: var(--sidebar-width) minmax(0, 1fr); }
   .app-main { min-width: 0; }
 }
+
+#lovable-badge { display: none !important; }
