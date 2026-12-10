@@ -64,3 +64,10 @@ Scripts: `bun run typecheck`, `bun run lint`, `bun run build`, `bun run test`. A
 ## Ajuste da galeria de detalhes (10/12/2026)
 - Inspeção em tela móvel mostrou quatro botões que eram apenas recortes de uma mesma imagem e davam aparência de galeria com itens inexistentes. O componente comum foi simplificado para uma só prévia responsiva, inteira e enquadrada.
 - A alteração é compartilhada por REC-01 a REC-40; nenhuma página de recurso independente foi criada e nenhum texto clínico ou material foi alterado.
+
+
+## Pré-visualizações substituídas pelos PDFs corrigidos (10/12/2026)
+- Atualizei as miniaturas dos nove recursos com revisão aprovada: REC-02, REC-03, REC-04, REC-07, REC-10, REC-11, REC-12, REC-15 e REC-26.
+- Cada miniatura WebP foi composta com recortes reais da primeira página do PDF aprovado correspondente, em quadros harmonizados pela cor oficial da frente. Nenhuma arte, instrução ou dado terapêutico foi criado ou reescrito.
+- O caminho comum `/interface-art/resources/{id}.webp` continua alimentando os cards do catálogo e a imagem principal do detalhe; a substituição atualiza ambas as superfícies para esses nove IDs.
+- Os outros 31 recursos mantêm as miniaturas aprovadas existentes. Os PDFs e guias completos permaneceram fora dos assets públicos; somente WebPs reduzidos foram adicionados.
