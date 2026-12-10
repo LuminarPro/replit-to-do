@@ -74,7 +74,7 @@ Scripts: `bun run typecheck`, `bun run lint`, `bun run build`, `bun run test`. A
 
 
 ## Cache das prévias visuais (10/12/2026)
-- O endereço compartilhado das miniaturas inclui a versão `v=miniaturas-20261210`, evitando que o navegador mantenha arquivos anteriores com o mesmo nome após a sincronização.
+- O endereço compartilhado das miniaturas inclui a versão `v=miniaturas-20261210-r2`, evitando que o navegador mantenha arquivos anteriores com o mesmo nome após a sincronização.
 
 
 - Refinamento visual do REC-10: as quatro ilustrações e seus textos aprovados foram reorganizados em quadros maiores para leitura melhor nas miniaturas e no detalhe; o texto foi transcrito sem alteração a partir do PDF oficial.
