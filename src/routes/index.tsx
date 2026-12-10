@@ -156,6 +156,7 @@ function HomePage() {
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
             {situations.map((situation) => {
               const artwork = situationArtwork[situation.id];
+              if (!artwork) return null;
               return (
                 <Link
                   key={situation.id}

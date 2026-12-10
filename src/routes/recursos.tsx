@@ -36,13 +36,13 @@ const previewViews = [
 
 export const Route = createFileRoute("/recursos")({
   validateSearch: (search: Record<string, unknown>): ResourceSearch => ({
-    ...(typeof search.frente === "string" ? { frente: search.frente } : {}),
-    ...(typeof search.situacao === "string" ? { situacao: search.situacao } : {}),
-    ...(typeof search.momento === "string" ? { momento: search.momento } : {}),
-    ...(typeof search.q === "string" ? { q: search.q } : {}),
-    ...(typeof search.idade === "string" ? { idade: search.idade } : {}),
-    ...(typeof search.tipo === "string" ? { tipo: search.tipo } : {}),
-    ...(typeof search.recurso === "string" ? { recurso: search.recurso } : {}),
+    ...(typeof search["frente"] === "string" ? { frente: search["frente"] } : {}),
+    ...(typeof search["situacao"] === "string" ? { situacao: search["situacao"] } : {}),
+    ...(typeof search["momento"] === "string" ? { momento: search["momento"] } : {}),
+    ...(typeof search["q"] === "string" ? { q: search["q"] } : {}),
+    ...(typeof search["idade"] === "string" ? { idade: search["idade"] } : {}),
+    ...(typeof search["tipo"] === "string" ? { tipo: search["tipo"] } : {}),
+    ...(typeof search["recurso"] === "string" ? { recurso: search["recurso"] } : {}),
   }),
   head: () => ({
     meta: [
@@ -58,10 +58,10 @@ function ResourcePreviewGallery({
   frontColor,
 }: {
   resource: OfficialResourceMetadata;
-  frontColor?: string;
+  frontColor: string | undefined;
 }) {
   const [activeView, setActiveView] = useState(0);
-  const view = previewViews[activeView];
+  const view = previewViews[activeView] ?? previewViews[0];
   const imageSrc = resourceArtworkSrc(resource.id);
 
   return (
@@ -219,23 +219,23 @@ function ResourceDetailPage({
 function ResourcesPage() {
   const search = Route.useSearch();
   const navigate = useNavigate({ from: "/recursos" });
-  const activeFront = fronts.find((front) => front.id === search.frente);
-  const activeSituation = situations.find((item) => item.id === search.situacao);
-  const activeMoment = moments.find((item) => item.id === search.momento);
-  const activeResource = officialResources.find((item) => item.id === search.recurso);
+  const activeFront = fronts.find((front) => front.id === search["frente"]);
+  const activeSituation = situations.find((item) => item.id === search["situacao"]);
+  const activeMoment = moments.find((item) => item.id === search["momento"]);
+  const activeResource = officialResources.find((item) => item.id === search["recurso"]);
   const setFilter = (key: keyof ResourceSearch, value: string) => {
     void navigate({ search: (previous) => ({ ...previous, [key]: value || undefined }) });
   };
-  const hasFilters = Boolean(search.frente || search.situacao || search.momento || search.q || search.idade || search.tipo);
+  const hasFilters = Boolean(search["frente"] || search["situacao"] || search["momento"] || search["q"] || search["idade"] || search["tipo"]);
   const situationIds = activeSituation ? new Set(activeSituation.resourceIds) : null;
   const filtered = officialResources.filter((resource) => {
     if (activeMoment) return false;
     if (activeFront && resource.front !== activeFront.name) return false;
     if (situationIds && !situationIds.has(resource.id)) return false;
-    if (search.idade && !resource.adaptationBands.includes(search.idade)) return false;
-    if (search.tipo && resource.format !== search.tipo) return false;
-    if (search.q) {
-      const query = search.q.trim().toLocaleLowerCase("pt-BR");
+    if (search["idade"] && !resource.adaptationBands.includes(search["idade"])) return false;
+    if (search["tipo"] && resource.format !== search["tipo"]) return false;
+    if (search["q"]) {
+      const query = search["q"].trim().toLocaleLowerCase("pt-BR");
       if (query && ![resource.name, resource.front, resource.objective, resource.id, resource.format].some((value) => value.toLocaleLowerCase("pt-BR").includes(query))) return false;
     }
     return true;
@@ -262,26 +262,26 @@ function ResourcesPage() {
         <label className="relative block">
           <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
           <span className="sr-only">Buscar recursos por nome, frente ou objetivo</span>
-          <input value={search.q ?? ""} onChange={(event) => setFilter("q", event.currentTarget.value)} placeholder="Buscar por nome, frente ou objetivo" className="min-h-11 w-full rounded-xl border border-foreground/15 bg-background pl-10 pr-3 text-sm outline-none focus-visible:ring-2 focus-visible:ring-coral" />
+          <input value={search["q"] ?? ""} onChange={(event) => setFilter("q", event.currentTarget.value)} placeholder="Buscar por nome, frente ou objetivo" className="min-h-11 w-full rounded-xl border border-foreground/15 bg-background pl-10 pr-3 text-sm outline-none focus-visible:ring-2 focus-visible:ring-coral" />
         </label>
         <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
           <label className="text-[11px] font-semibold text-muted-foreground">Frente
-            <select value={search.frente ?? ""} onChange={(event) => setFilter("frente", event.currentTarget.value)} className="mt-1 block min-h-10 w-full rounded-xl border border-foreground/15 bg-background px-3 text-xs text-foreground">
+            <select value={search["frente"] ?? ""} onChange={(event) => setFilter("frente", event.currentTarget.value)} className="mt-1 block min-h-10 w-full rounded-xl border border-foreground/15 bg-background px-3 text-xs text-foreground">
               <option value="">Todas</option>{fronts.map((front) => <option key={front.id} value={front.id}>{front.name}</option>)}
             </select>
           </label>
           <label className="text-[11px] font-semibold text-muted-foreground">Faixa etária
-            <select value={search.idade ?? ""} onChange={(event) => setFilter("idade", event.currentTarget.value)} className="mt-1 block min-h-10 w-full rounded-xl border border-foreground/15 bg-background px-3 text-xs text-foreground">
+            <select value={search["idade"] ?? ""} onChange={(event) => setFilter("idade", event.currentTarget.value)} className="mt-1 block min-h-10 w-full rounded-xl border border-foreground/15 bg-background px-3 text-xs text-foreground">
               <option value="">Todas</option>{["4–6", "7–9", "10–12"].map((age) => <option key={age} value={age}>{age} anos</option>)}
             </select>
           </label>
           <label className="text-[11px] font-semibold text-muted-foreground">Tipo de material
-            <select value={search.tipo ?? ""} onChange={(event) => setFilter("tipo", event.currentTarget.value)} className="mt-1 block min-h-10 w-full rounded-xl border border-foreground/15 bg-background px-3 text-xs text-foreground">
+            <select value={search["tipo"] ?? ""} onChange={(event) => setFilter("tipo", event.currentTarget.value)} className="mt-1 block min-h-10 w-full rounded-xl border border-foreground/15 bg-background px-3 text-xs text-foreground">
               <option value="">Todos</option>{["Jogo", "Baralho", "Atividade", "Recurso visual"].map((type) => <option key={type} value={type}>{type}</option>)}
             </select>
           </label>
           <label className="text-[11px] font-semibold text-muted-foreground">Situação
-            <select value={search.situacao ?? ""} onChange={(event) => setFilter("situacao", event.currentTarget.value)} className="mt-1 block min-h-10 w-full rounded-xl border border-foreground/15 bg-background px-3 text-xs text-foreground">
+            <select value={search["situacao"] ?? ""} onChange={(event) => setFilter("situacao", event.currentTarget.value)} className="mt-1 block min-h-10 w-full rounded-xl border border-foreground/15 bg-background px-3 text-xs text-foreground">
               <option value="">Todas</option>{situations.map((item) => <option key={item.id} value={item.id}>{item.label}</option>)}
             </select>
           </label>
@@ -299,9 +299,9 @@ function ResourcesPage() {
       {hasFilters && <div className="mb-4 flex flex-wrap gap-2" aria-label="Filtros ativos">
         {activeFront && <button onClick={() => setFilter("frente", "")} className="rounded-full px-3 py-1.5 text-xs font-semibold text-foreground" style={{ backgroundColor: activeFront.hex }}>{activeFront.name} ×</button>}
         {activeSituation && <button onClick={() => setFilter("situacao", "")} className="rounded-full bg-secondary px-3 py-1.5 text-xs font-semibold text-foreground">{activeSituation.label} ×</button>}
-        {search.idade && <button onClick={() => setFilter("idade", "")} className="rounded-full bg-secondary px-3 py-1.5 text-xs font-semibold text-foreground">{search.idade} anos ×</button>}
-        {search.tipo && <button onClick={() => setFilter("tipo", "")} className="rounded-full bg-secondary px-3 py-1.5 text-xs font-semibold text-foreground">{search.tipo} ×</button>}
-        {search.q && <button onClick={() => setFilter("q", "")} className="rounded-full bg-secondary px-3 py-1.5 text-xs font-semibold text-foreground">Busca: {search.q} ×</button>}
+        {search["idade"] && <button onClick={() => setFilter("idade", "")} className="rounded-full bg-secondary px-3 py-1.5 text-xs font-semibold text-foreground">{search["idade"]} anos ×</button>}
+        {search["tipo"] && <button onClick={() => setFilter("tipo", "")} className="rounded-full bg-secondary px-3 py-1.5 text-xs font-semibold text-foreground">{search["tipo"]} ×</button>}
+        {search["q"] && <button onClick={() => setFilter("q", "")} className="rounded-full bg-secondary px-3 py-1.5 text-xs font-semibold text-foreground">Busca: {search["q"]} ×</button>}
         {activeMoment && <button onClick={() => setFilter("momento", "")} className="rounded-full bg-secondary px-3 py-1.5 text-xs font-semibold text-foreground">{activeMoment.label} ×</button>}
       </div>}
 

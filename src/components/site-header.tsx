@@ -31,7 +31,7 @@ export function SiteHeader() {
             const Icon = item.icon;
             const active = pathname === item.to || (item.to !== "/" && pathname.startsWith(item.to));
             return (
-              <Link key={item.to} to={item.to} search={item.to === "/recursos" ? {} : undefined} aria-current={active ? "page" : undefined}
+              <Link key={item.to} to={item.to} {...(item.to === "/recursos" ? { search: {} } : {})} aria-current={active ? "page" : undefined}
                 className={cn("group flex min-h-11 items-center gap-3 rounded-xl px-3 text-[13px] font-semibold text-muted-foreground transition-colors hover:bg-background hover:text-foreground", active && "bg-background text-foreground shadow-sm")}>
                 <Icon className={cn("size-[17px]", active && "text-coral-dark")} aria-hidden="true" />
                 {item.label}
@@ -71,7 +71,7 @@ export function SiteHeader() {
             {navigation.map((item) => {
               const Icon = item.icon;
               const active = pathname === item.to || (item.to !== "/" && pathname.startsWith(item.to));
-              return <Link key={item.to} to={item.to} search={item.to === "/recursos" ? {} : undefined} aria-current={active ? "page" : undefined}
+              return <Link key={item.to} to={item.to} {...(item.to === "/recursos" ? { search: {} } : {})} aria-current={active ? "page" : undefined}
                 className={cn("flex min-h-11 items-center gap-3 rounded-xl px-3 text-sm font-semibold text-muted-foreground hover:bg-background", active && "bg-background text-foreground")}>
                 <Icon className="size-4 text-coral-dark" aria-hidden="true" />{item.label}<ArrowUpRight className="ml-auto size-4" aria-hidden="true" />
               </Link>;

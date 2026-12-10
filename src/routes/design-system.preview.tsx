@@ -15,8 +15,10 @@ import { bonuses, fronts } from "@/data/toolbox";
 export const Route = createFileRoute("/design-system/preview")({ component: DesignSystemPage });
 
 function DesignSystemPage() {
+  const [query, setQuery] = useState("");
   if (!import.meta.env.DEV) return <main className="p-8"><h1 className="font-display text-3xl">Página interna</h1><p className="mt-2 text-muted-foreground">Esta rota só existe durante o desenvolvimento.</p></main>;
   const resource = officialResources[0];
+  if (!resource) return <main className="p-8"><h1 className="font-display text-2xl">Nenhum recurso oficial encontrado</h1></main>;
   return <main className="min-h-screen py-8 sm:py-12"><PageContainer>
     <div className="mb-8 flex flex-wrap items-center justify-between gap-4"><div><p className="text-xs font-bold uppercase tracking-[.18em] text-coral-dark">Área interna · Stage 02</p><h1 className="mt-2 font-display text-4xl text-foreground">Sistema visual da biblioteca</h1><p className="mt-2 text-sm text-muted-foreground">Amostras reutilizáveis com dados oficiais e prévias autorizadas.</p></div><Brand /></div>
     <section className="mb-12"><SectionHeader eyebrow="Navegação" title="Shell da aplicação" description="No desktop, navegação lateral persistente. Em telas menores, cabeçalho compacto com menu acessível."/><div className="rounded-3xl border border-foreground/10 bg-paper p-5"><p className="text-xs font-semibold text-muted-foreground">A navegação real fica na moldura global e não se duplica nesta área.</p></div></section>

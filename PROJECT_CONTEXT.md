@@ -37,3 +37,11 @@ Scripts: `bun run typecheck`, `bun run lint`, `bun run build`, `bun run test`. A
 - Novas prévias reduzidas JPEG (480×304) derivadas de recortes autorizados das versões aprovadas: REC-02, REC-03, REC-04, REC-07, REC-10, REC-11, REC-12, REC-15 e REC-26. Mantidas as miniaturas WebP existentes para os demais recursos. Manifesto atualizado; PDFs integrais não foram adicionados.
 - Identidade visual existente mantida: DM Sans, Newsreader, fundos creme, cores das frentes e componentes arredondados. Layout reorganizado para desktop e empilhado com controles tocáveis em telas menores. Rodapé interno simplificado para uma faixa compacta em tom claro.
 - `bun run build` passou no GitHub Actions para o commit 5757394. A primeira inspeção visual encontrou altura incorreta na galeria e prévias em branco nos cards; corrigido o dimensionamento explícito em ambos. A confirmação visual final após a nova sincronização continua pendente.
+
+
+## Template compartilhado dos detalhes e miniaturas (10/12/2026)
+- Confirmação da proprietária: a referência de Cartas de situações define a estrutura para detalhes de todos os recursos; não é uma alteração isolada de REC-01.
+- O layout já é dirigido pelo catálogo e abre qualquer REC-xx pela query recurso, com galeria de prévias reduzidas, identificação oficial, informações do catálogo e opções com disponibilidade explícita.
+- Prévia de catálogo agora usa um frame horizontal com camadas suaves, paleta da frente e imagem preenchendo o espaço. Para os nove itens revisados, usa teasers autorizados em JPEG recortados; restante mantém WebP reduzido.
+- Corrigidos erros TypeScript de busca tipada, links, estado vazio do showcase, metadado de ilustração ausente e estado do recorte. Workflow executa build antes do typecheck para gerar a árvore de rotas TanStack antes da checagem; depois executa lint e testes antes da entrega de preview.
+- Validação desta revisão deve ser confirmada na execução GitHub Actions do commit, incluindo inspeção visual da lista e detalhes em telas representativas. Não declarar sincronização ou visualização concluída antes de verificar.
