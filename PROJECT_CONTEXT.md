@@ -19,8 +19,8 @@ Usar WebP em `public/interface-art`; marca aberta, hero, cinco ilustrações ofi
 ## Componentes e convenções
 - Moldura: `SiteHeader` (sidebar desktop e navegação móvel recolhível), `Brand`, `SiteFooter`.
 - Primitivos: `PageContainer`, `ContentSection`, `ResponsiveGrid`, `SidebarLayout`, `DetailLayout`, `WorkspaceLayout`, `SectionHeader`, estados vazio/carregamento/erro.
-- Conteúdo: `ResourceCard` só usa preview autorizado de REC-01; demais mídias recebem estado textual de preparação. `GuideCard`, `DemonstrationCard`, `FrontCard`, `BonusCard`.
-- Inputs: `SearchInput`, `FilterChip`; comportamento do catálogo completo será finalizado na fase de catálogo.
+- Conteúdo: `ResourceCard` só usa preview autorizado de REC-01; demais mídias recebem estado textual de preparação. `GuideCard`, `DemonstrationCard`, `FrontCard` (contagem derivada dos metadados), `BonusCard`.
+- Inputs: `SearchInput`, `FilterChip`, `FilterDrawer`; comportamento do catálogo completo será finalizado na fase de catálogo.
 - Rota interna `/__design-system` é restrita ao modo dev, sem link na navegação de clientes.
 - Todo texto público em pt-BR; botões e affordances devem ter função real antes de parecerem ações disponíveis; evitar recomendações clínicas e dados de pacientes.
 
