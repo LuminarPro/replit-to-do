@@ -152,7 +152,7 @@ export const officialResources: OfficialResourceMetadata[] = [
     "id": "REC-08",
     "name": "Registro visual",
     "front": "Tolerância à frustração",
-    "format": "Ferramenta visual",
+    "format": "Recurso visual",
     "commercialAge": "4–12 anos",
     "adaptationBands": [
       "4–6",
@@ -190,7 +190,7 @@ export const officialResources: OfficialResourceMetadata[] = [
     "id": "REC-10",
     "name": "Termômetro visual",
     "front": "Raiva e regulação emocional",
-    "format": "Ferramenta visual",
+    "format": "Recurso visual",
     "commercialAge": "4–12 anos",
     "adaptationBands": [
       "4–6",
@@ -230,7 +230,7 @@ export const officialResources: OfficialResourceMetadata[] = [
     "id": "REC-12",
     "name": "Sequência visual",
     "front": "Raiva e regulação emocional",
-    "format": "Ferramenta visual",
+    "format": "Recurso visual",
     "commercialAge": "4–12 anos",
     "adaptationBands": [
       "4–6",
@@ -248,7 +248,7 @@ export const officialResources: OfficialResourceMetadata[] = [
     "id": "REC-13",
     "name": "Roda de possibilidades",
     "front": "Raiva e regulação emocional",
-    "format": "Ferramenta visual",
+    "format": "Recurso visual",
     "commercialAge": "4–12 anos",
     "adaptationBands": [
       "4–6",
@@ -430,7 +430,7 @@ export const officialResources: OfficialResourceMetadata[] = [
     "id": "REC-23",
     "name": "Mapa de escolhas",
     "front": "Oposição e flexibilidade",
-    "format": "Ferramenta visual",
+    "format": "Recurso visual",
     "commercialAge": "4–12 anos",
     "adaptationBands": [
       "4–6",
@@ -502,7 +502,7 @@ export const officialResources: OfficialResourceMetadata[] = [
     "id": "REC-27",
     "name": "Semáforo das ações",
     "front": "Impulsividade e autorregulação",
-    "format": "Ferramenta visual",
+    "format": "Recurso visual",
     "commercialAge": "4–12 anos",
     "adaptationBands": [
       "4–6",
@@ -522,7 +522,7 @@ export const officialResources: OfficialResourceMetadata[] = [
     "id": "REC-28",
     "name": "Sequência de tarefa",
     "front": "Impulsividade e autorregulação",
-    "format": "Ferramenta visual",
+    "format": "Recurso visual",
     "commercialAge": "4–12 anos",
     "adaptationBands": [
       "4–6",
@@ -558,7 +558,7 @@ export const officialResources: OfficialResourceMetadata[] = [
     "id": "REC-30",
     "name": "Cartão de espera",
     "front": "Impulsividade e autorregulação",
-    "format": "Ferramenta visual",
+    "format": "Recurso visual",
     "commercialAge": "4–12 anos",
     "adaptationBands": [
       "4–6",
@@ -634,7 +634,7 @@ export const officialResources: OfficialResourceMetadata[] = [
     "id": "REC-34",
     "name": "Escolha da atividade",
     "front": "Engajamento e vínculo terapêutico",
-    "format": "Ferramenta visual",
+    "format": "Recurso visual",
     "commercialAge": "4–12 anos",
     "adaptationBands": [
       "4–6",
@@ -744,7 +744,7 @@ export const officialResources: OfficialResourceMetadata[] = [
     "id": "REC-40",
     "name": "Mapa da sessão",
     "front": "Engajamento e vínculo terapêutico",
-    "format": "Ferramenta visual",
+    "format": "Recurso visual",
     "commercialAge": "4–12 anos",
     "adaptationBands": [
       "4–6",
