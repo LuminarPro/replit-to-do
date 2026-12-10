@@ -646,9 +646,9 @@ export const officialResources: OfficialResourceMetadata[] = [
     "accessPlan": "Básico e Completo",
     "baseMode": "PDFViewer",
     "interactiveCandidates": [
-      "VisualSelector"
+      "Rec34Choice"
     ],
-    "componentStatus": "proposta para sprint digital; não implementado"
+    "componentStatus": "implementado no navegador; dados temporários em memória"
   },
   {
     "id": "REC-35",
