@@ -45,3 +45,10 @@ Scripts: `bun run typecheck`, `bun run lint`, `bun run build`, `bun run test`. A
 - Prévia de catálogo agora usa um frame horizontal com camadas suaves, paleta da frente e imagem preenchendo o espaço. Para os nove itens revisados, usa teasers autorizados em JPEG recortados; restante mantém WebP reduzido.
 - Corrigidos erros TypeScript de busca tipada, links, estado vazio do showcase, metadado de ilustração ausente e estado do recorte; a checagem de CI revelou e foi corrigido o segundo tipo opcional do detalhe. Workflow executa build antes do typecheck para gerar a árvore de rotas TanStack antes da checagem; depois executa lint e testes antes da entrega de preview.
 - Validação desta revisão deve ser confirmada na execução GitHub Actions do commit, incluindo inspeção visual da lista e detalhes em telas representativas. Não declarar sincronização ou visualização concluída antes de verificar.
+
+
+## Pré-visualizações compostas da biblioteca (10/12/2026)
+- Integrei composições visuais 480×304 WebP para os 31 recursos sem prévia individual de revisão aprovada, a partir das miniaturas oficiais locais. O pacote reduzido soma aproximadamente 326 KB.
+- As nove prévias JPEG específicas das revisões aprovadas (REC-02, REC-03, REC-04, REC-07, REC-10, REC-11, REC-12, REC-15, REC-26) permanecem prioritárias no mapa de assets; os outros 31 IDs usam as composições WebP.
+- A composição destaca ilustrações, tabuleiros e partes reais do material dentro de cartões visuais com cores da frente, reduzindo a aparência de página inteira de PDF. Não foi acrescentado conteúdo terapêutico ou clínico.
+- As fontes originais locais não foram alteradas. Só imagens reduzidas de pré-visualização entram no bundle público; PDFs, guias e atividades integrais permanecem privados.
