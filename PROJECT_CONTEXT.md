@@ -36,4 +36,4 @@ Scripts: `bun run typecheck`, `bun run lint`, `bun run build`, `bun run test`. A
 - Os cards do catálogo usam moldura ilustrada e metadados compactos. A faixa exibida usa a faixa etária oficial do catálogo (4–12 anos) sem repetir todas as bandas de adaptação como se fossem prioridades.
 - Novas prévias reduzidas JPEG (480×304) derivadas de recortes autorizados das versões aprovadas: REC-02, REC-03, REC-04, REC-07, REC-10, REC-11, REC-12, REC-15 e REC-26. Mantidas as miniaturas WebP existentes para os demais recursos. Manifesto atualizado; PDFs integrais não foram adicionados.
 - Identidade visual existente mantida: DM Sans, Newsreader, fundos creme, cores das frentes e componentes arredondados. Layout reorganizado para desktop e empilhado com controles tocáveis em telas menores.
-- Validação da alteração: pendente até a execução do workflow após o commit e inspeção da prévia Lovable.
+- `bun run build` passou no GitHub Actions para o commit 5757394. A primeira inspeção visual encontrou altura incorreta no recorte da galeria; corrigida com dimensões explícitas do frame de imagem. A confirmação visual final da prévia continua pendente.

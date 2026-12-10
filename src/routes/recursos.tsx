@@ -70,14 +70,16 @@ function ResourcePreviewGallery({
         <div className="absolute -left-10 -top-10 size-40 rounded-full bg-white/55 blur-2xl" aria-hidden="true" />
         <div className="absolute -bottom-16 -right-8 size-48 rounded-full bg-white/55 blur-2xl" aria-hidden="true" />
         <div className="absolute inset-x-8 inset-y-5 rotate-[-2deg] rounded-[1.2rem] border border-white/90 bg-white/55 shadow-sm" aria-hidden="true" />
-        <img
-          src={imageSrc}
-          alt={"Prévia ilustrativa reduzida de " + resource.name}
-          width={480}
-          height={304}
-          className="relative z-10 max-h-full w-full rounded-[1rem] border-[5px] border-white object-cover shadow-[0_16px_38px_-22px_rgba(32,56,75,.5)] transition-transform duration-200"
-          style={{ objectPosition: view.position, transform: "scale(" + view.scale + ")" }}
-        />
+        <div className="relative z-10 h-full w-full min-h-0 overflow-hidden rounded-[1rem] border-[5px] border-white bg-paper shadow-[0_16px_38px_-22px_rgba(32,56,75,.5)]">
+          <img
+            src={imageSrc}
+            alt={"Prévia ilustrativa reduzida de " + resource.name}
+            width={480}
+            height={304}
+            className="h-full w-full object-cover transition-transform duration-200"
+            style={{ objectPosition: view.position, transform: "scale(" + view.scale + ")" }}
+          />
+        </div>
       </div>
 
       <div className="mt-3 grid grid-cols-4 gap-2" aria-label="Recortes da prévia">
@@ -88,14 +90,14 @@ function ResourcePreviewGallery({
             aria-label={item.label}
             aria-pressed={activeView === index}
             onClick={() => setActiveView(index)}
-            className={"min-h-11 overflow-hidden rounded-xl border-2 bg-paper p-1 transition focus-visible:outline-offset-2 " + (activeView === index ? "border-coral shadow-sm" : "border-white/80 hover:border-foreground/20")}
+            className={"relative aspect-[1.58] min-h-11 w-full overflow-hidden rounded-xl border-2 bg-paper p-1 transition focus-visible:outline-offset-2 " + (activeView === index ? "border-coral shadow-sm" : "border-white/80 hover:border-foreground/20")}
           >
             <img
               src={imageSrc}
               alt=""
               width={480}
               height={304}
-              className="h-full min-h-9 w-full rounded-lg object-cover"
+              className="h-full w-full rounded-lg object-cover"
               style={{ objectPosition: item.position, transform: "scale(" + item.scale + ")" }}
               loading="lazy"
               decoding="async"
