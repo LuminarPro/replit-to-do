@@ -15,7 +15,7 @@ export interface OfficialResourceMetadata {
 }
 
 /** O catálogo não autoriza por si só a distribuição dos materiais comerciais. */
-export const officialResourceStatus = "Metadados em preparação; materiais pendentes de revisão e liberação comercial.";
+export const officialResourceStatus = "Metadados e prévias reduzidas disponíveis; arquivos integrais aguardam acesso protegido.";
 
 export const officialResources: OfficialResourceMetadata[] = [
   {
@@ -188,7 +188,7 @@ export const officialResources: OfficialResourceMetadata[] = [
   },
   {
     "id": "REC-10",
-    "name": "Termômetro visual",
+    "name": "Meu termômetro de agora",
     "front": "Raiva e regulação emocional",
     "format": "Recurso visual",
     "commercialAge": "4–12 anos",

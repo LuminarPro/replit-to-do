@@ -20,3 +20,11 @@ Arquivos integrais dependem de storage privado e autorização server-side não 
 
 ## Validação e checkpoint
 Scripts: `bun run typecheck`, `bun run lint`, `bun run build`, `bun run test`. A inspeção visual deve cobrir 1440, 1280, 1024, 768, 390 e 360 px. Não marcar build/test/visual como concluído sem execução e inspeção. Stage 03 parcial: prévias, catálogo filtrável, detalhe via query e biblioteca de guias associada. Commits aditivos; não reescrever histórico.
+
+## Aprovação e integração das revisões (10/12/2026)
+- A proprietária aprovou as versões candidatas de REC-02, REC-03, REC-04, REC-07, REC-10, REC-11, REC-12, REC-15 e REC-26.
+- Os nove PDFs de recurso foram substituídos nos diretórios oficiais locais. Também foram substituídos os guias candidatos de REC-03, REC-04, REC-11, REC-12 e REC-15. Os guias de REC-02, REC-07, REC-10 e REC-26 não tinham novos arquivos candidatos e foram preservados.
+- Os 14 arquivos anteriores foram guardados como checkpoint reversível em `.codex-tmp-0243/revisao-31/aprovacao-2026-12-10/originais`; hashes e a decisão da proprietária constam em `registro-aprovacao.md`.
+- O pacote privado local de preparação R2 foi atualizado em 14 das 173 entradas. Status: `owner-approved-local-not-uploaded-qpdf-recheck-pending`. Nenhum PDF foi enviado e o R2 permanece desativado. `pdfinfo` e hashes passaram; reotimização/`qpdf --check` pendentes.
+- A plataforma continua sem acesso aos arquivos integrais. Nenhum PDF/guia completo foi incluído no bundle público ou sincronizado para a prévia. A infraestrutura de acesso protegido ainda não está configurada. Miniaturas públicas não foram trocadas porque as pranchas de revisão mostram conteúdo completo; preparar teasers reduzidos e autorizados é uma tarefa separada.
+- Nome atualizado no catálogo do app: REC-10, “Meu termômetro de agora”. Sem mudança de interatividade, acesso, idade, oferta ou interpretação clínica.
