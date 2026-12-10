@@ -198,10 +198,10 @@ function HomePage() {
           <div className="grid grid-cols-1 gap-3 min-[480px]:grid-cols-6 sm:gap-5 lg:grid-cols-12">
             {fronts.map((front, index) => {
               const placement = index === 3
-                ? "min-[480px]:col-span-3 md:col-span-2 md:col-start-2 lg:col-span-4 lg:col-start-3"
+                ? "min-[480px]:col-span-3 min-[740px]:col-span-2 min-[740px]:col-start-2 lg:col-span-4 lg:col-start-3"
                 : index === 4
-                  ? "min-[480px]:col-span-3 min-[480px]:col-start-4 md:col-span-2 md:col-start-4 lg:col-span-4 lg:col-start-7"
-                  : "min-[480px]:col-span-3 md:col-span-2 lg:col-span-4";
+                  ? "min-[480px]:col-span-3 min-[480px]:col-start-4 min-[740px]:col-span-2 min-[740px]:col-start-4 lg:col-span-4 lg:col-start-7"
+                  : "min-[480px]:col-span-3 min-[740px]:col-span-2 lg:col-span-4";
               return <div key={front.id} className={placement}><FrontCard front={front} /></div>;
             })}
           </div>
