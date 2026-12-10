@@ -52,3 +52,10 @@ Scripts: `bun run typecheck`, `bun run lint`, `bun run build`, `bun run test`. A
 - As nove prévias JPEG específicas das revisões aprovadas (REC-02, REC-03, REC-04, REC-07, REC-10, REC-11, REC-12, REC-15, REC-26) permanecem prioritárias no mapa de assets; os outros 31 IDs usam as composições WebP.
 - A composição destaca ilustrações, tabuleiros e partes reais do material dentro de cartões visuais com cores da frente, reduzindo a aparência de página inteira de PDF. Não foi acrescentado conteúdo terapêutico ou clínico.
 - As fontes originais locais não foram alteradas. Só imagens reduzidas de pré-visualização entram no bundle público; PDFs, guias e atividades integrais permanecem privados.
+
+
+## Linha visual unificada das 40 prévias (10/12/2026)
+- Correção após inspeção da proprietária: todas as 40 miniaturas agora apontam para as composições WebP reduzidas e harmonizadas, inclusive os nove recursos que antes priorizavam JPG individuais.
+- Os JPGs de revisão aprovados permanecem versionados como registro; não são mais servidos na grade nem na galeria do app.
+- O template de detalhe permanece reutilizável para REC-01 a REC-40. A referência de Cartas de situações orienta a organização geral; textos e metadados seguem os dados oficiais por recurso.
+- Confirmação visual da prévia após este commit ainda pendente; só solicitar F5 após verificar a versão efetivamente carregada.
