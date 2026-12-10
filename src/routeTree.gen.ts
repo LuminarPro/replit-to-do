@@ -10,33 +10,80 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as BonusRouteImport } from './routes/bonus'
+import { Route as DemonstracoesRouteImport } from './routes/demonstracoes'
+import { Route as GuiasProfissionaisRouteImport } from './routes/guias-profissionais'
+import { Route as RecursosRouteImport } from './routes/recursos'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BonusRoute = BonusRouteImport.update({
+  id: '/bonus',
+  path: '/bonus',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DemonstracoesRoute = DemonstracoesRouteImport.update({
+  id: '/demonstracoes',
+  path: '/demonstracoes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GuiasProfissionaisRoute = GuiasProfissionaisRouteImport.update({
+  id: '/guias-profissionais',
+  path: '/guias-profissionais',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RecursosRoute = RecursosRouteImport.update({
+  id: '/recursos',
+  path: '/recursos',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/bonus': typeof BonusRoute
+  '/demonstracoes': typeof DemonstracoesRoute
+  '/guias-profissionais': typeof GuiasProfissionaisRoute
+  '/recursos': typeof RecursosRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/bonus': typeof BonusRoute
+  '/demonstracoes': typeof DemonstracoesRoute
+  '/guias-profissionais': typeof GuiasProfissionaisRoute
+  '/recursos': typeof RecursosRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/bonus': typeof BonusRoute
+  '/demonstracoes': typeof DemonstracoesRoute
+  '/guias-profissionais': typeof GuiasProfissionaisRoute
+  '/recursos': typeof RecursosRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    '/' | '/bonus' | '/demonstracoes' | '/guias-profissionais' | '/recursos'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/bonus' | '/demonstracoes' | '/guias-profissionais' | '/recursos'
+  id:
+    | '__root__'
+    | '/'
+    | '/bonus'
+    | '/demonstracoes'
+    | '/guias-profissionais'
+    | '/recursos'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  BonusRoute: typeof BonusRoute
+  DemonstracoesRoute: typeof DemonstracoesRoute
+  GuiasProfissionaisRoute: typeof GuiasProfissionaisRoute
+  RecursosRoute: typeof RecursosRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +95,43 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/bonus': {
+      id: '/bonus'
+      path: '/bonus'
+      fullPath: '/bonus'
+      preLoaderRoute: typeof BonusRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/demonstracoes': {
+      id: '/demonstracoes'
+      path: '/demonstracoes'
+      fullPath: '/demonstracoes'
+      preLoaderRoute: typeof DemonstracoesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/guias-profissionais': {
+      id: '/guias-profissionais'
+      path: '/guias-profissionais'
+      fullPath: '/guias-profissionais'
+      preLoaderRoute: typeof GuiasProfissionaisRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/recursos': {
+      id: '/recursos'
+      path: '/recursos'
+      fullPath: '/recursos'
+      preLoaderRoute: typeof RecursosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  BonusRoute: BonusRoute,
+  DemonstracoesRoute: DemonstracoesRoute,
+  GuiasProfissionaisRoute: GuiasProfissionaisRoute,
+  RecursosRoute: RecursosRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

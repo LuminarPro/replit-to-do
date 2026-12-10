@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Architecture
+
+- TOD uses a static, data-driven editorial shell: route pages in `src/routes`, shared presentation in `src/components`, and official catalog structure in `src/data/toolbox.ts`, with no backend or clinical data flow.
