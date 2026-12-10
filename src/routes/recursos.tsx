@@ -9,12 +9,14 @@ import {
   Search,
   ShieldCheck,
   SlidersHorizontal,
+  Sparkles,
 } from "lucide-react";
 import { DetailLayout } from "@/components/layout-primitives";
 import { ResourceCard } from "@/components/resource-card";
 import { officialResources, type OfficialResourceMetadata } from "@/data/resources";
 import { fronts, moments, situations } from "@/data/toolbox";
 import { resourceArtworkSrc } from "@/data/resource-art";
+import { Rec34Interactive } from "@/components/rec34-interactive";
 
 interface ResourceSearch {
   frente?: string;
@@ -24,6 +26,7 @@ interface ResourceSearch {
   idade?: string;
   tipo?: string;
   recurso?: string;
+  modo?: string;
 }
 
 export const Route = createFileRoute("/recursos")({
@@ -35,6 +38,7 @@ export const Route = createFileRoute("/recursos")({
     ...(typeof search["idade"] === "string" ? { idade: search["idade"] } : {}),
     ...(typeof search["tipo"] === "string" ? { tipo: search["tipo"] } : {}),
     ...(typeof search["recurso"] === "string" ? { recurso: search["recurso"] } : {}),
+    ...(typeof search["modo"] === "string" ? { modo: search["modo"] } : {}),
   }),
   head: () => ({
     meta: [
@@ -107,10 +111,12 @@ function ResourceDetailPage({
   resource,
   frontColor,
   onBack,
+  onStartDigital,
 }: {
   resource: OfficialResourceMetadata;
   frontColor: string | undefined;
   onBack: () => void;
+  onStartDigital: () => void;
 }) {
   return (
     <main className="mx-auto w-full max-w-[var(--content-max)] px-[var(--space-page)] py-5 sm:py-7">
@@ -156,6 +162,12 @@ function ResourceDetailPage({
             <div className="grid gap-2">
               <ResourceAccessOption icon={Printer} title="Material em PDF" detail="Arquivo completo ainda não disponível na biblioteca." />
               <ResourceAccessOption icon={BookOpen} title="Guia profissional" detail="Conteúdo integral ainda não disponível na biblioteca." />
+              {resource.id === "REC-34" && (
+                <button type="button" onClick={onStartDigital} className="flex min-h-[76px] items-center gap-3 rounded-2xl border border-foreground/10 bg-[#DDF0DF]/65 px-3 py-3 text-left transition hover:bg-[#DDF0DF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-coral sm:px-4">
+                  <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-white text-[#286B68] shadow-sm"><Sparkles className="size-5" aria-hidden="true" /></span>
+                  <span><span className="block text-sm font-bold text-foreground">Usar na tela</span><span className="mt-1 block text-[11px] leading-4 text-muted-foreground">Prepare e apresente as opções disponíveis neste encontro.</span></span>
+                </button>
+              )}
             </div>
           </section>
           <p className="mt-4 text-[11px] leading-5 text-muted-foreground">
@@ -208,7 +220,10 @@ function ResourcesPage() {
 
   if (activeResource) {
     const front = fronts.find((item) => item.name === activeResource.front);
-    return <ResourceDetailPage resource={activeResource} frontColor={front?.hex} onBack={() => setFilter("recurso", "")} />;
+    if (activeResource.id === "REC-34" && search["modo"] === "interativo") {
+      return <Rec34Interactive onBack={() => setFilter("modo", "")} />;
+    }
+    return <ResourceDetailPage resource={activeResource} frontColor={front?.hex} onBack={() => setFilter("recurso", "")} onStartDigital={() => setFilter("modo", "interativo")} />;
   }
 
   return (
