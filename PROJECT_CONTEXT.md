@@ -28,3 +28,12 @@ Scripts: `bun run typecheck`, `bun run lint`, `bun run build`, `bun run test`. A
 - O pacote privado local de preparação R2 foi atualizado em 14 das 173 entradas. Status: `owner-approved-local-not-uploaded-qpdf-recheck-pending`. Nenhum PDF foi enviado e o R2 permanece desativado. `pdfinfo` e hashes passaram; reotimização/`qpdf --check` pendentes.
 - A plataforma continua sem acesso aos arquivos integrais. Nenhum PDF/guia completo foi incluído no bundle público ou sincronizado para a prévia. A infraestrutura de acesso protegido ainda não está configurada. Miniaturas públicas não foram trocadas porque as pranchas de revisão mostram conteúdo completo; preparar teasers reduzidos e autorizados é uma tarefa separada.
 - Nome atualizado no catálogo do app: REC-10, “Meu termômetro de agora”. Sem mudança de interatividade, acesso, idade, oferta ou interpretação clínica.
+
+
+## Apresentação visual dos recursos (10/12/2026)
+- O detalhe é um template único e reutilizável para os 40 recursos; o exemplo Cartas de situações serviu como referência de composição, não como escopo isolado.
+- O detalhe reúne galeria responsiva com recortes da prévia, frente, código, tipo e faixa etária oficial do catálogo, opções de PDF/guia com indisponibilidade explícita, objetivo e contexto de uso descritos no catálogo.
+- Os cards do catálogo usam moldura ilustrada e metadados compactos. A faixa exibida usa a faixa etária oficial do catálogo (4–12 anos) sem repetir todas as bandas de adaptação como se fossem prioridades.
+- Novas prévias reduzidas JPEG (480×304) derivadas de recortes autorizados das versões aprovadas: REC-02, REC-03, REC-04, REC-07, REC-10, REC-11, REC-12, REC-15 e REC-26. Mantidas as miniaturas WebP existentes para os demais recursos. Manifesto atualizado; PDFs integrais não foram adicionados.
+- Identidade visual existente mantida: DM Sans, Newsreader, fundos creme, cores das frentes e componentes arredondados. Layout reorganizado para desktop e empilhado com controles tocáveis em telas menores.
+- Validação da alteração: pendente até a execução do workflow após o commit e inspeção da prévia Lovable.

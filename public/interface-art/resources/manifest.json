@@ -1,6 +1,6 @@
 {
-  "version": 1,
-  "source": "Derivadas das miniaturas oficiais locais; composições reduzidas, sem PDFs integrais.",
+  "version": 2,
+  "source": "Pré-visualizações parciais dos materiais aprovados, recortadas para a interface; arquivos integrais permanecem privados.",
   "items": [
     {
       "id": "REC-01",
@@ -11,24 +11,24 @@
     },
     {
       "id": "REC-02",
-      "src": "/interface-art/resources/REC-02.webp",
+      "src": "/interface-art/resources/REC-02-preview.jpg",
       "width": 480,
       "height": 304,
-      "format": "image/webp"
+      "format": "image/jpeg"
     },
     {
       "id": "REC-03",
-      "src": "/interface-art/resources/REC-03.webp",
+      "src": "/interface-art/resources/REC-03-preview.jpg",
       "width": 480,
       "height": 304,
-      "format": "image/webp"
+      "format": "image/jpeg"
     },
     {
       "id": "REC-04",
-      "src": "/interface-art/resources/REC-04.webp",
+      "src": "/interface-art/resources/REC-04-preview.jpg",
       "width": 480,
       "height": 304,
-      "format": "image/webp"
+      "format": "image/jpeg"
     },
     {
       "id": "REC-05",
@@ -46,10 +46,10 @@
     },
     {
       "id": "REC-07",
-      "src": "/interface-art/resources/REC-07.webp",
+      "src": "/interface-art/resources/REC-07-preview.jpg",
       "width": 480,
       "height": 304,
-      "format": "image/webp"
+      "format": "image/jpeg"
     },
     {
       "id": "REC-08",
@@ -67,24 +67,24 @@
     },
     {
       "id": "REC-10",
-      "src": "/interface-art/resources/REC-10.webp",
+      "src": "/interface-art/resources/REC-10-preview.jpg",
       "width": 480,
       "height": 304,
-      "format": "image/webp"
+      "format": "image/jpeg"
     },
     {
       "id": "REC-11",
-      "src": "/interface-art/resources/REC-11.webp",
+      "src": "/interface-art/resources/REC-11-preview.jpg",
       "width": 480,
       "height": 304,
-      "format": "image/webp"
+      "format": "image/jpeg"
     },
     {
       "id": "REC-12",
-      "src": "/interface-art/resources/REC-12.webp",
+      "src": "/interface-art/resources/REC-12-preview.jpg",
       "width": 480,
       "height": 304,
-      "format": "image/webp"
+      "format": "image/jpeg"
     },
     {
       "id": "REC-13",
@@ -102,10 +102,10 @@
     },
     {
       "id": "REC-15",
-      "src": "/interface-art/resources/REC-15.webp",
+      "src": "/interface-art/resources/REC-15-preview.jpg",
       "width": 480,
       "height": 304,
-      "format": "image/webp"
+      "format": "image/jpeg"
     },
     {
       "id": "REC-16",
@@ -179,10 +179,10 @@
     },
     {
       "id": "REC-26",
-      "src": "/interface-art/resources/REC-26.webp",
+      "src": "/interface-art/resources/REC-26-preview.jpg",
       "width": 480,
       "height": 304,
-      "format": "image/webp"
+      "format": "image/jpeg"
     },
     {
       "id": "REC-27",
