@@ -28,10 +28,10 @@ interface ResourceSearch {
 }
 
 const previewViews = [
-  { label: "Visão geral", position: "50% 50%", scale: 1 },
-  { label: "Detalhe superior", position: "50% 25%", scale: 1.28 },
-  { label: "Detalhe central", position: "50% 50%", scale: 1.28 },
-  { label: "Detalhe inferior", position: "50% 75%", scale: 1.28 },
+  { label: "Visão geral", position: "50% 50%", origin: "center", scale: 1 },
+  { label: "Recorte à esquerda", position: "left center", origin: "left center", scale: 1.65 },
+  { label: "Recorte central", position: "center", origin: "center", scale: 1.65 },
+  { label: "Recorte à direita", position: "right center", origin: "right center", scale: 1.65 },
 ] as const;
 
 export const Route = createFileRoute("/recursos")({
@@ -77,7 +77,7 @@ function ResourcePreviewGallery({
             width={480}
             height={304}
             className="h-full w-full object-cover transition-transform duration-200"
-            style={{ objectPosition: view.position, transform: "scale(" + view.scale + ")" }}
+            style={{ objectPosition: view.position, transformOrigin: view.origin, transform: "scale(" + view.scale + ")" }}
           />
         </div>
       </div>
@@ -98,7 +98,7 @@ function ResourcePreviewGallery({
               width={480}
               height={304}
               className="h-full w-full rounded-lg object-cover"
-              style={{ objectPosition: item.position, transform: "scale(" + item.scale + ")" }}
+              style={{ objectPosition: item.position, transformOrigin: item.origin, transform: "scale(" + item.scale + ")" }}
               loading="lazy"
               decoding="async"
             />

@@ -21,7 +21,7 @@ export function ResourceCard({ resource }: { resource: OfficialResourceMetadata 
         >
           <div className="absolute inset-x-10 inset-y-5 rotate-[-4deg] rounded-[1.1rem] border border-white/80 bg-white/65 shadow-sm" aria-hidden="true" />
           <div className="absolute inset-x-7 inset-y-4 rotate-[2deg] rounded-[1.1rem] border border-white/90 bg-white/75 shadow-md" aria-hidden="true" />
-          <div className="relative z-10 h-full w-full overflow-hidden rounded-[1rem] border-[5px] border-white bg-paper shadow-[0_12px_28px_-18px_rgba(32,56,75,.45)]">
+          <div className="relative z-10 aspect-[1.58] w-full overflow-hidden rounded-[1rem] border-[5px] border-white bg-paper shadow-[0_12px_28px_-18px_rgba(32,56,75,.45)]">
             <img
               src={resourceArtworkSrc(resource.id)}
               alt={"Prévia visual reduzida de " + resource.name}
@@ -29,7 +29,7 @@ export function ResourceCard({ resource }: { resource: OfficialResourceMetadata 
               height={304}
               loading="lazy"
               decoding="async"
-              className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.035]"
+              className="absolute inset-0 h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.035]"
             />
           </div>
         </div>
