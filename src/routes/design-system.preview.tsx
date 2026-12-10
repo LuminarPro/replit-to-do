@@ -12,7 +12,7 @@ import { FrontCard } from "@/components/front-card";
 import { officialResources } from "@/data/resources";
 import { bonuses, fronts } from "@/data/toolbox";
 
-export const Route = createFileRoute("/__design-system")({ component: DesignSystemPage });
+export const Route = createFileRoute("/design-system/preview")({ component: DesignSystemPage });
 
 function DesignSystemPage() {
   if (!import.meta.env.DEV) return <main className="p-8"><h1 className="font-display text-3xl">Página interna</h1><p className="mt-2 text-muted-foreground">Esta rota só existe durante o desenvolvimento.</p></main>;
