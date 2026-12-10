@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, ArrowUpRight, CalendarRange, Clock3, Hand, Heart, Info, Layers3, MessageCircle, Puzzle, Shuffle } from "lucide-react";
+import { ArrowRight, ArrowUpRight, CalendarRange, Info, Layers3 } from "lucide-react";
 
 import { BonusCard } from "@/components/bonus-card";
 import { FrontCard } from "@/components/front-card";
@@ -8,13 +8,13 @@ import { SectionHeading } from "@/components/section-heading";
 import { StatusBadge } from "@/components/status-badge";
 import { bonuses, fronts, moments, officialMetrics, situations } from "@/data/toolbox";
 
-const situationIcons: Record<string, typeof Hand> = {
-  recusa: Hand,
-  frustracao: Puzzle,
-  "esperar-a-vez": Clock3,
-  irritabilidade: MessageCircle,
-  engajamento: Heart,
-  alternativa: Shuffle,
+const situationArtwork: Record<string, { src: string; position?: string; sprite?: boolean }> = {
+  recusa: { src: "/interface-art/situation-shortcuts/situations-sprite.png", position: "0%", sprite: true },
+  frustracao: { src: "/interface-art/situation-shortcuts/situations-sprite.png", position: "50%", sprite: true },
+  "esperar-a-vez": { src: "/interface-art/situation-shortcuts/wait-turn.png" },
+  irritabilidade: { src: "/interface-art/situation-shortcuts/situations-sprite.png", position: "100%", sprite: true },
+  engajamento: { src: "/interface-art/situation-shortcuts/engagement.png" },
+  alternativa: { src: "/interface-art/situation-shortcuts/alternative.png" },
 };
 
 const situationTones: Record<string, string> = {
@@ -155,7 +155,7 @@ function HomePage() {
           </div>
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
             {situations.map((situation) => {
-              const SituationIcon = situationIcons[situation.id] ?? Layers3;
+              const artwork = situationArtwork[situation.id];
               return (
                 <Link
                   key={situation.id}
@@ -165,9 +165,15 @@ function HomePage() {
                   className="group relative flex min-h-[176px] flex-col overflow-hidden rounded-[22px] border border-foreground/10 bg-paper p-4 transition-all duration-300 hover:-translate-y-1 hover:border-coral/40 hover:shadow-soft focus-visible:z-10 sm:min-h-[184px] sm:rounded-[24px] sm:p-5"
                 >
                   <div className="flex items-start justify-between">
-                    <span className={`relative grid size-12 place-items-center rounded-[18px] ${situationTones[situation.id] ?? "bg-secondary text-foreground"}`} aria-hidden="true">
-                      <span className="absolute -right-1 -top-1 size-3 rounded-full border-2 border-paper bg-coral/70" />
-                      <SituationIcon className="size-5" strokeWidth={1.8} />
+                    <span className={`relative grid size-14 shrink-0 place-items-center overflow-hidden rounded-[20px] p-1 ${situationTones[situation.id] ?? "bg-secondary text-foreground"}`} aria-hidden="true">
+                      {artwork.sprite ? (
+                        <span
+                          className="absolute inset-1 rounded-[15px] bg-no-repeat"
+                          style={{ backgroundImage: `url("${artwork.src}")`, backgroundSize: "300% 100%", backgroundPosition: `${artwork.position} center` }}
+                        />
+                      ) : (
+                        <img src={artwork.src} alt="" loading="lazy" decoding="async" className="size-full rounded-[15px] bg-paper/60 object-contain" />
+                      )}
                     </span>
                     <ArrowUpRight className="mt-1 size-4 text-foreground/35 transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-coral-dark" aria-hidden="true" />
                   </div>
