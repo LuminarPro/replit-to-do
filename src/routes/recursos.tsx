@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import {
   ArrowLeft,
@@ -27,13 +26,6 @@ interface ResourceSearch {
   recurso?: string;
 }
 
-const previewViews = [
-  { label: "Visão geral", position: "50% 50%", origin: "center", scale: 1 },
-  { label: "Recorte à esquerda", position: "left center", origin: "left center", scale: 1.65 },
-  { label: "Recorte central", position: "center", origin: "center", scale: 1.65 },
-  { label: "Recorte à direita", position: "right center", origin: "right center", scale: 1.65 },
-] as const;
-
 export const Route = createFileRoute("/recursos")({
   validateSearch: (search: Record<string, unknown>): ResourceSearch => ({
     ...(typeof search["frente"] === "string" ? { frente: search["frente"] } : {}),
@@ -60,54 +52,26 @@ function ResourcePreviewGallery({
   resource: OfficialResourceMetadata;
   frontColor: string | undefined;
 }) {
-  const [activeView, setActiveView] = useState(0);
-  const view = previewViews[activeView] ?? previewViews[0];
   const imageSrc = resourceArtworkSrc(resource.id);
 
   return (
     <figure className="overflow-hidden rounded-[var(--radius-card)] border border-foreground/10 p-3 shadow-[var(--shadow-card)] sm:p-5" style={{ backgroundColor: frontColor ?? "var(--paper)" }}>
-      <div className="relative isolate flex aspect-[1.58] items-center justify-center overflow-hidden rounded-[1.25rem] border border-white/80 bg-paper/80 p-3 sm:p-5">
+      <div className="relative isolate mx-auto flex aspect-[1.58] max-h-[360px] items-center justify-center overflow-hidden rounded-[1.25rem] border border-white/80 bg-paper/80 p-3 sm:p-5">
         <div className="absolute -left-10 -top-10 size-40 rounded-full bg-white/55 blur-2xl" aria-hidden="true" />
         <div className="absolute -bottom-16 -right-8 size-48 rounded-full bg-white/55 blur-2xl" aria-hidden="true" />
         <div className="absolute inset-x-8 inset-y-5 rotate-[-2deg] rounded-[1.2rem] border border-white/90 bg-white/55 shadow-sm" aria-hidden="true" />
-        <div className="relative z-10 h-full w-full min-h-0 overflow-hidden rounded-[1rem] border-[5px] border-white bg-paper shadow-[0_16px_38px_-22px_rgba(32,56,75,.5)]">
+        <div className="relative z-10 h-full w-full overflow-hidden rounded-[1rem] border-[5px] border-white bg-paper shadow-[0_16px_38px_-22px_rgba(32,56,75,.5)]">
           <img
             src={imageSrc}
-            alt={"Prévia ilustrativa reduzida de " + resource.name}
+            alt={"Prévia visual reduzida de " + resource.name}
             width={480}
             height={304}
-            className="h-full w-full object-cover transition-transform duration-200"
-            style={{ objectPosition: view.position, transformOrigin: view.origin, transform: "scale(" + view.scale + ")" }}
+            className="h-full w-full object-contain"
           />
         </div>
       </div>
-
-      <div className="mt-3 grid grid-cols-4 gap-2" aria-label="Recortes da prévia">
-        {previewViews.map((item, index) => (
-          <button
-            key={item.label}
-            type="button"
-            aria-label={item.label}
-            aria-pressed={activeView === index}
-            onClick={() => setActiveView(index)}
-            className={"relative aspect-[1.58] min-h-11 w-full overflow-hidden rounded-xl border-2 bg-paper p-1 transition focus-visible:outline-offset-2 " + (activeView === index ? "border-coral shadow-sm" : "border-white/80 hover:border-foreground/20")}
-          >
-            <img
-              src={imageSrc}
-              alt=""
-              width={480}
-              height={304}
-              className="h-full w-full rounded-lg object-cover"
-              style={{ objectPosition: item.position, transformOrigin: item.origin, transform: "scale(" + item.scale + ")" }}
-              loading="lazy"
-              decoding="async"
-            />
-          </button>
-        ))}
-      </div>
-      <figcaption className="mt-3 flex items-start gap-2 px-1 text-[11px] leading-5 text-foreground/75">
-        <Info className="mt-0.5 size-3.5 shrink-0" aria-hidden="true" />
-        Recortes visuais do material aprovado. O arquivo completo não é exibido nesta prévia.
+      <figcaption className="mt-3 px-1 text-[11px] leading-5 text-foreground/75">
+        Prévia visual reduzida do material. O arquivo completo não é exibido aqui.
       </figcaption>
     </figure>
   );

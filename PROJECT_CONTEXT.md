@@ -32,7 +32,7 @@ Scripts: `bun run typecheck`, `bun run lint`, `bun run build`, `bun run test`. A
 
 ## Apresentação visual dos recursos (10/12/2026)
 - O detalhe é um template único e reutilizável para os 40 recursos; o exemplo Cartas de situações serviu como referência de composição, não como escopo isolado.
-- O detalhe reúne galeria responsiva com recortes da prévia, frente, código, tipo e faixa etária oficial do catálogo, opções de PDF/guia com indisponibilidade explícita, objetivo e contexto de uso descritos no catálogo.
+- O detalhe reúne uma prévia responsiva única (sem recortes repetidos que pareçam materiais diferentes), identificação oficial, opções de PDF/guia com indisponibilidade explícita, objetivo e contexto de uso descritos no catálogo.
 - Os cards do catálogo usam moldura ilustrada e metadados compactos. A faixa exibida usa a faixa etária oficial do catálogo (4–12 anos) sem repetir todas as bandas de adaptação como se fossem prioridades.
 - Novas prévias reduzidas JPEG (480×304) derivadas de recortes autorizados das versões aprovadas: REC-02, REC-03, REC-04, REC-07, REC-10, REC-11, REC-12, REC-15 e REC-26. Mantidas as miniaturas WebP existentes para os demais recursos. Manifesto atualizado; PDFs integrais não foram adicionados.
 - Identidade visual existente mantida: DM Sans, Newsreader, fundos creme, cores das frentes e componentes arredondados. Layout reorganizado para desktop e empilhado com controles tocáveis em telas menores. Rodapé interno simplificado para uma faixa compacta em tom claro.
@@ -59,3 +59,8 @@ Scripts: `bun run typecheck`, `bun run lint`, `bun run build`, `bun run test`. A
 - Os JPGs de revisão aprovados permanecem versionados como registro; não são mais servidos na grade nem na galeria do app.
 - O template de detalhe permanece reutilizável para REC-01 a REC-40. A referência de Cartas de situações orienta a organização geral; textos e metadados seguem os dados oficiais por recurso.
 - Confirmação visual da prévia após este commit ainda pendente; só solicitar F5 após verificar a versão efetivamente carregada.
+
+
+## Ajuste da galeria de detalhes (10/12/2026)
+- Inspeção em tela móvel mostrou quatro botões que eram apenas recortes de uma mesma imagem e davam aparência de galeria com itens inexistentes. O componente comum foi simplificado para uma só prévia responsiva, inteira e enquadrada.
+- A alteração é compartilhada por REC-01 a REC-40; nenhuma página de recurso independente foi criada e nenhum texto clínico ou material foi alterado.
