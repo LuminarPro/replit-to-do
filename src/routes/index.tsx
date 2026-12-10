@@ -1,13 +1,30 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, ArrowUpRight, CalendarRange, Filter, Info, Layers3 } from "lucide-react";
+import { ArrowRight, ArrowUpRight, CalendarRange, Clock3, Hand, Heart, Info, Layers3, MessageCircle, Puzzle, Shuffle } from "lucide-react";
 
 import { BonusCard } from "@/components/bonus-card";
 import { FrontCard } from "@/components/front-card";
 import { HeroIllustration } from "@/components/hero-illustration";
-import { PilotCard } from "@/components/pilot-card";
 import { SectionHeading } from "@/components/section-heading";
 import { StatusBadge } from "@/components/status-badge";
 import { bonuses, fronts, moments, officialMetrics, situations } from "@/data/toolbox";
+
+const situationIcons: Record<string, typeof Hand> = {
+  recusa: Hand,
+  frustracao: Puzzle,
+  "esperar-a-vez": Clock3,
+  irritabilidade: MessageCircle,
+  engajamento: Heart,
+  alternativa: Shuffle,
+};
+
+const situationTones: Record<string, string> = {
+  recusa: "bg-[#F6E2DC] text-[#A94F45]",
+  frustracao: "bg-[#D6EBF6] text-[#365F78]",
+  "esperar-a-vez": "bg-[#FCEBC0] text-[#765F25]",
+  irritabilidade: "bg-[#FADDDC] text-[#9B514A]",
+  engajamento: "bg-[#E9DCF5] text-[#68527E]",
+  alternativa: "bg-[#DDF0DF] text-[#48694E]",
+};
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -137,21 +154,30 @@ function HomePage() {
             <p>Estes atalhos funcionam somente como filtros de catálogo e nunca como recomendação clínica.</p>
           </div>
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-            {situations.map((situation) => (
-              <Link
-                key={situation.id}
-                to="/recursos"
-                search={{ situacao: situation.id }}
-                className="group min-h-[142px] rounded-[22px] border border-foreground/10 bg-paper p-4 transition-all hover:-translate-y-1 hover:border-coral/50 sm:p-5"
-              >
-                <div className="flex items-center justify-between">
-                  <Filter className="size-4 text-coral-dark" aria-hidden="true" />
-                  <ArrowUpRight className="size-4 text-foreground/35 transition-colors group-hover:text-foreground" aria-hidden="true" />
-                </div>
-                <h3 className="mt-6 text-sm font-bold text-foreground">{situation.label}</h3>
-                <p className="mt-1 text-[11px] text-muted-foreground">Recorte do catálogo</p>
-              </Link>
-            ))}
+            {situations.map((situation) => {
+              const SituationIcon = situationIcons[situation.id] ?? Layers3;
+              return (
+                <Link
+                  key={situation.id}
+                  to="/recursos"
+                  search={{ situacao: situation.id }}
+                  aria-label={`Explorar no catálogo: ${situation.label}`}
+                  className="group relative flex min-h-[176px] flex-col overflow-hidden rounded-[22px] border border-foreground/10 bg-paper p-4 transition-all duration-300 hover:-translate-y-1 hover:border-coral/40 hover:shadow-soft focus-visible:z-10 sm:min-h-[184px] sm:rounded-[24px] sm:p-5"
+                >
+                  <div className="flex items-start justify-between">
+                    <span className={`relative grid size-12 place-items-center rounded-[18px] ${situationTones[situation.id] ?? "bg-secondary text-foreground"}`} aria-hidden="true">
+                      <span className="absolute -right-1 -top-1 size-3 rounded-full border-2 border-paper bg-coral/70" />
+                      <SituationIcon className="size-5" strokeWidth={1.8} />
+                    </span>
+                    <ArrowUpRight className="mt-1 size-4 text-foreground/35 transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-coral-dark" aria-hidden="true" />
+                  </div>
+                  <div className="mt-auto pt-4">
+                    <h3 className="text-sm font-bold leading-snug text-foreground">{situation.label}</h3>
+                    <p className="mt-1.5 text-[11px] font-medium text-muted-foreground">Explorar materiais</p>
+                  </div>
+                </Link>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -169,9 +195,15 @@ function HomePage() {
               </span>
             }
           />
-          <div className="grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {fronts.map((front) => <FrontCard key={front.id} front={front} />)}
-            <PilotCard />
+          <div className="grid grid-cols-1 gap-3 min-[480px]:grid-cols-6 sm:gap-5 lg:grid-cols-12">
+            {fronts.map((front, index) => {
+              const placement = index === 3
+                ? "min-[480px]:col-span-3 md:col-start-2 lg:col-span-4 lg:col-start-3"
+                : index === 4
+                  ? "min-[480px]:col-span-3 min-[480px]:col-start-4 md:col-start-4 lg:col-span-4 lg:col-start-7"
+                  : "min-[480px]:col-span-3 lg:col-span-4";
+              return <div key={front.id} className={placement}><FrontCard front={front} /></div>;
+            })}
           </div>
         </div>
       </section>
