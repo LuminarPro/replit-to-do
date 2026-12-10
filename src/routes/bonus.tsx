@@ -25,7 +25,7 @@ function BonusPage() {
       <PageIntro
         eyebrow="Seis bônus oficiais"
         title="Seis espaços, nenhum conteúdo antecipado."
-        description="A estrutura prevê seis bônus. Como os nomes oficiais não foram fornecidos, esta página usa apenas identificadores neutros e provisórios."
+        description="Conheça os nomes e as capas oficiais das seis coleções complementares. O acesso aos materiais será liberado após as revisões necessárias."
       >
         <Link to="/" className="inline-flex items-center gap-2 text-sm font-bold text-foreground">
           <ArrowLeft className="size-4" aria-hidden="true" />

@@ -1,24 +1,27 @@
-# Replit To-Do
+# Caixa de Ferramentas Terapêuticas TOD
 
-REPLIT-TOD
+Base inicial da plataforma profissional para psicólogas que trabalham com crianças de 4 a 12 anos com Transtorno Opositivo Desafiador (TOD).
 
-This project was built with [Lovable](https://lovable.dev).
+## Desenvolvimento
 
-## Build with Lovable
-
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/a7cbcf4a-170a-4842-bdac-f22676f3af52).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
-
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+O repositório permanece conectado ao projeto Lovable. Alterações feitas e enviadas para `main` sincronizam com o projeto. O trabalho desta etapa foi feito diretamente pelo Git.
 
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
+bun install
+bun run dev
+bun run build
+bun run typecheck
 ```
+
+## Arquitetura
+
+- React, TypeScript, TanStack Start/Router e Vite.
+- Páginas em `src/routes`, componentes compartilhados em `src/components` e estrutura oficial em `src/data`.
+- Aplicação estática e orientada a dados nesta etapa; não há login, pagamento, banco de dados nem armazenamento de informações clínicas.
+- Artes públicas em `public/interface-art` são WebP de marca, capas e prévias reduzidas autorizadas. PDFs, guias completos e vídeos comerciais não fazem parte do bundle.
+
+## Estado desta base
+
+A interface apresenta a estrutura do produto e identifica materiais pendentes de revisão e liberação comercial. Os atalhos de situação são filtros de navegação, nunca recomendações clínicas. Não há diagnósticos, tratamentos automatizados ou registros de pacientes.
+
+Consulte [PROJECT_CONTEXT.md](./PROJECT_CONTEXT.md) para convenções, fontes oficiais e pendências.

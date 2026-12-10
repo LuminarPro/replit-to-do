@@ -130,7 +130,7 @@ function HomePage() {
           <SectionHeading
             eyebrow="Atalhos de situação"
             title="Encontre um recorte do catálogo."
-            description="Os nomes oficiais dos seis atalhos ainda não foram fornecidos. Os rótulos abaixo são neutros e provisórios, sem conteúdo terapêutico."
+            description="Atalhos de navegação para explorar relações do catálogo. Eles não automatizam recomendações; a profissional decide se cada material faz sentido no contexto."
           />
           <div className="mb-6 flex items-start gap-3 rounded-2xl border border-foreground/10 bg-paper p-4 text-sm leading-6 text-muted-foreground">
             <Info className="mt-1 size-4 shrink-0 text-coral-dark" aria-hidden="true" />
@@ -149,7 +149,7 @@ function HomePage() {
                   <ArrowUpRight className="size-4 text-foreground/35 transition-colors group-hover:text-foreground" aria-hidden="true" />
                 </div>
                 <h3 className="mt-6 text-sm font-bold text-foreground">{situation.label}</h3>
-                <p className="mt-1 text-[11px] text-muted-foreground">Nome em revisão</p>
+                <p className="mt-1 text-[11px] text-muted-foreground">Recorte do catálogo</p>
               </Link>
             ))}
           </div>
@@ -169,7 +169,7 @@ function HomePage() {
               </span>
             }
           />
-          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-2 lg:grid-cols-3">
             {fronts.map((front) => <FrontCard key={front.id} front={front} />)}
             <PilotCard />
           </div>
@@ -181,7 +181,7 @@ function HomePage() {
           <SectionHeading
             eyebrow="Seis bônus"
             title="Uma estrutura reservada para o que vem depois."
-            description="Os seis bônus fazem parte da estrutura oficial, mas seus nomes e conteúdos ainda aguardam aprovação."
+            description="As seis coleções têm nomes oficiais e capas próprias; seus conteúdos continuam sujeitos às revisões e à liberação comercial."
             action={
               <Link to="/bonus" className="inline-flex items-center gap-2 text-sm font-bold text-foreground underline decoration-coral decoration-2 underline-offset-8">
                 Ver página de bônus

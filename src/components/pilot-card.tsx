@@ -1,22 +1,22 @@
+import { ArrowUpRight } from "lucide-react";
+import { Link } from "@tanstack/react-router";
+
 import { StatusBadge } from "@/components/status-badge";
 
 export function PilotCard() {
   return (
-    <article className="relative flex min-h-[340px] flex-col overflow-hidden rounded-[28px] bg-primary p-6 text-primary-foreground">
-      <div className="flex items-center justify-between">
-        <span className="text-xs font-extrabold uppercase tracking-[0.16em] text-primary-foreground/60">Piloto</span>
-        <StatusBadge inverse className="px-2.5 py-1 text-[9px]">Aguardando aprovação</StatusBadge>
+    <article className="flex min-h-[286px] flex-col overflow-hidden rounded-[24px] border border-foreground/10 bg-paper sm:min-h-[320px] sm:rounded-[28px]">
+      <div className="flex items-center justify-between gap-2 px-4 pt-4 sm:px-5 sm:pt-5">
+        <span className="text-[10px] font-extrabold uppercase tracking-[0.14em] text-coral-dark sm:text-xs">REC-01 · Prévia</span>
+        <StatusBadge className="border-foreground/10 bg-background px-2 py-1 text-[9px]">Aguardando aprovação</StatusBadge>
       </div>
-      <svg viewBox="0 0 240 120" className="my-auto w-full" fill="none" aria-hidden="true">
-        <circle cx="120" cy="60" r="48" stroke="currentColor" strokeWidth="2" opacity=".25" />
-        <circle cx="120" cy="60" r="34" stroke="currentColor" strokeWidth="2" opacity=".45" />
-        <circle cx="120" cy="60" r="20" fill="var(--coral)" />
-        <path d="M120 5v20M120 95v20M65 60h20M155 60h20" stroke="currentColor" strokeWidth="2" strokeLinecap="round" opacity=".7" />
-        <circle cx="172" cy="23" r="5" fill="var(--front-impulsivity)" />
-      </svg>
-      <div>
-        <h3 className="font-display text-[1.65rem] leading-tight tracking-[-0.03em]">Piloto</h3>
-        <p className="mt-3 text-sm leading-6 text-primary-foreground/65">Formato e condições de participação aguardando aprovação.</p>
+      <div className="flex min-h-36 flex-1 items-center justify-center px-5 py-3">
+        <img src="/interface-art/resources/REC-01.webp" alt="Prévia reduzida do recurso Cartas de situações" className="max-h-40 w-full object-contain" width={640} height={400} loading="lazy" />
+      </div>
+      <div className="border-t border-foreground/10 bg-background/70 p-4 sm:p-5">
+        <h3 className="font-display text-[1.3rem] leading-tight tracking-[-0.03em] text-foreground sm:text-[1.65rem]">Cartas de situações</h3>
+        <p className="mt-2 text-xs leading-5 text-muted-foreground">Tolerância à frustração · 4–12 anos · Baralho</p>
+        <Link to="/recursos" search={{ frente: "tolerancia" }} className="mt-3 inline-flex min-h-9 items-center gap-2 text-xs font-bold text-foreground underline decoration-foreground/25 underline-offset-4">Ver estrutura do catálogo <ArrowUpRight className="size-4" aria-hidden="true" /></Link>
       </div>
     </article>
   );
