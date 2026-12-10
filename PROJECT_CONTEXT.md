@@ -71,3 +71,7 @@ Scripts: `bun run typecheck`, `bun run lint`, `bun run build`, `bun run test`. A
 - Cada miniatura WebP foi composta com recortes reais da primeira página do PDF aprovado correspondente, em quadros harmonizados pela cor oficial da frente. Nenhuma arte, instrução ou dado terapêutico foi criado ou reescrito.
 - O caminho comum `/interface-art/resources/{id}.webp` continua alimentando os cards do catálogo e a imagem principal do detalhe; a substituição atualiza ambas as superfícies para esses nove IDs.
 - Os outros 31 recursos mantêm as miniaturas aprovadas existentes. Os PDFs e guias completos permaneceram fora dos assets públicos; somente WebPs reduzidos foram adicionados.
+
+
+## Cache das prévias visuais (10/12/2026)
+- O endereço compartilhado das miniaturas inclui a versão `v=miniaturas-20261210`, evitando que o navegador mantenha arquivos anteriores com o mesmo nome após a sincronização.
