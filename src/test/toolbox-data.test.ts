@@ -14,23 +14,23 @@ describe("Estrutura oficial TOD", () => {
   });
 
   it("mantém os três momentos de navegação", () => {
-    expect(moments.map((moment) => moment.label)).toEqual(["Antes", "Durante", "Depois"]);
+    expect(moments.map((moment) => moment.label)).toEqual(["Antes da sessão", "Durante a sessão", "Depois da sessão"]);
   });
 
   it("mantém exatamente seis atalhos provisórios de situação", () => {
     expect(situations).toHaveLength(6);
-    expect(situations.every((situation) => situation.id.startsWith("situacao-"))).toBe(true);
+    expect(situations.map((situation) => situation.id)).toEqual(["recusa", "frustracao", "esperar-a-vez", "irritabilidade", "engajamento", "alternativa"]);
   });
 
   it("mantém exatamente seis bônus sem nomes comerciais inventados", () => {
     expect(bonuses).toHaveLength(6);
     expect(bonuses.map((bonus) => bonus.label)).toEqual([
-      "Bônus 01",
-      "Bônus 02",
-      "Bônus 03",
-      "Bônus 04",
-      "Bônus 05",
-      "Bônus 06",
+      "Kit Plano B",
+      "Kit Planejamento de Sessões TOD",
+      "Mapa das Pequenas Conquistas",
+      "Kit Devolutivas TOD",
+      "Kit Da Sessão para Casa",
+      "Central de Demonstrações Visuais",
     ]);
   });
 
