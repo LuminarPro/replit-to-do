@@ -145,7 +145,7 @@ function ResourceDetailPage({
   onBack,
 }: {
   resource: OfficialResourceMetadata;
-  frontColor?: string;
+  frontColor: string | undefined;
   onBack: () => void;
 }) {
   return (
