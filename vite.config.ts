@@ -6,10 +6,18 @@
 // Never set ssr.external or resolve.external: the Worker has no runtime module resolution, so
 // the build fails. Never add compression (compressPublicAssets, vite-plugin-compression):
 // hosting already compresses at the edge.
-// You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
+// Keep the private bucket binding in generated Wrangler config so Git-triggered deployments
+// retain the same protected R2 storage binding configured for caixatod.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
 export default defineConfig({
+  nitro: {
+    cloudflare: {
+      wrangler: {
+        r2_buckets: [{ binding: "PRIVATE_FILES", bucket_name: "caixa-tod-private" }],
+      },
+    },
+  },
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this
