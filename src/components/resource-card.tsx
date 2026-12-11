@@ -52,7 +52,10 @@ export function ResourceCard({ resource }: { resource: OfficialResourceMetadata 
             <span className="mt-1 size-2 shrink-0 rounded-full" style={{ backgroundColor: front?.hex }} aria-hidden="true" />
             <span>{resource.front}</span>
           </p>
-          <p>Faixa etária: {resource.commercialAge}</p>
+          <div className="space-y-1.5">
+            <p><strong className="font-semibold text-foreground">Faixa prioritária:</strong> {resource.commercialAge}</p>
+            {resource.adaptationBands.length > 0 && <p><strong className="font-semibold text-foreground">Com adaptação:</strong> {resource.adaptationBands.join(", ")} anos</p>}
+          </div>
         </div>
         <Link
           to="/recursos"
