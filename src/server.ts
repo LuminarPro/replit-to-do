@@ -45,6 +45,14 @@ function isH3SwallowedErrorBody(body: string): boolean {
   }
 }
 
+function isPublicAssetPath(pathname: string): boolean {
+  return pathname === "/favicon.ico"
+    || pathname === "/robots.txt"
+    || pathname === "/assets"
+    || pathname.startsWith("/assets/")
+    || pathname.startsWith("/interface-art/");
+}
+
 // Hosting compresses every response at the edge. Never compress a body (gzip, brotli,
 // CompressionStream) or set content-encoding here or in a server route: the body gets encoded
 // twice and renders garbled.
@@ -52,22 +60,25 @@ export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     try {
       const pathname = new URL(request.url).pathname;
+      const candidate = env && typeof env === "object" ? env as Record<string, unknown> : undefined;
+      const hasHomologationBindings = candidate
+        && "HOMOLOGATION_PASSWORD" in candidate
+        && "HOMOLOGATION_SIGNING_KEY" in candidate
+        && "PRIVATE_FILES" in candidate;
+      // Nitro invokes this entry with Request only. Read runtime bindings from its request context.
+      const requestRuntime = request as Request & {
+        runtime?: { cloudflare?: { env?: unknown } };
+      };
+      const runtimeEnv = hasHomologationBindings ? candidate : requestRuntime.runtime?.cloudflare?.env;
+
       if (pathname === "/homologacao" || pathname.startsWith("/homologacao/")) {
-        const candidate = env && typeof env === "object" ? env as Record<string, unknown> : undefined;
-        const hasHomologationBindings = candidate
-          && "HOMOLOGATION_PASSWORD" in candidate
-          && "HOMOLOGATION_SIGNING_KEY" in candidate
-          && "PRIVATE_FILES" in candidate;
-        // Nitro calls the server entry with Request only; Cloudflare bindings live here.
-        const requestRuntime = request as Request & {
-          runtime?: { cloudflare?: { env?: unknown } };
-        };
-        const runtimeEnv = requestRuntime.runtime?.cloudflare?.env;
-        return await homologationWorker.fetch(
-          request,
-          hasHomologationBindings ? candidate : runtimeEnv,
-          ctx,
-        );
+        return await homologationWorker.fetch(request, runtimeEnv, ctx);
+      }
+      if (!isPublicAssetPath(pathname) && !(await homologationWorker.isAuthenticated(request, runtimeEnv))) {
+        return new Response(null, {
+          status: 303,
+          headers: { location: "/homologacao", "cache-control": "private, no-store" },
+        });
       }
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
