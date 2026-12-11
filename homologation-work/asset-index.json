@@ -1,0 +1,1114 @@
+{
+  "version": 1,
+  "resources": [
+    {
+      "id": "REC-01",
+      "name": "Cartas de situações",
+      "front": "Tolerância à frustração",
+      "format": "Baralho",
+      "agePriority": [
+        "4–6"
+      ],
+      "ageAdaptable": [
+        "7–9",
+        "10–12"
+      ],
+      "objective": "Apoio lúdico para explorar possibilidades diante de contratempos fictícios. Não é instrumento de avaliação, medida de tolerância ou tarefa com resposta correta.",
+      "approvalStatus": "Aprovado visual e editorialmente pela direção estratégica",
+      "resourceRef": "pdf/REC-01/resource",
+      "resourceKey": "sha256/e97e1a3c383b9689925cc147634af555537275034ec3e781b5bbd3ea0f15a13c.pdf",
+      "guideRef": "pdf/REC-01/guide",
+      "guideKey": "sha256/d07ce38ef3499bd7f4b42a264a5146e4db944fd8a62fb980a4cdbe952c0d43ec.pdf"
+    },
+    {
+      "id": "REC-02",
+      "name": "Jogo das tentativas",
+      "front": "Tolerância à frustração",
+      "format": "Jogo",
+      "agePriority": [
+        "7–9"
+      ],
+      "ageAdaptable": [
+        "4–6",
+        "10–12"
+      ],
+      "objective": "Jogo cooperativo opcional para experimentar ações breves e escolhas diante de um desafio de baixa demanda. Não mede tolerância à frustração nem promete desenvolvimento de habilidade.",
+      "approvalStatus": "Versão vigente aprovada pela proprietária em 10/12/2026; classificação etária aprovada.",
+      "resourceRef": "pdf/REC-02/resource",
+      "resourceKey": "sha256/3ad5f8e10826e2717bbc871b236b1f9b52374bd2d2cc96379574c006516c575c.pdf",
+      "guideRef": "pdf/REC-02/guide",
+      "guideKey": "sha256/047701bc1641d67645525a0c1a05273b08f269d02e3355c7f2e4c685e5c95512.pdf"
+    },
+    {
+      "id": "REC-03",
+      "name": "Trilha das alternativas",
+      "front": "Tolerância à frustração",
+      "format": "Jogo",
+      "agePriority": [
+        "7–9",
+        "10–12"
+      ],
+      "ageAdaptable": [
+        "4–6"
+      ],
+      "objective": "Explorar alternativas diante de uma tentativa difícil por meio de seis estações opcionais, mantendo a possibilidade de mudar de ideia ou parar.",
+      "approvalStatus": "Versão vigente aprovada pela proprietária em 10/12/2026; classificação etária aprovada.",
+      "resourceRef": "pdf/REC-03/resource",
+      "resourceKey": "sha256/7343bbf6e9fbef97b471589404905b06533a70e127ac64ef231f95ba5257d710.pdf",
+      "guideRef": "pdf/REC-03/guide",
+      "guideKey": "sha256/b06e3e246c09137ba69f07c9774c67023d192a442cdae8f58131c450bc37e551.pdf"
+    },
+    {
+      "id": "REC-04",
+      "name": "Quebra-cabeça por etapas",
+      "front": "Tolerância à frustração",
+      "format": "Atividade",
+      "agePriority": [
+        "4–6"
+      ],
+      "ageAdaptable": [
+        "7–9",
+        "10–12"
+      ],
+      "objective": "Oferecer uma superfície flexível para organizar peças ou ideias em partes escolhidas pela criança.",
+      "approvalStatus": "Versão vigente aprovada pela proprietária em 10/12/2026; classificação etária aprovada.",
+      "resourceRef": "pdf/REC-04/resource",
+      "resourceKey": "sha256/4a5f6dd415a16599d0c7711f2e74acef3d3f5111a28f6028aad5632ad12aa20b.pdf",
+      "guideRef": "pdf/REC-04/guide",
+      "guideKey": "sha256/8ffa93a35b4b51ad52756050dd5503d2c2c49109ba963b112bc112a228e1c9e8.pdf"
+    },
+    {
+      "id": "REC-05",
+      "name": "História em aberto",
+      "front": "Tolerância à frustração",
+      "format": "Atividade",
+      "agePriority": [
+        "4–6",
+        "7–9"
+      ],
+      "ageAdaptable": [
+        "10–12"
+      ],
+      "objective": "Convidar a criar uma história com diferentes possibilidades de continuação, sem exigir solução ou final positivo.",
+      "approvalStatus": "Aprovado visual e editorialmente pela direção estratégica.",
+      "resourceRef": "pdf/REC-05/resource",
+      "resourceKey": "sha256/466d23575eefe46fd0a1d9b6a08c85a01def79cfb33ee8cd03d866064c2ce841.pdf",
+      "guideRef": "pdf/REC-05/guide",
+      "guideKey": "sha256/ec32bfeb6611885c0dae8cd1ac8a1edf8e98837370fc9ef3e4299f345837d6f3.pdf"
+    },
+    {
+      "id": "REC-06",
+      "name": "Cartões de pausa",
+      "front": "Tolerância à frustração",
+      "format": "Baralho",
+      "agePriority": [
+        "4–6"
+      ],
+      "ageAdaptable": [
+        "7–9",
+        "10–12"
+      ],
+      "objective": "Disponibilizar formas visuais de comunicar pausa, continuidade e retorno, de acordo com a situação e a preferência da criança.",
+      "approvalStatus": "Aprovado visual e editorialmente pela direção estratégica.",
+      "resourceRef": "pdf/REC-06/resource",
+      "resourceKey": "sha256/a91d7d0a83737a61158f5108b7fa00daba402713979421339cf655f68b29671d.pdf",
+      "guideRef": "pdf/REC-06/guide",
+      "guideKey": "sha256/c14bdaa8b7979f1ff6beabe38ba5ce247bfc3143edf2efe1e300b31f77a7cb33.pdf"
+    },
+    {
+      "id": "REC-07",
+      "name": "Meu plano",
+      "front": "Tolerância à frustração",
+      "format": "Atividade",
+      "agePriority": [
+        "10–12"
+      ],
+      "ageAdaptable": [
+        "4–6",
+        "7–9"
+      ],
+      "objective": "Atividade visual para apoiar a escolha compartilhada de um próximo passo, apoio possível ou alternativa. O preenchimento é opcional e o plano pode mudar.",
+      "approvalStatus": "Versão vigente aprovada pela proprietária em 10/12/2026; classificação etária aprovada.",
+      "resourceRef": "pdf/REC-07/resource",
+      "resourceKey": "sha256/0eb4c186127edfe681a734757c6e0a3a6e4834268877ded7b4d519309ccbf938.pdf",
+      "guideRef": "pdf/REC-07/guide",
+      "guideKey": "sha256/a139a689d47c6434165e27206a29eddf94d328da3f14fe367320463dccebf61b.pdf"
+    },
+    {
+      "id": "REC-08",
+      "name": "Registro visual",
+      "front": "Tolerância à frustração",
+      "format": "Ferramenta visual",
+      "agePriority": [],
+      "ageAdaptable": [],
+      "objective": "Organizar visualmente observações que a profissional decidir registrar, sem transformar a folha em escala ou julgamento.",
+      "approvalStatus": "Aprovado visual e editorialmente pela direção estratégica.",
+      "resourceRef": "pdf/REC-08/resource",
+      "resourceKey": "sha256/601e0b5529064aa02c91a9a9893eea5f3b52abbe14ea0b0441b5273d2b32302b.pdf",
+      "guideRef": "pdf/REC-08/guide",
+      "guideKey": "sha256/4f02bda5207e474f13bcc0a9ffc04854f0ce8aa80894bad935058dc57c42123a.pdf"
+    },
+    {
+      "id": "REC-09",
+      "name": "Cartas de emoções",
+      "front": "Raiva e regulação emocional",
+      "format": "Baralho",
+      "agePriority": [
+        "4–6"
+      ],
+      "ageAdaptable": [
+        "7–9",
+        "10–12"
+      ],
+      "objective": "Oferecer palavras e imagens opcionais para conversar sobre emoções, sem supor o que a criança sente.",
+      "approvalStatus": "Aprovado visual e editorialmente",
+      "resourceRef": "pdf/REC-09/resource",
+      "resourceKey": "sha256/1a46a14fc1e9ecf72648aa1738096abacc336226f3d233cb39fc99884fcdc26c.pdf",
+      "guideRef": "pdf/REC-09/guide",
+      "guideKey": "sha256/58e42849d259f74bc7db3c895392b36884ad51c2e3362a81df316e1d93e60366.pdf"
+    },
+    {
+      "id": "REC-10",
+      "name": "Termômetro visual",
+      "front": "Raiva e regulação emocional",
+      "format": "Ferramenta visual",
+      "agePriority": [
+        "4–6",
+        "7–9"
+      ],
+      "ageAdaptable": [
+        "10–12"
+      ],
+      "objective": "Apoio visual opcional para a criança indicar como percebe o momento e, se quiser, selecionar uma forma de apoio. Não é escala clínica, medida de risco ou instrumento psicológico.",
+      "approvalStatus": "Versão vigente aprovada pela proprietária em 10/12/2026; classificação etária aprovada.",
+      "resourceRef": "pdf/REC-10/resource",
+      "resourceKey": "sha256/0dfaba1f122db329462867cc242b938da5620ca2dde9d13e589fe06e3a674a56.pdf",
+      "guideRef": "pdf/REC-10/guide",
+      "guideKey": "sha256/9a2ba51b4e54436760bce91a4b1f9d9923a4a29a7f85166bd1c21f168f0f61b0.pdf"
+    },
+    {
+      "id": "REC-11",
+      "name": "Mapa do corpo",
+      "front": "Raiva e regulação emocional",
+      "format": "Atividade",
+      "agePriority": [
+        "4–6"
+      ],
+      "ageAdaptable": [
+        "7–9",
+        "10–12"
+      ],
+      "objective": "Oferecer uma superfície opcional para a criança apontar, desenhar ou nomear sensações corporais percebidas.",
+      "approvalStatus": "Versão vigente aprovada pela proprietária em 10/12/2026; classificação etária aprovada.",
+      "resourceRef": "pdf/REC-11/resource",
+      "resourceKey": "sha256/f0e604a7be81f6fcf9da6d93e0acb1b20aaad7a1acac1f229c9284c6693fde87.pdf",
+      "guideRef": "pdf/REC-11/guide",
+      "guideKey": "sha256/aa172eeb4afa6766165337f3941e9df8b36f7c613974917f5229bfea6b1c5af6.pdf"
+    },
+    {
+      "id": "REC-12",
+      "name": "Sequência visual",
+      "front": "Raiva e regulação emocional",
+      "format": "Ferramenta visual",
+      "agePriority": [
+        "4–6",
+        "7–9"
+      ],
+      "ageAdaptable": [
+        "10–12"
+      ],
+      "objective": "Ajudar a tornar uma sequência de acontecimentos compreensível e revisável por meio de imagens ou palavras.",
+      "approvalStatus": "Versão vigente aprovada pela proprietária em 10/12/2026; classificação etária aprovada.",
+      "resourceRef": "pdf/REC-12/resource",
+      "resourceKey": "sha256/7116e3ce89eda8a8b905adc0c6faab01e9c3760de794b682af03f9189b8fa3f9.pdf",
+      "guideRef": "pdf/REC-12/guide",
+      "guideKey": "sha256/08bf555323dd52c19578d5e4840b59e7b982020dd7634b9d545917b10a1a0757.pdf"
+    },
+    {
+      "id": "REC-13",
+      "name": "Roda de possibilidades",
+      "front": "Raiva e regulação emocional",
+      "format": "Ferramenta visual",
+      "agePriority": [
+        "7–9",
+        "10–12"
+      ],
+      "ageAdaptable": [
+        "4–6"
+      ],
+      "objective": "Tornar visíveis seis possibilidades de ação para que a criança possa escolher uma opção realmente disponível, propor outra ou passar.",
+      "approvalStatus": "Aprovado visual e editorialmente pela direção estratégica.",
+      "resourceRef": "pdf/REC-13/resource",
+      "resourceKey": "sha256/4b43ddcd446c5ee8e0c84897d478376d13fdd3604b42cf0cab36702ebd6680bd.pdf",
+      "guideRef": "pdf/REC-13/guide",
+      "guideKey": "sha256/375cc738f1f93876f8075d93b993cc1bcd397691a841e8a2f3bd1b1095aaedc7.pdf"
+    },
+    {
+      "id": "REC-14",
+      "name": "História ilustrada",
+      "front": "Raiva e regulação emocional",
+      "format": "Atividade",
+      "agePriority": [
+        "4–6",
+        "7–9"
+      ],
+      "ageAdaptable": [
+        "10–12"
+      ],
+      "objective": "Apoiar a construção de uma narrativa sobre mudanças, comunicação e possibilidades de apoio, usando cenas selecionáveis e espaço livre.",
+      "approvalStatus": "Aprovado visual e editorialmente pela direção estratégica; pendências técnicas e comerciais permanecem.",
+      "resourceRef": "pdf/REC-14/resource",
+      "resourceKey": "sha256/0f8eaca77bd8d3102c0af2bd789dffd8ece09c6ee9bfb6fde5cb86b70ab6db32.pdf",
+      "guideRef": "pdf/REC-14/guide",
+      "guideKey": "sha256/6b85b295607f6416a46c381b7697c1c5b3875e73028e7e15cc5e071ec6872c2a.pdf"
+    },
+    {
+      "id": "REC-15",
+      "name": "Cartões de comunicação",
+      "front": "Raiva e regulação emocional",
+      "format": "Baralho",
+      "agePriority": [
+        "4–6"
+      ],
+      "ageAdaptable": [
+        "7–9",
+        "10–12"
+      ],
+      "objective": "Oferecer cartões para comunicar preferências e necessidades de interação por fala, gesto ou apontamento.",
+      "approvalStatus": "Versão vigente aprovada pela proprietária em 10/12/2026; classificação etária aprovada.",
+      "resourceRef": "pdf/REC-15/resource",
+      "resourceKey": "sha256/3d0db659be623a0d0b980dc3501f7bf0fed6b4310d59cfef6318a38f54c7dad5.pdf",
+      "guideRef": "pdf/REC-15/guide",
+      "guideKey": "sha256/0844ec07b5662cfea47b62fa23b411510170b9c40c0ed914d189e0f9033f6f67.pdf"
+    },
+    {
+      "id": "REC-16",
+      "name": "Diário visual",
+      "front": "Raiva e regulação emocional",
+      "format": "Atividade",
+      "agePriority": [
+        "10–12"
+      ],
+      "ageAdaptable": [
+        "4–6",
+        "7–9"
+      ],
+      "objective": "Oferecer duas formas opcionais de registro: uma página visual estruturada e outra inteiramente livre.",
+      "approvalStatus": "Aprovado visual e editorialmente pela direção estratégica; pendências técnicas e comerciais permanecem.",
+      "resourceRef": "pdf/REC-16/resource",
+      "resourceKey": "sha256/a561cebd34d165d2d01e9fde6d307b520e9ede1d14a78b9e59f3db3f0c9e8f0b.pdf",
+      "guideRef": "pdf/REC-16/guide",
+      "guideKey": "sha256/3a3fe91c524dcae0b77df64b5c4a80b230b9d220c40a0886143dce2889af5cd0.pdf"
+    },
+    {
+      "id": "REC-17",
+      "name": "Cartas de alternativas",
+      "front": "Oposição e flexibilidade",
+      "format": "Baralho",
+      "agePriority": [
+        "7–9",
+        "10–12"
+      ],
+      "ageAdaptable": [
+        "4–6"
+      ],
+      "objective": "Tornar visíveis diferentes próximos passos diante de uma atividade, sem impor uma resposta preferida.",
+      "approvalStatus": "Aprovado visual e editorialmente pela direção estratégica",
+      "resourceRef": "pdf/REC-17/resource",
+      "resourceKey": "sha256/25b093a7b3ddd1a621c5227e11ec1658c10550e0283f68208b59ccc65990a44c.pdf",
+      "guideRef": "pdf/REC-17/guide",
+      "guideKey": "sha256/a089d1e288cc397d6692e4e399f9d030dcf87e435f7e345582b89ff9962780db.pdf"
+    },
+    {
+      "id": "REC-18",
+      "name": "Jogo das duas opções",
+      "front": "Oposição e flexibilidade",
+      "format": "Jogo",
+      "agePriority": [
+        "4–6",
+        "7–9"
+      ],
+      "ageAdaptable": [
+        "10–12"
+      ],
+      "objective": "Jogar com decisões simples entre duas possibilidades reais, aceitando uma terceira ideia, observar ou passar.",
+      "approvalStatus": "Aprovado visual e editorialmente pela direção estratégica.",
+      "resourceRef": "pdf/REC-18/resource",
+      "resourceKey": "sha256/72ae83800ae6f610f1ba888f95cbe885d815c37afb36395d8ea29e9e404fe236.pdf",
+      "guideRef": "pdf/REC-18/guide",
+      "guideKey": "sha256/724a752ff77d98ae6c2d6c5beabd8f2f682e0c7746070848c46444fc22d11b92.pdf"
+    },
+    {
+      "id": "REC-19",
+      "name": "Trilha de caminhos",
+      "front": "Oposição e flexibilidade",
+      "format": "Jogo",
+      "agePriority": [
+        "10–12"
+      ],
+      "ageAdaptable": [
+        "4–6",
+        "7–9"
+      ],
+      "objective": "Experimentar rotas alternativas em um tabuleiro com bifurcações reais, retornos e pontos de encontro, sem percurso único obrigatório.",
+      "approvalStatus": "Aprovado visual e editorialmente pela direção estratégica.",
+      "resourceRef": "pdf/REC-19/resource",
+      "resourceKey": "sha256/98c6fcf5af2012ba581f0f039c2e5c2fc8636adb17bf99b5d263ed976c338926.pdf",
+      "guideRef": "pdf/REC-19/guide",
+      "guideKey": "sha256/8948c48235d81bc86a362cd2c8675659f9fcf53231cc1a6ad2272a1c26f06292.pdf"
+    },
+    {
+      "id": "REC-20",
+      "name": "História com mudança",
+      "front": "Oposição e flexibilidade",
+      "format": "Atividade",
+      "agePriority": [
+        "7–9",
+        "10–12"
+      ],
+      "ageAdaptable": [
+        "4–6"
+      ],
+      "objective": "Explorar uma mudança de plano em uma história fictícia e criar diferentes continuações sem exigir adaptação a uma situação pessoal.",
+      "approvalStatus": "Aprovado visual e editorialmente pela direção estratégica.",
+      "resourceRef": "pdf/REC-20/resource",
+      "resourceKey": "sha256/19892ec2cb5775b3bcf8e0ba2d87fb2f49dd945893cd1c0171e8b112f0da8ecb.pdf",
+      "guideRef": "pdf/REC-20/guide",
+      "guideKey": "sha256/da48d97ae92ca604d38dc1d7f9a92fc31cef3cb03b42d25effcf95f01ef45ec5.pdf"
+    },
+    {
+      "id": "REC-21",
+      "name": "Cartões de combinado",
+      "front": "Oposição e flexibilidade",
+      "format": "Baralho",
+      "agePriority": [
+        "10–12"
+      ],
+      "ageAdaptable": [
+        "4–6",
+        "7–9"
+      ],
+      "objective": "Apoiar conversas para tornar combinados claros, possíveis e revisáveis entre profissional e criança.",
+      "approvalStatus": "Aprovado visual e editorialmente pela direção estratégica.",
+      "resourceRef": "pdf/REC-21/resource",
+      "resourceKey": "sha256/527c6c4030a53a3083c2c2e8824982b9b6f2045fce6d67d928b19e9bb96fdc3f.pdf",
+      "guideRef": "pdf/REC-21/guide",
+      "guideKey": "sha256/17622172e8822323eabdef40ac90f29a83379e87096d605bbea65944ef2bbbc5.pdf"
+    },
+    {
+      "id": "REC-22",
+      "name": "Regra que muda",
+      "front": "Oposição e flexibilidade",
+      "format": "Jogo",
+      "agePriority": [
+        "7–9",
+        "10–12"
+      ],
+      "ageAdaptable": [
+        "4–6"
+      ],
+      "objective": "Brincar de classificar formas e experimentar, com aviso, uma mudança de regra combinada.",
+      "approvalStatus": "Aprovado visual e editorialmente pela direção estratégica.",
+      "resourceRef": "pdf/REC-22/resource",
+      "resourceKey": "sha256/fef4788a5ecce18404cfe2f77b2744c2a4825c840f92a83412ff06cf7220ca1c.pdf",
+      "guideRef": "pdf/REC-22/guide",
+      "guideKey": "sha256/d75223b88193d2faf923749ec94a89a0f6fc8171e8034ca4bcabd17c6fbb9503.pdf"
+    },
+    {
+      "id": "REC-23",
+      "name": "Mapa de escolhas",
+      "front": "Oposição e flexibilidade",
+      "format": "Ferramenta visual",
+      "agePriority": [
+        "10–12"
+      ],
+      "ageAdaptable": [
+        "4–6",
+        "7–9"
+      ],
+      "objective": "Organizar opções disponíveis e explorar consequências práticas e imediatas de cada escolha, sem classificar respostas como boas ou ruins.",
+      "approvalStatus": "Aprovado visual e editorialmente pela direção estratégica.",
+      "resourceRef": "pdf/REC-23/resource",
+      "resourceKey": "sha256/8abfdd6762601c6a423831ec85ca8eb604838db8d338fc33015804526f12c4f6.pdf",
+      "guideRef": "pdf/REC-23/guide",
+      "guideKey": "sha256/08db186510fd9e7d466e87381eedfb81f1b2d4bd96328539450caef2b3b2a4ba.pdf"
+    },
+    {
+      "id": "REC-24",
+      "name": "Roteiro de negociação",
+      "front": "Oposição e flexibilidade",
+      "format": "Atividade",
+      "agePriority": [
+        "7–9",
+        "10–12"
+      ],
+      "ageAdaptable": [
+        "4–6"
+      ],
+      "objective": "Oferecer um roteiro flexível para que as pessoas envolvidas expressem interesses e explorem alternativas viáveis, sem exigir acordo.",
+      "approvalStatus": "Aprovado visual e editorialmente pela direção estratégica; pendências técnicas e comerciais permanecem.",
+      "resourceRef": "pdf/REC-24/resource",
+      "resourceKey": "sha256/882d047d4e548a6e54622d5e33dfc17376eb669890aef826e66f10d7facb943b.pdf",
+      "guideRef": "pdf/REC-24/guide",
+      "guideKey": "sha256/5fe12eae5826ba8c41f68af78513a49b8ec77705d6f6d69bf38856a8d3607ad7.pdf"
+    },
+    {
+      "id": "REC-25",
+      "name": "Cartões de pausa e escolha",
+      "front": "Impulsividade e autorregulação",
+      "format": "Baralho",
+      "agePriority": [
+        "4–6"
+      ],
+      "ageAdaptable": [
+        "7–9",
+        "10–12"
+      ],
+      "objective": "Apresentar ideias opcionais para interromper uma ação, observar o momento e considerar um próximo passo, sem sequência obrigatória.",
+      "approvalStatus": "Aprovado visual e editorialmente pela direção estratégica.",
+      "resourceRef": "pdf/REC-25/resource",
+      "resourceKey": "sha256/03523e5e8d4590233a5facb07d82648f98ad07f49e11de52c747478559c7dba2.pdf",
+      "guideRef": "pdf/REC-25/guide",
+      "guideKey": "sha256/15508a39adcb431ee3894903145fd15babb098ac21c118cea1c5cf0d83f3362d.pdf"
+    },
+    {
+      "id": "REC-26",
+      "name": "Jogo da vez",
+      "front": "Impulsividade e autorregulação",
+      "format": "Jogo",
+      "agePriority": [
+        "7–9",
+        "10–12"
+      ],
+      "ageAdaptable": [
+        "4–6"
+      ],
+      "objective": "Criar uma brincadeira cooperativa com turnos visíveis, convite para esperar, passar, pedir ajuda ou escolher o próximo participante.",
+      "approvalStatus": "Versão vigente aprovada pela proprietária em 10/12/2026; classificação etária aprovada.",
+      "resourceRef": "pdf/REC-26/resource",
+      "resourceKey": "sha256/d41294a38d9206cb84dff6418585e7af5d10728c124a57aa2bb8e8f13795e207.pdf",
+      "guideRef": "pdf/REC-26/guide",
+      "guideKey": "sha256/1dc2aa67e28304bc80bb1b6f25430f69de05f9116489a71b94f18ce927d72b77.pdf"
+    },
+    {
+      "id": "REC-27",
+      "name": "Semáforo das ações",
+      "front": "Impulsividade e autorregulação",
+      "format": "Ferramenta visual",
+      "agePriority": [
+        "4–6"
+      ],
+      "ageAdaptable": [
+        "7–9",
+        "10–12"
+      ],
+      "objective": "Deixar visíveis três possibilidades de resposta diante de uma ação: pausar, escolher uma opção ou seguir/encerrar.",
+      "approvalStatus": "Aprovado visual e editorialmente pela direção estratégica",
+      "resourceRef": "pdf/REC-27/resource",
+      "resourceKey": "sha256/e31740331bcf26d4db7d923c1c92c90ee64e92ce6905dd0b4ce8b7d0f1b06fe5.pdf",
+      "guideRef": "pdf/REC-27/guide",
+      "guideKey": "sha256/4b4618d81128e36f4a63a41f938b095cb83a3d66492969be09ed13ca737a1e5e.pdf"
+    },
+    {
+      "id": "REC-28",
+      "name": "Sequência de tarefa",
+      "front": "Impulsividade e autorregulação",
+      "format": "Ferramenta visual",
+      "agePriority": [
+        "7–9",
+        "10–12"
+      ],
+      "ageAdaptable": [
+        "4–6"
+      ],
+      "objective": "Tornar visíveis partes de uma tarefa que podem ser reorganizadas, repetidas, puladas ou deixadas em aberto.",
+      "approvalStatus": "Aprovado visual e editorialmente pela direção estratégica; pendências técnicas e comerciais permanecem.",
+      "resourceRef": "pdf/REC-28/resource",
+      "resourceKey": "sha256/bf9e4cb3c6eab05102614721f0ce9b8f7f0b2143964b87bdd058afa542b360ae.pdf",
+      "guideRef": "pdf/REC-28/guide",
+      "guideKey": "sha256/f219cca744db7eeeb012a0555c862ee69c616e981762f010ee5fdff827a454c7.pdf"
+    },
+    {
+      "id": "REC-29",
+      "name": "Desafio de observação",
+      "front": "Impulsividade e autorregulação",
+      "format": "Jogo",
+      "agePriority": [
+        "4–6"
+      ],
+      "ageAdaptable": [
+        "7–9",
+        "10–12"
+      ],
+      "objective": "Propor missões curtas e opcionais de observação do ambiente, em formato de jogo sem pontuação ou rapidez.",
+      "approvalStatus": "Aprovado visual e editorialmente pela direção estratégica; pendências técnicas e comerciais permanecem.",
+      "resourceRef": "pdf/REC-29/resource",
+      "resourceKey": "sha256/a0f95a648afdeeaec65e4b3aa5f213b2a45ed1e76d69940136bf0b41f986d0fb.pdf",
+      "guideRef": "pdf/REC-29/guide",
+      "guideKey": "sha256/bd7ba527cfdbdde76fb8ba3567a195a482f1fdb8406c87168b2105e8988fff7d.pdf"
+    },
+    {
+      "id": "REC-30",
+      "name": "Cartão de espera",
+      "front": "Impulsividade e autorregulação",
+      "format": "Ferramenta visual",
+      "agePriority": [
+        "4–6"
+      ],
+      "ageAdaptable": [
+        "7–9",
+        "10–12"
+      ],
+      "objective": "Comunicar uma espera sem presumir sua duração e mostrar atividades disponíveis, incluindo ficar sem atividade ou passar.",
+      "approvalStatus": "Aprovado visual e editorialmente pela direção estratégica.",
+      "resourceRef": "pdf/REC-30/resource",
+      "resourceKey": "sha256/6a9588c48fdd6d18df70ec7de4842c57062fe068a50e6191741ae1523f4eb24c.pdf",
+      "guideRef": "pdf/REC-30/guide",
+      "guideKey": "sha256/3d473dc8ed5b80d96069d15fc2910af4baf09aef25de73a6b5246b4d19d10053.pdf"
+    },
+    {
+      "id": "REC-31",
+      "name": "Trilha de passos",
+      "front": "Impulsividade e autorregulação",
+      "format": "Jogo",
+      "agePriority": [
+        "7–9",
+        "10–12"
+      ],
+      "ageAdaptable": [
+        "4–6"
+      ],
+      "objective": "Transformar etapas de uma tarefa em um jogo de percurso opcional, no qual o marcador avança por convite e pode mudar de direção ou parar.",
+      "approvalStatus": "Aprovado visual e editorialmente pela direção estratégica; pendências técnicas e comerciais permanecem.",
+      "resourceRef": "pdf/REC-31/resource",
+      "resourceKey": "sha256/dc7bef75af1bace90643c4657b1e606040fe57157cdcca7da74b1d76f939314c.pdf",
+      "guideRef": "pdf/REC-31/guide",
+      "guideKey": "sha256/ebc585f8250b6957ef5559ec747e153b36b2f786d10ce93b67c7135601229bd0.pdf"
+    },
+    {
+      "id": "REC-32",
+      "name": "Plano começo-meio-fim",
+      "front": "Impulsividade e autorregulação",
+      "format": "Atividade",
+      "agePriority": [
+        "7–9",
+        "10–12"
+      ],
+      "ageAdaptable": [
+        "4–6"
+      ],
+      "objective": "Apoiar a criança a visualizar possíveis etapas de uma atividade escolhida, com espaço para rever o plano.",
+      "approvalStatus": "Aprovado visual e editorialmente pela direção estratégica",
+      "resourceRef": "pdf/REC-32/resource",
+      "resourceKey": "sha256/b551ef079ab67a1ae3c14cb2773a61f83016aa262810b8aafc23c2f275a6227c.pdf",
+      "guideRef": "pdf/REC-32/guide",
+      "guideKey": "sha256/5c4aa7b7bd11961e320afedb7d2f0724cf4baa26ca23168b607fe5b3119e9b80.pdf"
+    },
+    {
+      "id": "REC-33",
+      "name": "Cartas de preferências",
+      "front": "Engajamento e vínculo",
+      "format": "Baralho",
+      "agePriority": [
+        "4–6"
+      ],
+      "ageAdaptable": [
+        "7–9",
+        "10–12"
+      ],
+      "objective": "Apoiar conversas leves sobre interesses e preferências atuais, sem funcionar como inventário ou avaliação.",
+      "approvalStatus": "Aprovado visual e editorialmente pela direção estratégica.",
+      "resourceRef": "pdf/REC-33/resource",
+      "resourceKey": "sha256/2a075516733b3a2ac4db59f1b789271fd2e47dcce6a04cea4a2b2f5f97cdb2e7.pdf",
+      "guideRef": "pdf/REC-33/guide",
+      "guideKey": "sha256/9694c41b6342c527d48bbc8b00f3600276aeb60d937888596f4591a7f588b53c.pdf"
+    },
+    {
+      "id": "REC-34",
+      "name": "Escolha da atividade",
+      "front": "Engajamento e vínculo",
+      "format": "Recurso visual",
+      "agePriority": [
+        "4–6"
+      ],
+      "ageAdaptable": [
+        "7–9",
+        "10–12"
+      ],
+      "objective": "Tornar visíveis opções reais de atividade disponíveis naquele encontro e permitir que a criança indique uma, sugira outra ou passe.",
+      "approvalStatus": "Material e guia aprovados pela proprietária em 10/12/2026. Experiência Rec34Choice integrada ao código da plataforma.",
+      "resourceRef": "pdf/REC-34/resource",
+      "resourceKey": "sha256/d753810e917651b34c3ddbbeb7da1cf2fd623129003b254b3e4e2cdd48b19a94.pdf",
+      "guideRef": "pdf/REC-34/guide",
+      "guideKey": "sha256/3cd4358a829f111b8a958c45bafd526662f2abf98001d6eb2089941f86a8cc6a.pdf"
+    },
+    {
+      "id": "REC-35",
+      "name": "Perguntas para se conhecer",
+      "front": "Engajamento e vínculo",
+      "format": "Baralho",
+      "agePriority": [
+        "10–12"
+      ],
+      "ageAdaptable": [
+        "4–6",
+        "7–9"
+      ],
+      "objective": "Disponibilizar convites de conversa para conhecer preferências, interesses e formas de comunicação sem transformar a conversa em entrevista obrigatória.",
+      "approvalStatus": "Aprovado visual e editorialmente pela direção estratégica; pendências técnicas e comerciais permanecem.",
+      "resourceRef": "pdf/REC-35/resource",
+      "resourceKey": "sha256/2538e325c6a36ad05f6cff18adb58c46e90aa554e92357fc3682e9e9b2278751.pdf",
+      "guideRef": "pdf/REC-35/guide",
+      "guideKey": "sha256/0a03f611a9f7ef56003797c61b8f0970da02cdb0b04aa76bd3234d759bbfed4d.pdf"
+    },
+    {
+      "id": "REC-36",
+      "name": "Desenho por turnos",
+      "front": "Engajamento e vínculo",
+      "format": "Jogo",
+      "agePriority": [
+        "4–6",
+        "7–9"
+      ],
+      "ageAdaptable": [
+        "10–12"
+      ],
+      "objective": "Criar um desenho compartilhado em que cada participante escolhe acrescentar, observar, sugerir, passar ou encerrar.",
+      "approvalStatus": "Aprovado visual e editorialmente pela direção estratégica.",
+      "resourceRef": "pdf/REC-36/resource",
+      "resourceKey": "sha256/731e9c2be754a4ca1d9193a234b9f18082f4092937b410919f7002f855a62669.pdf",
+      "guideRef": "pdf/REC-36/guide",
+      "guideKey": "sha256/9d4141e88b3c1fface9fa7904bfa82d4ff8e13d8987c8c194e60d1773fc37b7a.pdf"
+    },
+    {
+      "id": "REC-37",
+      "name": "História em parceria",
+      "front": "Engajamento e vínculo",
+      "format": "Atividade",
+      "agePriority": [
+        "4–6",
+        "7–9"
+      ],
+      "ageAdaptable": [
+        "10–12"
+      ],
+      "objective": "Construir uma história compartilhada com turnos flexíveis, permitindo contribuir por fala, desenho, gesto ou observação.",
+      "approvalStatus": "Aprovado visual e editorialmente pela direção estratégica; pendências técnicas e comerciais permanecem.",
+      "resourceRef": "pdf/REC-37/resource",
+      "resourceKey": "sha256/9ee6a56400b348ff71932350833bdd4f904bc8bb657fb61ea1542da587697c3b.pdf",
+      "guideRef": "pdf/REC-37/guide",
+      "guideKey": "sha256/205888ad4be48ec344564453205d52190d6a751b6cad34a203dbf9cde1f55f25.pdf"
+    },
+    {
+      "id": "REC-38",
+      "name": "Cartões de resposta",
+      "front": "Engajamento e vínculo",
+      "format": "Baralho",
+      "agePriority": [
+        "4–6",
+        "7–9"
+      ],
+      "ageAdaptable": [
+        "10–12"
+      ],
+      "objective": "Oferecer formas simples de comunicar uma resposta durante atividades, respeitando fala, comunicação alternativa, dúvida e recusa.",
+      "approvalStatus": "Aprovado visual e editorialmente pela direção estratégica.",
+      "resourceRef": "pdf/REC-38/resource",
+      "resourceKey": "sha256/bfe851c9b96209e4e9752d6a755dd84e776b06630df8b03456095081e9403a3a.pdf",
+      "guideRef": "pdf/REC-38/guide",
+      "guideKey": "sha256/c1b4ad86c5d9e89913fa8b0d700e9a143bdda9ef58c392eee839007a66da8ad0.pdf"
+    },
+    {
+      "id": "REC-39",
+      "name": "Missão compartilhada",
+      "front": "Engajamento e vínculo",
+      "format": "Jogo",
+      "agePriority": [
+        "7–9",
+        "10–12"
+      ],
+      "ageAdaptable": [
+        "4–6"
+      ],
+      "objective": "Oferecer uma missão cooperativa de criação compartilhada, sem competição, pontos ou necessidade de concluir todas as etapas.",
+      "approvalStatus": "Aprovado visual e editorialmente pela direção estratégica.",
+      "resourceRef": "pdf/REC-39/resource",
+      "resourceKey": "sha256/01e4cf6d2e7053353dbebe73da81bebb3a9e26665db52b82c19dfee3aa4729f5.pdf",
+      "guideRef": "pdf/REC-39/guide",
+      "guideKey": "sha256/4eabaa450bf4fa1a5993a638f884448d02bbd248c5e1257cdf376a87521c30e6.pdf"
+    },
+    {
+      "id": "REC-40",
+      "name": "Mapa da sessão",
+      "front": "Engajamento e vínculo",
+      "format": "Ferramenta visual",
+      "agePriority": [
+        "4–6",
+        "7–9"
+      ],
+      "ageAdaptable": [
+        "10–12"
+      ],
+      "objective": "Tornar visíveis algumas partes possíveis da sessão e permitir que a criança antecipe, escolha ou altere a sequência.",
+      "approvalStatus": "Aprovado visual e editorialmente pela direção estratégica.",
+      "resourceRef": "pdf/REC-40/resource",
+      "resourceKey": "sha256/064cebadb409412113f778ec86df153dc6d1751355ffd27406dc748780d84600.pdf",
+      "guideRef": "pdf/REC-40/guide",
+      "guideKey": "sha256/3772dc79a3d178b4be9f9d31f7121824e5789cc89f4ca7276545c476ed67d2d4.pdf"
+    }
+  ],
+  "bonuses": [
+    {
+      "id": "B01",
+      "name": "Kit Plano B",
+      "files": [
+        {
+          "ref": "bonus/B01/pdf/b01-kit-plano-b",
+          "key": "sha256/c4eca9ba27d0d1f1fa2542b39831409f27d5320d441f50dbd93d8683fff53557.pdf",
+          "label": "Kit Plano B"
+        }
+      ]
+    },
+    {
+      "id": "B02",
+      "name": "Kit Planejamento de Sessões TOD",
+      "files": [
+        {
+          "ref": "bonus/B02/fillable/b02-kit-planejamento-de-sessoes-tod-preenchivel",
+          "key": "sha256/dc7c714fd1c394d691aee6323e0de867ad879c120202df2d0fa924a3084460e1.pdf",
+          "label": "Kit Planejamento De Sessoes Tod — Versão Preenchível"
+        },
+        {
+          "ref": "bonus/B02/fillable/b02-m01-preenchivel",
+          "key": "sha256/4d69dba15c1412f852b8ce227c06a1dad70649f52e902280f7fabd427c838442.pdf",
+          "label": "M01 — Versão Preenchível"
+        },
+        {
+          "ref": "bonus/B02/fillable/b02-m02-preenchivel",
+          "key": "sha256/48fadfdce7980bd4964f73016a7b47a5eabd5ee0fb8c711f0027398a09e4ce9e.pdf",
+          "label": "M02 — Versão Preenchível"
+        },
+        {
+          "ref": "bonus/B02/fillable/b02-m03-preenchivel",
+          "key": "sha256/596e74136efbb99b6f68fc8c1b407924cac85ef7b8cd2ea888babb32406e3f2a.pdf",
+          "label": "M03 — Versão Preenchível"
+        },
+        {
+          "ref": "bonus/B02/fillable/b02-m04-preenchivel",
+          "key": "sha256/9593167620dc7e7024c6e64ff91e28852028696286f1bc898462f794ef632903.pdf",
+          "label": "M04 — Versão Preenchível"
+        },
+        {
+          "ref": "bonus/B02/fillable/b02-m05-preenchivel",
+          "key": "sha256/d71459bb63b1695763a31a279a30e0d87984e5494a38d41a95bd05137ae94d6b.pdf",
+          "label": "M05 — Versão Preenchível"
+        },
+        {
+          "ref": "bonus/B02/printable/b02-kit-planejamento-de-sessoes-tod-imprimivel",
+          "key": "sha256/12c0089402cbafcb7f6b68c4070e04f2b18226ebb6f00a6a23aac4779fbeac9b.pdf",
+          "label": "Kit Planejamento De Sessoes Tod — Versão Para Imprimir"
+        },
+        {
+          "ref": "bonus/B02/printable/b02-m01-imprimivel",
+          "key": "sha256/631435abdf9c3a22a7bdbabca48243275419623440a0b03aa9b898431ba0271f.pdf",
+          "label": "M01 — Versão Para Imprimir"
+        },
+        {
+          "ref": "bonus/B02/printable/b02-m02-imprimivel",
+          "key": "sha256/7ae3d72f3d9932a746eedfb2fe3a575c24cc6b741b95a76fa8e79b4e23510d3a.pdf",
+          "label": "M02 — Versão Para Imprimir"
+        },
+        {
+          "ref": "bonus/B02/printable/b02-m03-imprimivel",
+          "key": "sha256/d48ba66475485da1ab8835c74615219b383fc8580ef188afcf1cda8781c66fd7.pdf",
+          "label": "M03 — Versão Para Imprimir"
+        },
+        {
+          "ref": "bonus/B02/printable/b02-m04-imprimivel",
+          "key": "sha256/31e27b43ac09ec766ebd63ecdd44e35f599a0d77314a9663ef4d399ce5908ece.pdf",
+          "label": "M04 — Versão Para Imprimir"
+        },
+        {
+          "ref": "bonus/B02/printable/b02-m05-imprimivel",
+          "key": "sha256/c2730e0f19998d0ad6f9b8617291f9636b45ef40e7d67e5b8bdd06c3ce695059.pdf",
+          "label": "M05 — Versão Para Imprimir"
+        }
+      ]
+    },
+    {
+      "id": "B03",
+      "name": "Mapa das Pequenas Conquistas",
+      "files": [
+        {
+          "ref": "bonus/B03/fillable/b03-f01-observacoes-da-sessao-preenchivel",
+          "key": "sha256/37acfabb8907f591d68cbac37a30d9eb52a28ea5794bd346a4db43a93b86362c.pdf",
+          "label": "F01 Observacoes Da Sessao — Versão Preenchível"
+        },
+        {
+          "ref": "bonus/B03/fillable/b03-f02-demandas-percebidas-preenchivel",
+          "key": "sha256/5bfff370cc90fe9d6e016bec2c98e3d82c06544e1e61d782fb690adfe00976d0.pdf",
+          "label": "F02 Demandas Percebidas — Versão Preenchível"
+        },
+        {
+          "ref": "bonus/B03/fillable/b03-f03-pequenas-conquistas-percebidas-preenchivel",
+          "key": "sha256/77cf1598af994f5d04e41d197312f161179fad4439167952f78c2012b9810ce3.pdf",
+          "label": "F03 Pequenas Conquistas Percebidas — Versão Preenchível"
+        },
+        {
+          "ref": "bonus/B03/fillable/b03-f04-alem-do-consultorio-preenchivel",
+          "key": "sha256/3419af83a4312dc593900241cf336851561614307ff07d4d90df39fee6ad054c.pdf",
+          "label": "F04 Alem Do Consultorio — Versão Preenchível"
+        },
+        {
+          "ref": "bonus/B03/fillable/b03-f05-proximos-passos-preenchivel",
+          "key": "sha256/ce4b0cffe6f0d90a2c107b34d0ec34c66960199ce721e15f0f428139eeda1d85.pdf",
+          "label": "F05 Proximos Passos — Versão Preenchível"
+        },
+        {
+          "ref": "bonus/B03/fillable/b03-mapa-das-pequenas-conquistas-preenchivel",
+          "key": "sha256/1f86aa36f181376a3a07c9082e0205bdbbd98dade225b97bf5187f46d3ef7a25.pdf",
+          "label": "Mapa Das Pequenas Conquistas — Versão Preenchível"
+        },
+        {
+          "ref": "bonus/B03/printable/b03-f01-observacoes-da-sessao-imprimivel",
+          "key": "sha256/cfd4d9b4a6b85ebeb1a1cc73783d0c21ec2c86d9b402a785e940aae382b60641.pdf",
+          "label": "F01 Observacoes Da Sessao — Versão Para Imprimir"
+        },
+        {
+          "ref": "bonus/B03/printable/b03-f02-demandas-percebidas-imprimivel",
+          "key": "sha256/f72b3d84c928566d7cd3ec940074f2b805394af5e2910ed3054a88b7291e8dd9.pdf",
+          "label": "F02 Demandas Percebidas — Versão Para Imprimir"
+        },
+        {
+          "ref": "bonus/B03/printable/b03-f03-pequenas-conquistas-percebidas-imprimivel",
+          "key": "sha256/a3773a5fcae70f209f785f5d9438f82ee0b731226e98c84e9fa588d71ceed338.pdf",
+          "label": "F03 Pequenas Conquistas Percebidas — Versão Para Imprimir"
+        },
+        {
+          "ref": "bonus/B03/printable/b03-f04-alem-do-consultorio-imprimivel",
+          "key": "sha256/dd19ffc63e6d1c8ec5123f5cb78c1cdaf1c1eda4e72cf60a225f07ab5d0a761a.pdf",
+          "label": "F04 Alem Do Consultorio — Versão Para Imprimir"
+        },
+        {
+          "ref": "bonus/B03/printable/b03-f05-proximos-passos-imprimivel",
+          "key": "sha256/c414bbbd547c05892a89c2a35da3bf4456affcfe023023ca41a7338efbac6301.pdf",
+          "label": "F05 Proximos Passos — Versão Para Imprimir"
+        },
+        {
+          "ref": "bonus/B03/printable/b03-mapa-das-pequenas-conquistas-imprimivel",
+          "key": "sha256/3f4176df25051ad26fa3e4f4f559a50bc4be17480f06e9b7ee7fe39d09d97df4.pdf",
+          "label": "Mapa Das Pequenas Conquistas — Versão Para Imprimir"
+        }
+      ]
+    },
+    {
+      "id": "B04",
+      "name": "Kit Devolutivas TOD",
+      "files": [
+        {
+          "ref": "bonus/B04/fillable/r01-devolutiva-inicial-preenchivel",
+          "key": "sha256/cef4b7d076c86504f02417380161b91ce874e3923e2ac48f4e8482fb258620ac.pdf",
+          "label": "R01 Devolutiva Inicial — Versão Preenchível"
+        },
+        {
+          "ref": "bonus/B04/fillable/r02-devolutiva-acompanhamento-preenchivel",
+          "key": "sha256/bf8ee8755682ecc4a448ff79679732026188fe47e0a4bc05331c30626e824c28.pdf",
+          "label": "R02 Devolutiva Acompanhamento — Versão Preenchível"
+        },
+        {
+          "ref": "bonus/B04/fillable/r03-alinhamento-expectativas-preenchivel",
+          "key": "sha256/f4646689381e53301b58df3eb69adb9ad5951bb88d9f653e280ee157540459d9.pdf",
+          "label": "R03 Alinhamento Expectativas — Versão Preenchível"
+        },
+        {
+          "ref": "bonus/B04/printable/r01-devolutiva-inicial-imprimivel",
+          "key": "sha256/7d7eac7c4b74f5b692aa65b5ec3a070bfc4a671049735f3b4355e062d21bf32b.pdf",
+          "label": "R01 Devolutiva Inicial — Versão Para Imprimir"
+        },
+        {
+          "ref": "bonus/B04/printable/r02-devolutiva-acompanhamento-imprimivel",
+          "key": "sha256/3e124ac563510aba019336f45f0d167aca5dcbe3499e0fb4de469ff7f7c5b282.pdf",
+          "label": "R02 Devolutiva Acompanhamento — Versão Para Imprimir"
+        },
+        {
+          "ref": "bonus/B04/printable/r03-alinhamento-expectativas-imprimivel",
+          "key": "sha256/c9241ccdf089a279ebbb6d7ded1c4187e81d615a441e08d00f5f8687aabb959f.pdf",
+          "label": "R03 Alinhamento Expectativas — Versão Para Imprimir"
+        }
+      ]
+    },
+    {
+      "id": "B05",
+      "name": "Kit Da Sessão para Casa",
+      "files": [
+        {
+          "ref": "bonus/B05/fillable/b05-kit-da-sessao-para-casa-preenchivel",
+          "key": "sha256/e617ddcc51d1e491d33e41320d0ec2553fc28c85546415a6ef726197026ee09b.pdf",
+          "label": "Kit Da Sessao Para Casa — Versão Preenchível"
+        },
+        {
+          "ref": "bonus/B05/fillable/b05-m03-preenchivel",
+          "key": "sha256/ffb541aa1c3492c2cd039c5a6365b904a1501360fc6954f01fb0adbdef2f0885.pdf",
+          "label": "M03 — Versão Preenchível"
+        },
+        {
+          "ref": "bonus/B05/fillable/b05-m04-preenchivel",
+          "key": "sha256/811e5872a17a0d095a70a3927335e7c892fddaf9d4f04bd11d60550f92e23882.pdf",
+          "label": "M04 — Versão Preenchível"
+        },
+        {
+          "ref": "bonus/B05/pdf/b05-m01-entendendo-o-tod",
+          "key": "sha256/45055682013cbadcba78555c57ca3964879373d5968035563c2241da7b29acc6.pdf",
+          "label": "M01 Entendendo O Tod"
+        },
+        {
+          "ref": "bonus/B05/printable/b05-kit-da-sessao-para-casa-imprimivel",
+          "key": "sha256/391e0bb7a679978b7c4609dabdb9d6df9f11e862122f94dbb4cb3421d5160e43.pdf",
+          "label": "Kit Da Sessao Para Casa — Versão Para Imprimir"
+        },
+        {
+          "ref": "bonus/B05/printable/b05-m02-imprimivel",
+          "key": "sha256/4c73b2b4d2dc0039a633baa21e4f8e4d1795293d6e9888713852b610620e878e.pdf",
+          "label": "M02 — Versão Para Imprimir"
+        },
+        {
+          "ref": "bonus/B05/printable/b05-m03-imprimivel",
+          "key": "sha256/dd31c3d7cdc0a1a5dae1c6ccc54c6fde90c89b6784fbb483357017a1ca1be4e7.pdf",
+          "label": "M03 — Versão Para Imprimir"
+        },
+        {
+          "ref": "bonus/B05/printable/b05-m04-imprimivel",
+          "key": "sha256/a7193ba036b77ce95474f685c757a9077c8f622fc0a6391f56932a6bfcafdf77.pdf",
+          "label": "M04 — Versão Para Imprimir"
+        },
+        {
+          "ref": "bonus/B05/printable/b05-m05-imprimivel",
+          "key": "sha256/c5bc76b25aad4de638a16ebaa6bc44963db4e9b4d70ace75be4b271b5e13f5f7.pdf",
+          "label": "M05 — Versão Para Imprimir"
+        }
+      ]
+    }
+  ],
+  "protectedAssets": {
+    "pdf/REC-38/resource": "sha256/bfe851c9b96209e4e9752d6a755dd84e776b06630df8b03456095081e9403a3a.pdf",
+    "pdf/REC-31/guide": "sha256/ebc585f8250b6957ef5559ec747e153b36b2f786d10ce93b67c7135601229bd0.pdf",
+    "pdf/REC-18/guide": "sha256/724a752ff77d98ae6c2d6c5beabd8f2f682e0c7746070848c46444fc22d11b92.pdf",
+    "pdf/REC-33/guide": "sha256/9694c41b6342c527d48bbc8b00f3600276aeb60d937888596f4591a7f588b53c.pdf",
+    "bonus/B03/fillable/b03-f03-pequenas-conquistas-percebidas-preenchivel": "sha256/77cf1598af994f5d04e41d197312f161179fad4439167952f78c2012b9810ce3.pdf",
+    "bonus/B04/printable/r03-alinhamento-expectativas-imprimivel": "sha256/c9241ccdf089a279ebbb6d7ded1c4187e81d615a441e08d00f5f8687aabb959f.pdf",
+    "bonus/B03/fillable/b03-f05-proximos-passos-preenchivel": "sha256/ce4b0cffe6f0d90a2c107b34d0ec34c66960199ce721e15f0f428139eeda1d85.pdf",
+    "pdf/REC-39/guide": "sha256/4eabaa450bf4fa1a5993a638f884448d02bbd248c5e1257cdf376a87521c30e6.pdf",
+    "pdf/REC-37/resource": "sha256/9ee6a56400b348ff71932350833bdd4f904bc8bb657fb61ea1542da587697c3b.pdf",
+    "pdf/REC-10/resource": "sha256/0dfaba1f122db329462867cc242b938da5620ca2dde9d13e589fe06e3a674a56.pdf",
+    "pdf/REC-02/guide": "sha256/047701bc1641d67645525a0c1a05273b08f269d02e3355c7f2e4c685e5c95512.pdf",
+    "bonus/B05/fillable/b05-kit-da-sessao-para-casa-preenchivel": "sha256/e617ddcc51d1e491d33e41320d0ec2553fc28c85546415a6ef726197026ee09b.pdf",
+    "pdf/REC-15/resource": "sha256/3d0db659be623a0d0b980dc3501f7bf0fed6b4310d59cfef6318a38f54c7dad5.pdf",
+    "pdf/REC-17/resource": "sha256/25b093a7b3ddd1a621c5227e11ec1658c10550e0283f68208b59ccc65990a44c.pdf",
+    "pdf/REC-07/resource": "sha256/0eb4c186127edfe681a734757c6e0a3a6e4834268877ded7b4d519309ccbf938.pdf",
+    "pdf/REC-35/guide": "sha256/0a03f611a9f7ef56003797c61b8f0970da02cdb0b04aa76bd3234d759bbfed4d.pdf",
+    "pdf/REC-40/guide": "sha256/3772dc79a3d178b4be9f9d31f7121824e5789cc89f4ca7276545c476ed67d2d4.pdf",
+    "pdf/REC-30/guide": "sha256/3d473dc8ed5b80d96069d15fc2910af4baf09aef25de73a6b5246b4d19d10053.pdf",
+    "pdf/REC-11/resource": "sha256/f0e604a7be81f6fcf9da6d93e0acb1b20aaad7a1acac1f229c9284c6693fde87.pdf",
+    "pdf/REC-33/resource": "sha256/2a075516733b3a2ac4db59f1b789271fd2e47dcce6a04cea4a2b2f5f97cdb2e7.pdf",
+    "pdf/REC-24/guide": "sha256/5fe12eae5826ba8c41f68af78513a49b8ec77705d6f6d69bf38856a8d3607ad7.pdf",
+    "bonus/B05/printable/b05-m03-imprimivel": "sha256/dd31c3d7cdc0a1a5dae1c6ccc54c6fde90c89b6784fbb483357017a1ca1be4e7.pdf",
+    "pdf/REC-23/guide": "sha256/08db186510fd9e7d466e87381eedfb81f1b2d4bd96328539450caef2b3b2a4ba.pdf",
+    "pdf/REC-23/resource": "sha256/8abfdd6762601c6a423831ec85ca8eb604838db8d338fc33015804526f12c4f6.pdf",
+    "pdf/REC-05/resource": "sha256/466d23575eefe46fd0a1d9b6a08c85a01def79cfb33ee8cd03d866064c2ce841.pdf",
+    "pdf/REC-14/resource": "sha256/0f8eaca77bd8d3102c0af2bd789dffd8ece09c6ee9bfb6fde5cb86b70ab6db32.pdf",
+    "bonus/B02/fillable/b02-m02-preenchivel": "sha256/48fadfdce7980bd4964f73016a7b47a5eabd5ee0fb8c711f0027398a09e4ce9e.pdf",
+    "bonus/B02/fillable/b02-m03-preenchivel": "sha256/596e74136efbb99b6f68fc8c1b407924cac85ef7b8cd2ea888babb32406e3f2a.pdf",
+    "pdf/REC-31/resource": "sha256/dc7bef75af1bace90643c4657b1e606040fe57157cdcca7da74b1d76f939314c.pdf",
+    "pdf/REC-12/guide": "sha256/08bf555323dd52c19578d5e4840b59e7b982020dd7634b9d545917b10a1a0757.pdf",
+    "pdf/REC-29/guide": "sha256/bd7ba527cfdbdde76fb8ba3567a195a482f1fdb8406c87168b2105e8988fff7d.pdf",
+    "bonus/B01/pdf/b01-kit-plano-b": "sha256/c4eca9ba27d0d1f1fa2542b39831409f27d5320d441f50dbd93d8683fff53557.pdf",
+    "pdf/REC-29/resource": "sha256/a0f95a648afdeeaec65e4b3aa5f213b2a45ed1e76d69940136bf0b41f986d0fb.pdf",
+    "bonus/B02/fillable/b02-m01-preenchivel": "sha256/4d69dba15c1412f852b8ce227c06a1dad70649f52e902280f7fabd427c838442.pdf",
+    "pdf/REC-16/guide": "sha256/3a3fe91c524dcae0b77df64b5c4a80b230b9d220c40a0886143dce2889af5cd0.pdf",
+    "pdf/REC-15/guide": "sha256/0844ec07b5662cfea47b62fa23b411510170b9c40c0ed914d189e0f9033f6f67.pdf",
+    "bonus/B02/fillable/b02-m04-preenchivel": "sha256/9593167620dc7e7024c6e64ff91e28852028696286f1bc898462f794ef632903.pdf",
+    "pdf/REC-28/guide": "sha256/f219cca744db7eeeb012a0555c862ee69c616e981762f010ee5fdff827a454c7.pdf",
+    "bonus/B03/printable/b03-f03-pequenas-conquistas-percebidas-imprimivel": "sha256/a3773a5fcae70f209f785f5d9438f82ee0b731226e98c84e9fa588d71ceed338.pdf",
+    "bonus/B03/fillable/b03-f04-alem-do-consultorio-preenchivel": "sha256/3419af83a4312dc593900241cf336851561614307ff07d4d90df39fee6ad054c.pdf",
+    "pdf/REC-07/guide": "sha256/a139a689d47c6434165e27206a29eddf94d328da3f14fe367320463dccebf61b.pdf",
+    "pdf/REC-18/resource": "sha256/72ae83800ae6f610f1ba888f95cbe885d815c37afb36395d8ea29e9e404fe236.pdf",
+    "pdf/REC-03/guide": "sha256/b06e3e246c09137ba69f07c9774c67023d192a442cdae8f58131c450bc37e551.pdf",
+    "pdf/REC-20/resource": "sha256/19892ec2cb5775b3bcf8e0ba2d87fb2f49dd945893cd1c0171e8b112f0da8ecb.pdf",
+    "bonus/B04/printable/r01-devolutiva-inicial-imprimivel": "sha256/7d7eac7c4b74f5b692aa65b5ec3a070bfc4a671049735f3b4355e062d21bf32b.pdf",
+    "bonus/B03/printable/b03-mapa-das-pequenas-conquistas-imprimivel": "sha256/3f4176df25051ad26fa3e4f4f559a50bc4be17480f06e9b7ee7fe39d09d97df4.pdf",
+    "bonus/B04/fillable/r03-alinhamento-expectativas-preenchivel": "sha256/f4646689381e53301b58df3eb69adb9ad5951bb88d9f653e280ee157540459d9.pdf",
+    "bonus/B03/fillable/b03-f01-observacoes-da-sessao-preenchivel": "sha256/37acfabb8907f591d68cbac37a30d9eb52a28ea5794bd346a4db43a93b86362c.pdf",
+    "bonus/B02/printable/b02-m04-imprimivel": "sha256/31e27b43ac09ec766ebd63ecdd44e35f599a0d77314a9663ef4d399ce5908ece.pdf",
+    "bonus/B02/printable/b02-m02-imprimivel": "sha256/7ae3d72f3d9932a746eedfb2fe3a575c24cc6b741b95a76fa8e79b4e23510d3a.pdf",
+    "pdf/REC-02/resource": "sha256/3ad5f8e10826e2717bbc871b236b1f9b52374bd2d2cc96379574c006516c575c.pdf",
+    "pdf/REC-14/guide": "sha256/6b85b295607f6416a46c381b7697c1c5b3875e73028e7e15cc5e071ec6872c2a.pdf",
+    "pdf/REC-26/resource": "sha256/d41294a38d9206cb84dff6418585e7af5d10728c124a57aa2bb8e8f13795e207.pdf",
+    "pdf/REC-35/resource": "sha256/2538e325c6a36ad05f6cff18adb58c46e90aa554e92357fc3682e9e9b2278751.pdf",
+    "bonus/B04/fillable/r01-devolutiva-inicial-preenchivel": "sha256/cef4b7d076c86504f02417380161b91ce874e3923e2ac48f4e8482fb258620ac.pdf",
+    "pdf/REC-22/resource": "sha256/fef4788a5ecce18404cfe2f77b2744c2a4825c840f92a83412ff06cf7220ca1c.pdf",
+    "pdf/REC-03/resource": "sha256/7343bbf6e9fbef97b471589404905b06533a70e127ac64ef231f95ba5257d710.pdf",
+    "pdf/REC-04/resource": "sha256/4a5f6dd415a16599d0c7711f2e74acef3d3f5111a28f6028aad5632ad12aa20b.pdf",
+    "pdf/REC-10/guide": "sha256/9a2ba51b4e54436760bce91a4b1f9d9923a4a29a7f85166bd1c21f168f0f61b0.pdf",
+    "bonus/B03/printable/b03-f01-observacoes-da-sessao-imprimivel": "sha256/cfd4d9b4a6b85ebeb1a1cc73783d0c21ec2c86d9b402a785e940aae382b60641.pdf",
+    "bonus/B03/printable/b03-f05-proximos-passos-imprimivel": "sha256/c414bbbd547c05892a89c2a35da3bf4456affcfe023023ca41a7338efbac6301.pdf",
+    "bonus/B02/printable/b02-m03-imprimivel": "sha256/d48ba66475485da1ab8835c74615219b383fc8580ef188afcf1cda8781c66fd7.pdf",
+    "pdf/REC-20/guide": "sha256/da48d97ae92ca604d38dc1d7f9a92fc31cef3cb03b42d25effcf95f01ef45ec5.pdf",
+    "pdf/REC-39/resource": "sha256/01e4cf6d2e7053353dbebe73da81bebb3a9e26665db52b82c19dfee3aa4729f5.pdf",
+    "bonus/B05/pdf/b05-m01-entendendo-o-tod": "sha256/45055682013cbadcba78555c57ca3964879373d5968035563c2241da7b29acc6.pdf",
+    "bonus/B03/fillable/b03-f02-demandas-percebidas-preenchivel": "sha256/5bfff370cc90fe9d6e016bec2c98e3d82c06544e1e61d782fb690adfe00976d0.pdf",
+    "pdf/REC-11/guide": "sha256/aa172eeb4afa6766165337f3941e9df8b36f7c613974917f5229bfea6b1c5af6.pdf",
+    "bonus/B05/printable/b05-m02-imprimivel": "sha256/4c73b2b4d2dc0039a633baa21e4f8e4d1795293d6e9888713852b610620e878e.pdf",
+    "pdf/REC-25/guide": "sha256/15508a39adcb431ee3894903145fd15babb098ac21c118cea1c5cf0d83f3362d.pdf",
+    "bonus/B02/fillable/b02-kit-planejamento-de-sessoes-tod-preenchivel": "sha256/dc7c714fd1c394d691aee6323e0de867ad879c120202df2d0fa924a3084460e1.pdf",
+    "pdf/REC-36/resource": "sha256/731e9c2be754a4ca1d9193a234b9f18082f4092937b410919f7002f855a62669.pdf",
+    "pdf/REC-21/guide": "sha256/17622172e8822323eabdef40ac90f29a83379e87096d605bbea65944ef2bbbc5.pdf",
+    "bonus/B05/fillable/b05-m04-preenchivel": "sha256/811e5872a17a0d095a70a3927335e7c892fddaf9d4f04bd11d60550f92e23882.pdf",
+    "pdf/REC-08/guide": "sha256/4f02bda5207e474f13bcc0a9ffc04854f0ce8aa80894bad935058dc57c42123a.pdf",
+    "pdf/REC-26/guide": "sha256/1dc2aa67e28304bc80bb1b6f25430f69de05f9116489a71b94f18ce927d72b77.pdf",
+    "pdf/REC-09/resource": "sha256/1a46a14fc1e9ecf72648aa1738096abacc336226f3d233cb39fc99884fcdc26c.pdf",
+    "pdf/REC-37/guide": "sha256/205888ad4be48ec344564453205d52190d6a751b6cad34a203dbf9cde1f55f25.pdf",
+    "pdf/REC-40/resource": "sha256/064cebadb409412113f778ec86df153dc6d1751355ffd27406dc748780d84600.pdf",
+    "pdf/REC-25/resource": "sha256/03523e5e8d4590233a5facb07d82648f98ad07f49e11de52c747478559c7dba2.pdf",
+    "pdf/REC-04/guide": "sha256/8ffa93a35b4b51ad52756050dd5503d2c2c49109ba963b112bc112a228e1c9e8.pdf",
+    "bonus/B05/printable/b05-m04-imprimivel": "sha256/a7193ba036b77ce95474f685c757a9077c8f622fc0a6391f56932a6bfcafdf77.pdf",
+    "pdf/REC-28/resource": "sha256/bf9e4cb3c6eab05102614721f0ce9b8f7f0b2143964b87bdd058afa542b360ae.pdf",
+    "bonus/B05/printable/b05-kit-da-sessao-para-casa-imprimivel": "sha256/391e0bb7a679978b7c4609dabdb9d6df9f11e862122f94dbb4cb3421d5160e43.pdf",
+    "pdf/REC-32/guide": "sha256/5c4aa7b7bd11961e320afedb7d2f0724cf4baa26ca23168b607fe5b3119e9b80.pdf",
+    "pdf/REC-34/resource": "sha256/d753810e917651b34c3ddbbeb7da1cf2fd623129003b254b3e4e2cdd48b19a94.pdf",
+    "pdf/REC-01/guide": "sha256/d07ce38ef3499bd7f4b42a264a5146e4db944fd8a62fb980a4cdbe952c0d43ec.pdf",
+    "pdf/REC-05/guide": "sha256/ec32bfeb6611885c0dae8cd1ac8a1edf8e98837370fc9ef3e4299f345837d6f3.pdf",
+    "bonus/B04/printable/r02-devolutiva-acompanhamento-imprimivel": "sha256/3e124ac563510aba019336f45f0d167aca5dcbe3499e0fb4de469ff7f7c5b282.pdf",
+    "pdf/REC-13/guide": "sha256/375cc738f1f93876f8075d93b993cc1bcd397691a841e8a2f3bd1b1095aaedc7.pdf",
+    "pdf/REC-19/resource": "sha256/98c6fcf5af2012ba581f0f039c2e5c2fc8636adb17bf99b5d263ed976c338926.pdf",
+    "pdf/REC-21/resource": "sha256/527c6c4030a53a3083c2c2e8824982b9b6f2045fce6d67d928b19e9bb96fdc3f.pdf",
+    "pdf/REC-34/guide": "sha256/3cd4358a829f111b8a958c45bafd526662f2abf98001d6eb2089941f86a8cc6a.pdf",
+    "bonus/B03/fillable/b03-mapa-das-pequenas-conquistas-preenchivel": "sha256/1f86aa36f181376a3a07c9082e0205bdbbd98dade225b97bf5187f46d3ef7a25.pdf",
+    "pdf/REC-19/guide": "sha256/8948c48235d81bc86a362cd2c8675659f9fcf53231cc1a6ad2272a1c26f06292.pdf",
+    "pdf/REC-13/resource": "sha256/4b43ddcd446c5ee8e0c84897d478376d13fdd3604b42cf0cab36702ebd6680bd.pdf",
+    "pdf/REC-36/guide": "sha256/9d4141e88b3c1fface9fa7904bfa82d4ff8e13d8987c8c194e60d1773fc37b7a.pdf",
+    "bonus/B02/printable/b02-m05-imprimivel": "sha256/c2730e0f19998d0ad6f9b8617291f9636b45ef40e7d67e5b8bdd06c3ce695059.pdf",
+    "pdf/REC-27/guide": "sha256/4b4618d81128e36f4a63a41f938b095cb83a3d66492969be09ed13ca737a1e5e.pdf",
+    "pdf/REC-06/resource": "sha256/a91d7d0a83737a61158f5108b7fa00daba402713979421339cf655f68b29671d.pdf",
+    "pdf/REC-06/guide": "sha256/c14bdaa8b7979f1ff6beabe38ba5ce247bfc3143edf2efe1e300b31f77a7cb33.pdf",
+    "bonus/B02/printable/b02-kit-planejamento-de-sessoes-tod-imprimivel": "sha256/12c0089402cbafcb7f6b68c4070e04f2b18226ebb6f00a6a23aac4779fbeac9b.pdf",
+    "pdf/REC-01/resource": "sha256/e97e1a3c383b9689925cc147634af555537275034ec3e781b5bbd3ea0f15a13c.pdf",
+    "bonus/B05/printable/b05-m05-imprimivel": "sha256/c5bc76b25aad4de638a16ebaa6bc44963db4e9b4d70ace75be4b271b5e13f5f7.pdf",
+    "pdf/REC-09/guide": "sha256/58e42849d259f74bc7db3c895392b36884ad51c2e3362a81df316e1d93e60366.pdf",
+    "pdf/REC-08/resource": "sha256/601e0b5529064aa02c91a9a9893eea5f3b52abbe14ea0b0441b5273d2b32302b.pdf",
+    "pdf/REC-22/guide": "sha256/d75223b88193d2faf923749ec94a89a0f6fc8171e8034ca4bcabd17c6fbb9503.pdf",
+    "pdf/REC-27/resource": "sha256/e31740331bcf26d4db7d923c1c92c90ee64e92ce6905dd0b4ce8b7d0f1b06fe5.pdf",
+    "pdf/REC-16/resource": "sha256/a561cebd34d165d2d01e9fde6d307b520e9ede1d14a78b9e59f3db3f0c9e8f0b.pdf",
+    "bonus/B02/fillable/b02-m05-preenchivel": "sha256/d71459bb63b1695763a31a279a30e0d87984e5494a38d41a95bd05137ae94d6b.pdf",
+    "bonus/B05/fillable/b05-m03-preenchivel": "sha256/ffb541aa1c3492c2cd039c5a6365b904a1501360fc6954f01fb0adbdef2f0885.pdf",
+    "bonus/B02/printable/b02-m01-imprimivel": "sha256/631435abdf9c3a22a7bdbabca48243275419623440a0b03aa9b898431ba0271f.pdf",
+    "bonus/B04/fillable/r02-devolutiva-acompanhamento-preenchivel": "sha256/bf8ee8755682ecc4a448ff79679732026188fe47e0a4bc05331c30626e824c28.pdf",
+    "pdf/REC-30/resource": "sha256/6a9588c48fdd6d18df70ec7de4842c57062fe068a50e6191741ae1523f4eb24c.pdf",
+    "bonus/B03/printable/b03-f02-demandas-percebidas-imprimivel": "sha256/f72b3d84c928566d7cd3ec940074f2b805394af5e2910ed3054a88b7291e8dd9.pdf",
+    "pdf/REC-38/guide": "sha256/c1b4ad86c5d9e89913fa8b0d700e9a143bdda9ef58c392eee839007a66da8ad0.pdf",
+    "bonus/B03/printable/b03-f04-alem-do-consultorio-imprimivel": "sha256/dd19ffc63e6d1c8ec5123f5cb78c1cdaf1c1eda4e72cf60a225f07ab5d0a761a.pdf",
+    "pdf/REC-32/resource": "sha256/b551ef079ab67a1ae3c14cb2773a61f83016aa262810b8aafc23c2f275a6227c.pdf",
+    "pdf/REC-24/resource": "sha256/882d047d4e548a6e54622d5e33dfc17376eb669890aef826e66f10d7facb943b.pdf",
+    "pdf/REC-12/resource": "sha256/7116e3ce89eda8a8b905adc0c6faab01e9c3760de794b682af03f9189b8fa3f9.pdf",
+    "pdf/REC-17/guide": "sha256/a089d1e288cc397d6692e4e399f9d030dcf87e435f7e345582b89ff9962780db.pdf"
+  }
+}
