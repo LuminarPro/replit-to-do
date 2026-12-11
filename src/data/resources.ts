@@ -914,7 +914,7 @@ export const officialResources: OfficialResourceMetadata[] = [
   {
     "id": "REC-33",
     "name": "Cartas de preferências",
-    "front": "Engajamento e vínculo terapêutico",
+    "front": "Engajamento e vínculo",
     "format": "Baralho",
     "commercialAge": "4–6 anos",
     "priorityAgeBands": ["4–6"],
@@ -943,7 +943,7 @@ export const officialResources: OfficialResourceMetadata[] = [
   {
     "id": "REC-34",
     "name": "Escolha da atividade",
-    "front": "Engajamento e vínculo terapêutico",
+    "front": "Engajamento e vínculo",
     "format": "Recurso visual",
     "commercialAge": "4–6 anos",
     "priorityAgeBands": ["4–6"],
@@ -972,7 +972,7 @@ export const officialResources: OfficialResourceMetadata[] = [
   {
     "id": "REC-35",
     "name": "Perguntas para se conhecer",
-    "front": "Engajamento e vínculo terapêutico",
+    "front": "Engajamento e vínculo",
     "format": "Baralho",
     "commercialAge": "10–12 anos",
     "priorityAgeBands": ["10–12"],
@@ -999,7 +999,7 @@ export const officialResources: OfficialResourceMetadata[] = [
   {
     "id": "REC-36",
     "name": "Desenho por turnos",
-    "front": "Engajamento e vínculo terapêutico",
+    "front": "Engajamento e vínculo",
     "format": "Jogo",
     "commercialAge": "4–6, 7–9 anos",
     "priorityAgeBands": ["4–6","7–9"],
@@ -1026,7 +1026,7 @@ export const officialResources: OfficialResourceMetadata[] = [
   {
     "id": "REC-37",
     "name": "História em parceria",
-    "front": "Engajamento e vínculo terapêutico",
+    "front": "Engajamento e vínculo",
     "format": "Atividade",
     "commercialAge": "4–6, 7–9 anos",
     "priorityAgeBands": ["4–6","7–9"],
@@ -1053,7 +1053,7 @@ export const officialResources: OfficialResourceMetadata[] = [
   {
     "id": "REC-38",
     "name": "Cartões de resposta",
-    "front": "Engajamento e vínculo terapêutico",
+    "front": "Engajamento e vínculo",
     "format": "Baralho",
     "commercialAge": "4–6, 7–9 anos",
     "priorityAgeBands": ["4–6","7–9"],
@@ -1080,7 +1080,7 @@ export const officialResources: OfficialResourceMetadata[] = [
   {
     "id": "REC-39",
     "name": "Missão compartilhada",
-    "front": "Engajamento e vínculo terapêutico",
+    "front": "Engajamento e vínculo",
     "format": "Jogo",
     "commercialAge": "7–9, 10–12 anos",
     "priorityAgeBands": ["7–9","10–12"],
@@ -1107,7 +1107,7 @@ export const officialResources: OfficialResourceMetadata[] = [
   {
     "id": "REC-40",
     "name": "Mapa da sessão",
-    "front": "Engajamento e vínculo terapêutico",
+    "front": "Engajamento e vínculo",
     "format": "Recurso visual",
     "commercialAge": "4–6, 7–9 anos",
     "priorityAgeBands": ["4–6","7–9"],

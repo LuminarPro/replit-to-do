@@ -88,3 +88,5 @@ Scripts: `bun run typecheck`, `bun run lint`, `bun run build`, `bun run test`. A
 - Ícones usam os modos explicitamente classificados; não inferem interatividade por texto livre. Só REC34 recebe ação para iniciar experiência. As demais nove experiências do escopo original continuam planejadas, não implementadas/testadas; preenchimento digital indisponível.
 - Arquivos completos seguem sem acesso protegido conectado. Não publicar PDFs, criar senha de homologação no frontend, adicionar infraestrutura paga ou configurar Cloudflare nesta alteração.
 - Classificação etária aprovada preservada. A oferta permanece em 40 recursos; não há Momentos Interativos REC41–45 cadastrados nesta revisão.
+
+- Correção de catalogação durante o teste: REC-33 a REC-40 usam agora o nome canônico da quinta frente, “Engajamento e vínculo”, igual ao filtro oficial. Essa correção evita resultados vazios ao combinar frente com modalidade.
