@@ -3,6 +3,7 @@ import "./lib/error-capture";
 import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
 import homologationWorker from "../homologation-work/worker-entry.mjs";
+import { env as cloudflareBindings } from "cloudflare:workers";
 
 type ServerEntry = {
   fetch: (request: Request, env: unknown, ctx: unknown) => Promise<Response> | Response;
@@ -53,7 +54,18 @@ export default {
     try {
       const pathname = new URL(request.url).pathname;
       if (pathname === "/homologacao" || pathname.startsWith("/homologacao/")) {
-        return await homologationWorker.fetch(request, env, ctx);
+        const candidate = env && typeof env === "object" ? env as Record<string, unknown> : undefined;
+        const hasHomologationBindings = candidate
+          && "HOMOLOGATION_PASSWORD" in candidate
+          && "HOMOLOGATION_SIGNING_KEY" in candidate
+          && "PRIVATE_FILES" in candidate;
+        // Nitro's TanStack entry can omit positional Worker bindings; read them from
+        // Cloudflare's request-scoped runtime module in that case.
+        return await homologationWorker.fetch(
+          request,
+          hasHomologationBindings ? candidate : cloudflareBindings,
+          ctx,
+        );
       }
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
