@@ -3,6 +3,7 @@ import { ArrowUpRight } from "lucide-react";
 import type { OfficialResourceMetadata } from "@/data/resources";
 import { fronts } from "@/data/toolbox";
 import { resourceArtworkSrc } from "@/data/resource-art";
+import { ResourceModeIcons } from "@/components/resource-mode-icons";
 
 export function ResourceCard({ resource }: { resource: OfficialResourceMetadata }) {
   const front = fronts.find((item) => item.name === resource.front);
@@ -56,6 +57,7 @@ export function ResourceCard({ resource }: { resource: OfficialResourceMetadata 
             <p><strong className="font-semibold text-foreground">Faixa prioritária:</strong> {resource.commercialAge}</p>
             {resource.adaptationBands.length > 0 && <p><strong className="font-semibold text-foreground">Com adaptação:</strong> {resource.adaptationBands.join(", ")} anos</p>}
           </div>
+          <ResourceModeIcons resource={resource} />
         </div>
         <Link
           to="/recursos"

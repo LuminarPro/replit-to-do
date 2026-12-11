@@ -4,15 +4,16 @@ import {
   BookOpen,
   FileText,
   Info,
+  Monitor,
   Printer,
   RotateCcw,
   Search,
   ShieldCheck,
   SlidersHorizontal,
-  Sparkles,
 } from "lucide-react";
 import { DetailLayout } from "@/components/layout-primitives";
 import { ResourceCard } from "@/components/resource-card";
+import { ResourceModeIcons } from "@/components/resource-mode-icons";
 import { officialResources, type OfficialResourceMetadata } from "@/data/resources";
 import { fronts, moments, situations } from "@/data/toolbox";
 import { resourceArtworkSrc } from "@/data/resource-art";
@@ -167,14 +168,14 @@ function ResourceDetailPage({
           <section className="mt-6 border-t border-foreground/10 pt-5">
             <div className="mb-3 flex items-center justify-between gap-2">
               <h2 className="font-display text-xl font-semibold text-foreground sm:text-2xl">Escolha como utilizar</h2>
-              <span className="text-[10px] font-bold uppercase tracking-[.1em] text-muted-foreground">Acesso</span>
+              <ResourceModeIcons resource={resource} />
             </div>
             <div className="grid gap-2">
               <ResourceAccessOption icon={Printer} title="Material em PDF" detail="Arquivo completo ainda não disponível na biblioteca." />
               <ResourceAccessOption icon={BookOpen} title="Guia profissional" detail="Conteúdo integral ainda não disponível na biblioteca." />
               {resource.id === "REC-34" && (
                 <button type="button" onClick={onStartDigital} className="flex min-h-[76px] items-center gap-3 rounded-2xl border border-foreground/10 bg-[#DDF0DF]/65 px-3 py-3 text-left transition hover:bg-[#DDF0DF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-coral sm:px-4">
-                  <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-white text-[#286B68] shadow-sm"><Sparkles className="size-5" aria-hidden="true" /></span>
+                  <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-white text-[#286B68] shadow-sm"><Monitor className="size-5" aria-hidden="true" /></span>
                   <span><span className="block text-sm font-bold text-foreground">Usar na tela</span><span className="mt-1 block text-[11px] leading-4 text-muted-foreground">Prepare e apresente as opções disponíveis neste encontro.</span></span>
                 </button>
               )}
