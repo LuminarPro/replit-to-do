@@ -30,6 +30,8 @@ interface ResourceSearch {
   recurso?: string;
   modo?: string;
   somentePrioritarios?: string;
+  uso?: string;
+  semImpressora?: string;
 }
 
 export const Route = createFileRoute("/recursos")({
@@ -43,6 +45,8 @@ export const Route = createFileRoute("/recursos")({
     ...(typeof search["recurso"] === "string" ? { recurso: search["recurso"] } : {}),
     ...(typeof search["modo"] === "string" ? { modo: search["modo"] } : {}),
     ...(typeof search["somentePrioritarios"] === "string" ? { somentePrioritarios: search["somentePrioritarios"] } : {}),
+    ...(typeof search["uso"] === "string" ? { uso: search["uso"] } : {}),
+    ...(typeof search["semImpressora"] === "string" ? { semImpressora: search["semImpressora"] } : {}),
   }),
   head: () => ({
     meta: [
@@ -180,6 +184,9 @@ function ResourceDetailPage({
                 </button>
               )}
             </div>
+            <p className="mt-3 text-[11px] leading-5 text-muted-foreground">
+              {resource.printerlessPlatformAvailable ? "Experiência digital operacional: pode ser iniciada sem impressão." : resource.printerlessSuitable ? "O conteúdo é adequado como apoio visual na tela, mas o arquivo integral ainda não está conectado." : "A mecânica integral depende do material impresso; o arquivo ainda não está conectado."}
+            </p>
           </section>
           <p className="mt-4 text-[11px] leading-5 text-muted-foreground">
             A prévia reúne apenas recortes visuais reduzidos; os arquivos integrais permanecem fora do bundle público.
@@ -228,13 +235,14 @@ function ResourcesPage() {
   const setFilter = (key: keyof ResourceSearch, value: string) => {
     void navigate({ search: (previous) => ({ ...previous, [key]: value || undefined }) });
   };
-  const hasFilters = Boolean(search["frente"] || search["situacao"] || search["momento"] || search["q"] || search["idade"] || search["tipo"] || search["somentePrioritarios"]);
+  const hasFilters = Boolean(search["frente"] || search["situacao"] || search["momento"] || search["q"] || search["idade"] || search["tipo"] || search["somentePrioritarios"] || search["uso"] || search["semImpressora"]);
   const situationIds = activeSituation ? new Set(activeSituation.resourceIds) : null;
   const filtered = officialResources.filter((resource) => {
-    if (activeMoment) return false;
     if (activeFront && resource.front !== activeFront.name) return false;
     if (situationIds && !situationIds.has(resource.id)) return false;
     if (search["tipo"] && resource.format !== search["tipo"]) return false;
+    if (search["uso"] && !resource.useModes.includes(search["uso"] as OfficialResourceMetadata["useModes"][number])) return false;
+    if (search["semImpressora"] === "true" && !resource.printerlessPlatformAvailable) return false;
     if (search["q"]) {
       const query = search["q"].trim().toLocaleLowerCase("pt-BR");
       if (query && ![resource.name, resource.front, resource.objective, resource.id, resource.format].some((value) => value.toLocaleLowerCase("pt-BR").includes(query))) return false;
@@ -273,7 +281,7 @@ function ResourcesPage() {
           <span className="sr-only">Buscar recursos por nome, frente ou objetivo</span>
           <input value={search["q"] ?? ""} onChange={(event) => setFilter("q", event.currentTarget.value)} placeholder="Buscar por nome, frente ou objetivo" className="min-h-11 w-full rounded-xl border border-foreground/15 bg-background pl-10 pr-3 text-sm outline-none focus-visible:ring-2 focus-visible:ring-coral" />
         </label>
-        <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
+        <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-6">
           <label className="text-[11px] font-semibold text-muted-foreground">Frente
             <select value={search["frente"] ?? ""} onChange={(event) => setFilter("frente", event.currentTarget.value)} className="mt-1 block min-h-10 w-full rounded-xl border border-foreground/15 bg-background px-3 text-xs text-foreground">
               <option value="">Todas</option>{fronts.map((front) => <option key={front.id} value={front.id}>{front.name}</option>)}
@@ -294,14 +302,20 @@ function ResourcesPage() {
               <option value="">Todas</option>{situations.map((item) => <option key={item.id} value={item.id}>{item.label}</option>)}
             </select>
           </label>
+          <label className="text-[11px] font-semibold text-muted-foreground">Modo de utilização
+            <select value={search["uso"] ?? ""} onChange={(event) => setFilter("uso", event.currentTarget.value)} className="mt-1 block min-h-10 w-full rounded-xl border border-foreground/15 bg-background px-3 text-xs text-foreground">
+              <option value="">Todos</option><option value="impresso">Impresso</option><option value="apoio_visual_tela">Apoio visual na tela</option><option value="digital_interativo">Digital interativo</option><option value="preenchimento_digital">Preenchimento digital</option><option value="hibrido_impresso_ou_digital">Híbrido — papel ou tela</option>
+            </select>
+          </label>
         </div>
+        <label className="mt-3 flex min-h-10 items-center gap-2 rounded-xl border border-[#B8D9D7] bg-[#EAF5F3] px-3 text-xs font-semibold text-foreground"><input type="checkbox" checked={search["semImpressora"] === "true"} onChange={(event) => setFilter("semImpressora", event.currentTarget.checked ? "true" : "")} className="size-4 accent-[var(--coral)]" />Utilizar sem impressora <span className="ml-auto text-[10px] font-normal text-muted-foreground">mostra só o que está operacional</span></label>
         <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-foreground/10 pt-3">
           <p className="flex items-center gap-2 text-xs text-muted-foreground" aria-live="polite">
-            <SlidersHorizontal className="size-3.5" aria-hidden="true" /><strong className="text-foreground">{activeMoment ? 0 : visibleResources.length}</strong> recursos encontrados
+            <SlidersHorizontal className="size-3.5" aria-hidden="true" /><strong className="text-foreground">{visibleResources.length}</strong> recursos encontrados
           </p>
           {hasFilters && <button type="button" onClick={reset} className="inline-flex min-h-9 items-center gap-1.5 rounded-full px-3 text-xs font-bold text-coral-dark hover:bg-coral-soft"><RotateCcw className="size-3.5" aria-hidden="true" />Limpar filtros</button>}
         </div>
-        {activeMoment && <p className="mt-3 rounded-xl border border-amber-700/15 bg-[#FCEBC0]/45 px-3 py-2 text-xs leading-5 text-muted-foreground">O catálogo oficial ainda não relaciona recursos individuais a momentos da sessão. Por isso, este recorte não atribui materiais automaticamente.</p>}
+        {activeMoment && <p className="mt-3 rounded-xl border border-amber-700/15 bg-[#FCEBC0]/45 px-3 py-2 text-xs leading-5 text-muted-foreground">O catálogo oficial ainda não relaciona recursos individuais a momentos da sessão; os demais filtros continuam aplicados sem presumir essa relação.</p>}
         {activeSituation && <p className="mt-3 text-[11px] leading-5 text-muted-foreground">Atalho de navegação do catálogo; não é uma recomendação clínica.</p>}
         {search["idade"] && <label className="mt-3 flex min-h-10 items-center gap-2 text-xs font-semibold text-foreground"><input type="checkbox" checked={onlyPriority} onChange={(event) => setFilter("somentePrioritarios", event.currentTarget.checked ? "true" : "")} className="size-4 accent-[var(--coral)]" />Mostrar somente recursos prioritários para {search["idade"]} anos</label>}
       </section>
@@ -311,12 +325,14 @@ function ResourcesPage() {
         {activeSituation && <button onClick={() => setFilter("situacao", "")} className="rounded-full bg-secondary px-3 py-1.5 text-xs font-semibold text-foreground">{activeSituation.label} ×</button>}
         {search["idade"] && <button onClick={() => setFilter("idade", "")} className="rounded-full bg-secondary px-3 py-1.5 text-xs font-semibold text-foreground">{search["idade"]} anos ×</button>}
         {search["tipo"] && <button onClick={() => setFilter("tipo", "")} className="rounded-full bg-secondary px-3 py-1.5 text-xs font-semibold text-foreground">{search["tipo"]} ×</button>}
+        {search["uso"] && <button onClick={() => setFilter("uso", "")} className="rounded-full bg-secondary px-3 py-1.5 text-xs font-semibold text-foreground">{({impresso:"Impresso",apoio_visual_tela:"Apoio visual na tela",digital_interativo:"Digital interativo",preenchimento_digital:"Preenchimento digital",hibrido_impresso_ou_digital:"Híbrido — papel ou tela"} as Record<string,string>)[search["uso"]] ?? search["uso"]} ×</button>}
+        {search["semImpressora"] === "true" && <button onClick={() => setFilter("semImpressora", "")} className="rounded-full bg-[#EAF5F3] px-3 py-1.5 text-xs font-semibold text-foreground">Utilizar sem impressora ×</button>}
         {search["q"] && <button onClick={() => setFilter("q", "")} className="rounded-full bg-secondary px-3 py-1.5 text-xs font-semibold text-foreground">Busca: {search["q"]} ×</button>}
         {activeMoment && <button onClick={() => setFilter("momento", "")} className="rounded-full bg-secondary px-3 py-1.5 text-xs font-semibold text-foreground">{activeMoment.label} ×</button>}
       </div>}
 
       {visibleResources.length ? (ageGroups && !onlyPriority ? <><ResourceAgeSection title="Prioritários para esta faixa" description="Estrutura do material alinhada a esta faixa etária." resources={ageGroups.priority} /><ResourceAgeSection title="Utilizáveis com adaptação" description="Podem ser considerados com os ajustes descritos no material e no guia." resources={ageGroups.adaptable} /><ResourceAgeSection title="Faixa etária neutra" description="O catálogo não define prioridade etária específica." resources={ageGroups.neutral} /></> : <ResourceGrid resources={visibleResources} />) : <div className="rounded-2xl border border-dashed border-foreground/20 bg-paper px-5 py-10 text-center"><h2 className="font-display text-2xl text-foreground">Nenhum recurso neste recorte</h2><p className="mt-2 text-sm text-muted-foreground">Altere ou limpe os filtros para explorar o catálogo.</p></div>}
-      <p className="mt-5 rounded-xl border border-foreground/10 bg-paper/70 p-3 text-[11px] leading-5 text-muted-foreground">Os cards mostram metadados oficiais e prévias visuais reduzidas. Os arquivos completos ainda não estão conectados a um acesso protegido.</p>
+      <p className="mt-5 rounded-xl border border-foreground/10 bg-paper/70 p-3 text-[11px] leading-5 text-muted-foreground">Os modos indicam adequação do material, não acesso ao arquivo. No momento, REC34 é a única experiência confirmada para uso integral sem impressora; os arquivos completos aguardam acesso protegido.</p>
     </main>
   );
 }

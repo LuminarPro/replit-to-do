@@ -1,4 +1,4 @@
-/** Metadados técnicos mínimos do catálogo oficial. Não inclui PDFs nem guias completos. */
+/** Snapshot tipado de metadados do CATALOGO_OFICIAL_CAIXA_TOD.json (sincronizado em 11/12/2026). Não inclui PDFs nem guias completos. */
 export interface OfficialResourceMetadata {
   id: string;
   name: string;
@@ -16,6 +16,15 @@ export interface OfficialResourceMetadata {
   baseMode: string;
   interactiveCandidates: string[];
   componentStatus: string;
+  useModes: Array<"impresso" | "apoio_visual_tela" | "digital_interativo" | "preenchimento_digital" | "hibrido_impresso_ou_digital">;
+  printerlessSuitable: boolean;
+  printerlessPlatformAvailable: boolean;
+  physicalPiecesRequired: boolean;
+  digitalExperienceType: string | null;
+  digitalImplementationStatus: string;
+  digitalTestStatus: string;
+  fillableDigitalStatus: string;
+  usageGuidance: string;
 }
 
 /** O catálogo não autoriza por si só a distribuição dos materiais comerciais. */
@@ -40,7 +49,16 @@ export const officialResources: OfficialResourceMetadata[] = [
     "interactiveCandidates": [
       "DigitalDeck"
     ],
-    "componentStatus": "proposta para sprint digital; não implementado"
+    "componentStatus": "proposta para sprint digital; não implementado",
+    "useModes": ["impresso","apoio_visual_tela","hibrido_impresso_ou_digital"],
+    "printerlessSuitable": true,
+    "printerlessPlatformAvailable": false,
+    "physicalPiecesRequired": true,
+    "digitalExperienceType": "digital_deck",
+    "digitalImplementationStatus": "planned_not_implemented",
+    "digitalTestStatus": "not_tested",
+    "fillableDigitalStatus": "not_available",
+    "usageGuidance": "Exiba uma situação por vez e conduza por fala, apontamento ou imaginação; não exige mover cartas na tela.",
   },
   {
     "id": "REC-02",
@@ -58,7 +76,16 @@ export const officialResources: OfficialResourceMetadata[] = [
     "accessPlan": "Básico e Completo",
     "baseMode": "PDFViewer",
     "interactiveCandidates": [],
-    "componentStatus": "proposta para sprint digital; não implementado"
+    "componentStatus": "proposta para sprint digital; não implementado",
+    "useModes": ["impresso"],
+    "printerlessSuitable": false,
+    "printerlessPlatformAvailable": false,
+    "physicalPiecesRequired": true,
+    "digitalExperienceType": null,
+    "digitalImplementationStatus": "not_selected",
+    "digitalTestStatus": "not_applicable",
+    "fillableDigitalStatus": "not_available",
+    "usageGuidance": "A aplicação integral desta mecânica depende dos componentes impressos descritos no PDF e no guia profissional.",
   },
   {
     "id": "REC-03",
@@ -76,7 +103,16 @@ export const officialResources: OfficialResourceMetadata[] = [
     "accessPlan": "Exclusivo do Completo",
     "baseMode": "PDFViewer",
     "interactiveCandidates": [],
-    "componentStatus": "proposta para sprint digital; não implementado"
+    "componentStatus": "proposta para sprint digital; não implementado",
+    "useModes": ["impresso"],
+    "printerlessSuitable": false,
+    "printerlessPlatformAvailable": false,
+    "physicalPiecesRequired": true,
+    "digitalExperienceType": null,
+    "digitalImplementationStatus": "not_selected",
+    "digitalTestStatus": "not_applicable",
+    "fillableDigitalStatus": "not_available",
+    "usageGuidance": "A aplicação integral desta mecânica depende dos componentes impressos descritos no PDF e no guia profissional.",
   },
   {
     "id": "REC-04",
@@ -94,7 +130,16 @@ export const officialResources: OfficialResourceMetadata[] = [
     "accessPlan": "Exclusivo do Completo",
     "baseMode": "PDFViewer",
     "interactiveCandidates": [],
-    "componentStatus": "proposta para sprint digital; não implementado"
+    "componentStatus": "proposta para sprint digital; não implementado",
+    "useModes": ["impresso"],
+    "printerlessSuitable": false,
+    "printerlessPlatformAvailable": false,
+    "physicalPiecesRequired": true,
+    "digitalExperienceType": null,
+    "digitalImplementationStatus": "not_selected",
+    "digitalTestStatus": "not_applicable",
+    "fillableDigitalStatus": "not_available",
+    "usageGuidance": "A aplicação integral desta mecânica depende dos componentes impressos descritos no PDF e no guia profissional.",
   },
   {
     "id": "REC-05",
@@ -112,7 +157,16 @@ export const officialResources: OfficialResourceMetadata[] = [
     "accessPlan": "Exclusivo do Completo",
     "baseMode": "PDFViewer",
     "interactiveCandidates": [],
-    "componentStatus": "proposta para sprint digital; não implementado"
+    "componentStatus": "proposta para sprint digital; não implementado",
+    "useModes": ["impresso","apoio_visual_tela","hibrido_impresso_ou_digital"],
+    "printerlessSuitable": true,
+    "printerlessPlatformAvailable": false,
+    "physicalPiecesRequired": true,
+    "digitalExperienceType": null,
+    "digitalImplementationStatus": "not_selected",
+    "digitalTestStatus": "not_applicable",
+    "fillableDigitalStatus": "not_available",
+    "usageGuidance": "Mostre uma cena e convide a narrar, apontar ou imaginar; combinar fisicamente várias cenas é uma opção impressa.",
   },
   {
     "id": "REC-06",
@@ -130,7 +184,16 @@ export const officialResources: OfficialResourceMetadata[] = [
     "accessPlan": "Exclusivo do Completo",
     "baseMode": "PDFViewer",
     "interactiveCandidates": [],
-    "componentStatus": "proposta para sprint digital; não implementado"
+    "componentStatus": "proposta para sprint digital; não implementado",
+    "useModes": ["impresso","apoio_visual_tela","hibrido_impresso_ou_digital"],
+    "printerlessSuitable": true,
+    "printerlessPlatformAvailable": false,
+    "physicalPiecesRequired": true,
+    "digitalExperienceType": null,
+    "digitalImplementationStatus": "not_selected",
+    "digitalTestStatus": "not_applicable",
+    "fillableDigitalStatus": "not_available",
+    "usageGuidance": "Mostre os cartões como apoio de comunicação visual; a criança pode apontar, falar ou gesticular.",
   },
   {
     "id": "REC-07",
@@ -150,7 +213,16 @@ export const officialResources: OfficialResourceMetadata[] = [
     "interactiveCandidates": [
       "FillableDocument"
     ],
-    "componentStatus": "proposta para sprint digital; não implementado"
+    "componentStatus": "proposta para sprint digital; não implementado",
+    "useModes": ["impresso","apoio_visual_tela","hibrido_impresso_ou_digital"],
+    "printerlessSuitable": true,
+    "printerlessPlatformAvailable": false,
+    "physicalPiecesRequired": false,
+    "digitalExperienceType": "fillable_document",
+    "digitalImplementationStatus": "planned_not_implemented",
+    "digitalTestStatus": "not_tested",
+    "fillableDigitalStatus": "planned_not_implemented",
+    "usageGuidance": "Percorra os campos como prompts visuais e converse ou aceite ditado; esta visualização não grava respostas.",
   },
   {
     "id": "REC-08",
@@ -168,7 +240,16 @@ export const officialResources: OfficialResourceMetadata[] = [
     "accessPlan": "Exclusivo do Completo",
     "baseMode": "PDFViewer",
     "interactiveCandidates": [],
-    "componentStatus": "proposta para sprint digital; não implementado"
+    "componentStatus": "proposta para sprint digital; não implementado",
+    "useModes": ["impresso"],
+    "printerlessSuitable": false,
+    "printerlessPlatformAvailable": false,
+    "physicalPiecesRequired": false,
+    "digitalExperienceType": null,
+    "digitalImplementationStatus": "not_selected",
+    "digitalTestStatus": "not_applicable",
+    "fillableDigitalStatus": "not_available",
+    "usageGuidance": "A aplicação integral desta mecânica depende dos componentes impressos descritos no PDF e no guia profissional.",
   },
   {
     "id": "REC-09",
@@ -188,7 +269,16 @@ export const officialResources: OfficialResourceMetadata[] = [
     "interactiveCandidates": [
       "DigitalDeck"
     ],
-    "componentStatus": "proposta para sprint digital; não implementado"
+    "componentStatus": "proposta para sprint digital; não implementado",
+    "useModes": ["impresso","apoio_visual_tela","hibrido_impresso_ou_digital"],
+    "printerlessSuitable": true,
+    "printerlessPlatformAvailable": false,
+    "physicalPiecesRequired": true,
+    "digitalExperienceType": "digital_deck",
+    "digitalImplementationStatus": "planned_not_implemented",
+    "digitalTestStatus": "not_tested",
+    "fillableDigitalStatus": "not_available",
+    "usageGuidance": "Mostre uma carta ou palavra por vez; conversa e apontamento não exigem baralho físico.",
   },
   {
     "id": "REC-10",
@@ -208,7 +298,16 @@ export const officialResources: OfficialResourceMetadata[] = [
     "interactiveCandidates": [
       "VisualSelector"
     ],
-    "componentStatus": "proposta para sprint digital; não implementado"
+    "componentStatus": "proposta para sprint digital; não implementado",
+    "useModes": ["impresso","apoio_visual_tela","hibrido_impresso_ou_digital"],
+    "printerlessSuitable": true,
+    "printerlessPlatformAvailable": false,
+    "physicalPiecesRequired": false,
+    "digitalExperienceType": "visual_selector",
+    "digitalImplementationStatus": "planned_not_implemented",
+    "digitalTestStatus": "not_tested",
+    "fillableDigitalStatus": "not_available",
+    "usageGuidance": "A criança pode apontar uma faixa e escolher não responder; o marcador móvel é dispensável no uso em tela.",
   },
   {
     "id": "REC-11",
@@ -228,7 +327,16 @@ export const officialResources: OfficialResourceMetadata[] = [
     "interactiveCandidates": [
       "FillableDocument"
     ],
-    "componentStatus": "proposta para sprint digital; não implementado"
+    "componentStatus": "proposta para sprint digital; não implementado",
+    "useModes": ["impresso","apoio_visual_tela","hibrido_impresso_ou_digital"],
+    "printerlessSuitable": true,
+    "printerlessPlatformAvailable": false,
+    "physicalPiecesRequired": false,
+    "digitalExperienceType": "fillable_document",
+    "digitalImplementationStatus": "planned_not_implemented",
+    "digitalTestStatus": "not_tested",
+    "fillableDigitalStatus": "planned_not_implemented",
+    "usageGuidance": "A criança pode apontar no mapa corporal exibido; marcar, escrever ou desenhar continua sendo atividade em papel.",
   },
   {
     "id": "REC-12",
@@ -246,7 +354,16 @@ export const officialResources: OfficialResourceMetadata[] = [
     "accessPlan": "Exclusivo do Completo",
     "baseMode": "PDFViewer",
     "interactiveCandidates": [],
-    "componentStatus": "proposta para sprint digital; não implementado"
+    "componentStatus": "proposta para sprint digital; não implementado",
+    "useModes": ["impresso","apoio_visual_tela","hibrido_impresso_ou_digital"],
+    "printerlessSuitable": true,
+    "printerlessPlatformAvailable": false,
+    "physicalPiecesRequired": true,
+    "digitalExperienceType": null,
+    "digitalImplementationStatus": "not_selected",
+    "digitalTestStatus": "not_applicable",
+    "fillableDigitalStatus": "not_available",
+    "usageGuidance": "Use os quadros como apoio visual para narrar a sequência; mover cartões é uma alternativa impressa.",
   },
   {
     "id": "REC-13",
@@ -264,7 +381,16 @@ export const officialResources: OfficialResourceMetadata[] = [
     "accessPlan": "Exclusivo do Completo",
     "baseMode": "PDFViewer",
     "interactiveCandidates": [],
-    "componentStatus": "proposta para sprint digital; não implementado"
+    "componentStatus": "proposta para sprint digital; não implementado",
+    "useModes": ["impresso","apoio_visual_tela","hibrido_impresso_ou_digital"],
+    "printerlessSuitable": true,
+    "printerlessPlatformAvailable": false,
+    "physicalPiecesRequired": false,
+    "digitalExperienceType": null,
+    "digitalImplementationStatus": "not_selected",
+    "digitalTestStatus": "not_applicable",
+    "fillableDigitalStatus": "not_available",
+    "usageGuidance": "Mostre e percorra as possibilidades disponíveis por apontamento; a roda não precisa girar.",
   },
   {
     "id": "REC-14",
@@ -282,7 +408,16 @@ export const officialResources: OfficialResourceMetadata[] = [
     "accessPlan": "Exclusivo do Completo",
     "baseMode": "PDFViewer",
     "interactiveCandidates": [],
-    "componentStatus": "proposta para sprint digital; não implementado"
+    "componentStatus": "proposta para sprint digital; não implementado",
+    "useModes": ["impresso","apoio_visual_tela","hibrido_impresso_ou_digital"],
+    "printerlessSuitable": true,
+    "printerlessPlatformAvailable": false,
+    "physicalPiecesRequired": true,
+    "digitalExperienceType": null,
+    "digitalImplementationStatus": "not_selected",
+    "digitalTestStatus": "not_applicable",
+    "fillableDigitalStatus": "not_available",
+    "usageGuidance": "Mostre as cenas e convide a narrar ou apontar; não requer escrever ou recortar para a conversa ilustrada.",
   },
   {
     "id": "REC-15",
@@ -300,7 +435,16 @@ export const officialResources: OfficialResourceMetadata[] = [
     "accessPlan": "Exclusivo do Completo",
     "baseMode": "PDFViewer",
     "interactiveCandidates": [],
-    "componentStatus": "proposta para sprint digital; não implementado"
+    "componentStatus": "proposta para sprint digital; não implementado",
+    "useModes": ["impresso","apoio_visual_tela","hibrido_impresso_ou_digital"],
+    "printerlessSuitable": true,
+    "printerlessPlatformAvailable": false,
+    "physicalPiecesRequired": true,
+    "digitalExperienceType": null,
+    "digitalImplementationStatus": "not_selected",
+    "digitalTestStatus": "not_applicable",
+    "fillableDigitalStatus": "not_available",
+    "usageGuidance": "Exiba os cartões para a criança apontar ou comunicar por outro meio; não exige recorte na modalidade de tela.",
   },
   {
     "id": "REC-16",
@@ -318,7 +462,16 @@ export const officialResources: OfficialResourceMetadata[] = [
     "accessPlan": "Exclusivo do Completo",
     "baseMode": "PDFViewer",
     "interactiveCandidates": [],
-    "componentStatus": "proposta para sprint digital; não implementado"
+    "componentStatus": "proposta para sprint digital; não implementado",
+    "useModes": ["impresso"],
+    "printerlessSuitable": false,
+    "printerlessPlatformAvailable": false,
+    "physicalPiecesRequired": false,
+    "digitalExperienceType": null,
+    "digitalImplementationStatus": "not_selected",
+    "digitalTestStatus": "not_applicable",
+    "fillableDigitalStatus": "not_available",
+    "usageGuidance": "A aplicação integral desta mecânica depende dos componentes impressos descritos no PDF e no guia profissional.",
   },
   {
     "id": "REC-17",
@@ -338,7 +491,16 @@ export const officialResources: OfficialResourceMetadata[] = [
     "interactiveCandidates": [
       "DigitalDeck"
     ],
-    "componentStatus": "proposta para sprint digital; não implementado"
+    "componentStatus": "proposta para sprint digital; não implementado",
+    "useModes": ["impresso","apoio_visual_tela","hibrido_impresso_ou_digital"],
+    "printerlessSuitable": true,
+    "printerlessPlatformAvailable": false,
+    "physicalPiecesRequired": true,
+    "digitalExperienceType": "digital_deck",
+    "digitalImplementationStatus": "planned_not_implemented",
+    "digitalTestStatus": "not_tested",
+    "fillableDigitalStatus": "not_available",
+    "usageGuidance": "Mostre as alternativas e leia quando necessário; combinar ou reorganizar cartas é uma opção impressa.",
   },
   {
     "id": "REC-18",
@@ -356,7 +518,16 @@ export const officialResources: OfficialResourceMetadata[] = [
     "accessPlan": "Básico e Completo",
     "baseMode": "PDFViewer",
     "interactiveCandidates": [],
-    "componentStatus": "proposta para sprint digital; não implementado"
+    "componentStatus": "proposta para sprint digital; não implementado",
+    "useModes": ["impresso"],
+    "printerlessSuitable": false,
+    "printerlessPlatformAvailable": false,
+    "physicalPiecesRequired": true,
+    "digitalExperienceType": null,
+    "digitalImplementationStatus": "not_selected",
+    "digitalTestStatus": "not_applicable",
+    "fillableDigitalStatus": "not_available",
+    "usageGuidance": "A aplicação integral desta mecânica depende dos componentes impressos descritos no PDF e no guia profissional.",
   },
   {
     "id": "REC-19",
@@ -374,7 +545,16 @@ export const officialResources: OfficialResourceMetadata[] = [
     "accessPlan": "Exclusivo do Completo",
     "baseMode": "PDFViewer",
     "interactiveCandidates": [],
-    "componentStatus": "proposta para sprint digital; não implementado"
+    "componentStatus": "proposta para sprint digital; não implementado",
+    "useModes": ["impresso","apoio_visual_tela","hibrido_impresso_ou_digital"],
+    "printerlessSuitable": true,
+    "printerlessPlatformAvailable": false,
+    "physicalPiecesRequired": true,
+    "digitalExperienceType": null,
+    "digitalImplementationStatus": "not_selected",
+    "digitalTestStatus": "not_applicable",
+    "fillableDigitalStatus": "not_available",
+    "usageGuidance": "Acompanhe as rotas no mapa com apontamento ou traçado do dedo na tela; não requer peão recortado.",
   },
   {
     "id": "REC-20",
@@ -392,7 +572,16 @@ export const officialResources: OfficialResourceMetadata[] = [
     "accessPlan": "Exclusivo do Completo",
     "baseMode": "PDFViewer",
     "interactiveCandidates": [],
-    "componentStatus": "proposta para sprint digital; não implementado"
+    "componentStatus": "proposta para sprint digital; não implementado",
+    "useModes": ["impresso","apoio_visual_tela","hibrido_impresso_ou_digital"],
+    "printerlessSuitable": true,
+    "printerlessPlatformAvailable": false,
+    "physicalPiecesRequired": false,
+    "digitalExperienceType": null,
+    "digitalImplementationStatus": "not_selected",
+    "digitalTestStatus": "not_applicable",
+    "fillableDigitalStatus": "not_available",
+    "usageGuidance": "Use os quadros como apoio para contar uma história; desenho e escrita são opcionais.",
   },
   {
     "id": "REC-21",
@@ -410,7 +599,16 @@ export const officialResources: OfficialResourceMetadata[] = [
     "accessPlan": "Exclusivo do Completo",
     "baseMode": "PDFViewer",
     "interactiveCandidates": [],
-    "componentStatus": "proposta para sprint digital; não implementado"
+    "componentStatus": "proposta para sprint digital; não implementado",
+    "useModes": ["impresso","apoio_visual_tela","hibrido_impresso_ou_digital"],
+    "printerlessSuitable": true,
+    "printerlessPlatformAvailable": false,
+    "physicalPiecesRequired": true,
+    "digitalExperienceType": null,
+    "digitalImplementationStatus": "not_selected",
+    "digitalTestStatus": "not_applicable",
+    "fillableDigitalStatus": "not_available",
+    "usageGuidance": "Mostre uma pergunta visual por vez e aceite fala, gesto ou passar; não requer distribuir cartas.",
   },
   {
     "id": "REC-22",
@@ -428,7 +626,16 @@ export const officialResources: OfficialResourceMetadata[] = [
     "accessPlan": "Básico e Completo",
     "baseMode": "PDFViewer",
     "interactiveCandidates": [],
-    "componentStatus": "proposta para sprint digital; não implementado"
+    "componentStatus": "proposta para sprint digital; não implementado",
+    "useModes": ["impresso"],
+    "printerlessSuitable": false,
+    "printerlessPlatformAvailable": false,
+    "physicalPiecesRequired": true,
+    "digitalExperienceType": null,
+    "digitalImplementationStatus": "not_selected",
+    "digitalTestStatus": "not_applicable",
+    "fillableDigitalStatus": "not_available",
+    "usageGuidance": "A aplicação integral desta mecânica depende dos componentes impressos descritos no PDF e no guia profissional.",
   },
   {
     "id": "REC-23",
@@ -446,7 +653,16 @@ export const officialResources: OfficialResourceMetadata[] = [
     "accessPlan": "Exclusivo do Completo",
     "baseMode": "PDFViewer",
     "interactiveCandidates": [],
-    "componentStatus": "proposta para sprint digital; não implementado"
+    "componentStatus": "proposta para sprint digital; não implementado",
+    "useModes": ["impresso"],
+    "printerlessSuitable": false,
+    "printerlessPlatformAvailable": false,
+    "physicalPiecesRequired": false,
+    "digitalExperienceType": null,
+    "digitalImplementationStatus": "not_selected",
+    "digitalTestStatus": "not_applicable",
+    "fillableDigitalStatus": "not_available",
+    "usageGuidance": "A aplicação integral desta mecânica depende dos componentes impressos descritos no PDF e no guia profissional.",
   },
   {
     "id": "REC-24",
@@ -464,7 +680,16 @@ export const officialResources: OfficialResourceMetadata[] = [
     "accessPlan": "Exclusivo do Completo",
     "baseMode": "PDFViewer",
     "interactiveCandidates": [],
-    "componentStatus": "proposta para sprint digital; não implementado"
+    "componentStatus": "proposta para sprint digital; não implementado",
+    "useModes": ["impresso","apoio_visual_tela","hibrido_impresso_ou_digital"],
+    "printerlessSuitable": true,
+    "printerlessPlatformAvailable": false,
+    "physicalPiecesRequired": false,
+    "digitalExperienceType": null,
+    "digitalImplementationStatus": "not_selected",
+    "digitalTestStatus": "not_applicable",
+    "fillableDigitalStatus": "not_available",
+    "usageGuidance": "Use os quatro quadros para orientar a conversa; o registro escrito é opcional.",
   },
   {
     "id": "REC-25",
@@ -482,7 +707,16 @@ export const officialResources: OfficialResourceMetadata[] = [
     "accessPlan": "Exclusivo do Completo",
     "baseMode": "PDFViewer",
     "interactiveCandidates": [],
-    "componentStatus": "proposta para sprint digital; não implementado"
+    "componentStatus": "proposta para sprint digital; não implementado",
+    "useModes": ["impresso","apoio_visual_tela","hibrido_impresso_ou_digital"],
+    "printerlessSuitable": true,
+    "printerlessPlatformAvailable": false,
+    "physicalPiecesRequired": true,
+    "digitalExperienceType": null,
+    "digitalImplementationStatus": "not_selected",
+    "digitalTestStatus": "not_applicable",
+    "fillableDigitalStatus": "not_available",
+    "usageGuidance": "Mostre as opções visualmente e converse; não requer recortar cartas ou usar cronômetro.",
   },
   {
     "id": "REC-26",
@@ -500,7 +734,16 @@ export const officialResources: OfficialResourceMetadata[] = [
     "accessPlan": "Básico e Completo",
     "baseMode": "PDFViewer",
     "interactiveCandidates": [],
-    "componentStatus": "proposta para sprint digital; não implementado"
+    "componentStatus": "proposta para sprint digital; não implementado",
+    "useModes": ["impresso"],
+    "printerlessSuitable": false,
+    "printerlessPlatformAvailable": false,
+    "physicalPiecesRequired": true,
+    "digitalExperienceType": null,
+    "digitalImplementationStatus": "not_selected",
+    "digitalTestStatus": "not_applicable",
+    "fillableDigitalStatus": "not_available",
+    "usageGuidance": "A aplicação integral desta mecânica depende dos componentes impressos descritos no PDF e no guia profissional.",
   },
   {
     "id": "REC-27",
@@ -520,7 +763,16 @@ export const officialResources: OfficialResourceMetadata[] = [
     "interactiveCandidates": [
       "VisualSelector"
     ],
-    "componentStatus": "proposta para sprint digital; não implementado"
+    "componentStatus": "proposta para sprint digital; não implementado",
+    "useModes": ["impresso","apoio_visual_tela","hibrido_impresso_ou_digital"],
+    "printerlessSuitable": true,
+    "printerlessPlatformAvailable": false,
+    "physicalPiecesRequired": false,
+    "digitalExperienceType": "visual_selector",
+    "digitalImplementationStatus": "planned_not_implemented",
+    "digitalTestStatus": "not_tested",
+    "fillableDigitalStatus": "not_available",
+    "usageGuidance": "Apresente as áreas e aceite apontamento ou outra forma de comunicação; não exige marcador.",
   },
   {
     "id": "REC-28",
@@ -538,7 +790,16 @@ export const officialResources: OfficialResourceMetadata[] = [
     "accessPlan": "Exclusivo do Completo",
     "baseMode": "PDFViewer",
     "interactiveCandidates": [],
-    "componentStatus": "proposta para sprint digital; não implementado"
+    "componentStatus": "proposta para sprint digital; não implementado",
+    "useModes": ["impresso"],
+    "printerlessSuitable": false,
+    "printerlessPlatformAvailable": false,
+    "physicalPiecesRequired": false,
+    "digitalExperienceType": null,
+    "digitalImplementationStatus": "not_selected",
+    "digitalTestStatus": "not_applicable",
+    "fillableDigitalStatus": "not_available",
+    "usageGuidance": "A aplicação integral desta mecânica depende dos componentes impressos descritos no PDF e no guia profissional.",
   },
   {
     "id": "REC-29",
@@ -556,7 +817,16 @@ export const officialResources: OfficialResourceMetadata[] = [
     "accessPlan": "Exclusivo do Completo",
     "baseMode": "PDFViewer",
     "interactiveCandidates": [],
-    "componentStatus": "proposta para sprint digital; não implementado"
+    "componentStatus": "proposta para sprint digital; não implementado",
+    "useModes": ["impresso","apoio_visual_tela","hibrido_impresso_ou_digital"],
+    "printerlessSuitable": true,
+    "printerlessPlatformAvailable": false,
+    "physicalPiecesRequired": true,
+    "digitalExperienceType": null,
+    "digitalImplementationStatus": "not_selected",
+    "digitalTestStatus": "not_applicable",
+    "fillableDigitalStatus": "not_available",
+    "usageGuidance": "Mostre uma missão e convide a observar, imaginar ou apontar algo no ambiente; nada precisa ser recortado.",
   },
   {
     "id": "REC-30",
@@ -574,7 +844,16 @@ export const officialResources: OfficialResourceMetadata[] = [
     "accessPlan": "Exclusivo do Completo",
     "baseMode": "PDFViewer",
     "interactiveCandidates": [],
-    "componentStatus": "proposta para sprint digital; não implementado"
+    "componentStatus": "proposta para sprint digital; não implementado",
+    "useModes": ["impresso","apoio_visual_tela","hibrido_impresso_ou_digital"],
+    "printerlessSuitable": true,
+    "printerlessPlatformAvailable": false,
+    "physicalPiecesRequired": false,
+    "digitalExperienceType": null,
+    "digitalImplementationStatus": "not_selected",
+    "digitalTestStatus": "not_applicable",
+    "fillableDigitalStatus": "not_available",
+    "usageGuidance": "Mostre as opções e informe oralmente o que se aguarda e o que está disponível; não prometa duração incerta.",
   },
   {
     "id": "REC-31",
@@ -592,7 +871,16 @@ export const officialResources: OfficialResourceMetadata[] = [
     "accessPlan": "Exclusivo do Completo",
     "baseMode": "PDFViewer",
     "interactiveCandidates": [],
-    "componentStatus": "proposta para sprint digital; não implementado"
+    "componentStatus": "proposta para sprint digital; não implementado",
+    "useModes": ["impresso"],
+    "printerlessSuitable": false,
+    "printerlessPlatformAvailable": false,
+    "physicalPiecesRequired": true,
+    "digitalExperienceType": null,
+    "digitalImplementationStatus": "not_selected",
+    "digitalTestStatus": "not_applicable",
+    "fillableDigitalStatus": "not_available",
+    "usageGuidance": "A aplicação integral desta mecânica depende dos componentes impressos descritos no PDF e no guia profissional.",
   },
   {
     "id": "REC-32",
@@ -612,7 +900,16 @@ export const officialResources: OfficialResourceMetadata[] = [
     "interactiveCandidates": [
       "FillableDocument"
     ],
-    "componentStatus": "proposta para sprint digital; não implementado"
+    "componentStatus": "proposta para sprint digital; não implementado",
+    "useModes": ["impresso","apoio_visual_tela","hibrido_impresso_ou_digital"],
+    "printerlessSuitable": true,
+    "printerlessPlatformAvailable": false,
+    "physicalPiecesRequired": false,
+    "digitalExperienceType": "fillable_document",
+    "digitalImplementationStatus": "planned_not_implemented",
+    "digitalTestStatus": "not_tested",
+    "fillableDigitalStatus": "planned_not_implemented",
+    "usageGuidance": "Percorra começo, meio e fim por fala, apontamento ou ditado; esta visualização não armazena respostas.",
   },
   {
     "id": "REC-33",
@@ -632,7 +929,16 @@ export const officialResources: OfficialResourceMetadata[] = [
     "interactiveCandidates": [
       "DigitalDeck"
     ],
-    "componentStatus": "proposta para sprint digital; não implementado"
+    "componentStatus": "proposta para sprint digital; não implementado",
+    "useModes": ["impresso","apoio_visual_tela","hibrido_impresso_ou_digital"],
+    "printerlessSuitable": true,
+    "printerlessPlatformAvailable": false,
+    "physicalPiecesRequired": true,
+    "digitalExperienceType": "digital_deck",
+    "digitalImplementationStatus": "planned_not_implemented",
+    "digitalTestStatus": "not_tested",
+    "fillableDigitalStatus": "not_available",
+    "usageGuidance": "Mostre os cartões de preferência e aceite escolher, sugerir ou passar; não requer embaralhar ou organizar peças.",
   },
   {
     "id": "REC-34",
@@ -652,7 +958,16 @@ export const officialResources: OfficialResourceMetadata[] = [
     "interactiveCandidates": [
       "Rec34Choice"
     ],
-    "componentStatus": "implementado no navegador; dados temporários em memória"
+    "componentStatus": "implementado no navegador; dados temporários em memória",
+    "useModes": ["impresso","digital_interativo","hibrido_impresso_ou_digital"],
+    "printerlessSuitable": true,
+    "printerlessPlatformAvailable": true,
+    "physicalPiecesRequired": true,
+    "digitalExperienceType": "visual_selector",
+    "digitalImplementationStatus": "implemented",
+    "digitalTestStatus": "owner_confirmed_functional",
+    "fillableDigitalStatus": "not_available",
+    "usageGuidance": "A profissional seleciona previamente de uma a quatro atividades realmente disponíveis; apresente somente essas opções. A criança pode escolher, sugerir outra possibilidade ou passar. A seleção permanece temporária nesta tela e não é registrada.",
   },
   {
     "id": "REC-35",
@@ -670,7 +985,16 @@ export const officialResources: OfficialResourceMetadata[] = [
     "accessPlan": "Exclusivo do Completo",
     "baseMode": "PDFViewer",
     "interactiveCandidates": [],
-    "componentStatus": "proposta para sprint digital; não implementado"
+    "componentStatus": "proposta para sprint digital; não implementado",
+    "useModes": ["impresso","apoio_visual_tela","hibrido_impresso_ou_digital"],
+    "printerlessSuitable": true,
+    "printerlessPlatformAvailable": false,
+    "physicalPiecesRequired": true,
+    "digitalExperienceType": null,
+    "digitalImplementationStatus": "not_selected",
+    "digitalTestStatus": "not_applicable",
+    "fillableDigitalStatus": "not_available",
+    "usageGuidance": "Leia ou mostre uma pergunta por vez e aceite resposta, apontamento ou passar.",
   },
   {
     "id": "REC-36",
@@ -688,7 +1012,16 @@ export const officialResources: OfficialResourceMetadata[] = [
     "accessPlan": "Básico e Completo",
     "baseMode": "PDFViewer",
     "interactiveCandidates": [],
-    "componentStatus": "proposta para sprint digital; não implementado"
+    "componentStatus": "proposta para sprint digital; não implementado",
+    "useModes": ["impresso"],
+    "printerlessSuitable": false,
+    "printerlessPlatformAvailable": false,
+    "physicalPiecesRequired": false,
+    "digitalExperienceType": null,
+    "digitalImplementationStatus": "not_selected",
+    "digitalTestStatus": "not_applicable",
+    "fillableDigitalStatus": "not_available",
+    "usageGuidance": "A aplicação integral desta mecânica depende dos componentes impressos descritos no PDF e no guia profissional.",
   },
   {
     "id": "REC-37",
@@ -706,7 +1039,16 @@ export const officialResources: OfficialResourceMetadata[] = [
     "accessPlan": "Exclusivo do Completo",
     "baseMode": "PDFViewer",
     "interactiveCandidates": [],
-    "componentStatus": "proposta para sprint digital; não implementado"
+    "componentStatus": "proposta para sprint digital; não implementado",
+    "useModes": ["impresso","apoio_visual_tela","hibrido_impresso_ou_digital"],
+    "printerlessSuitable": true,
+    "printerlessPlatformAvailable": false,
+    "physicalPiecesRequired": false,
+    "digitalExperienceType": null,
+    "digitalImplementationStatus": "not_selected",
+    "digitalTestStatus": "not_applicable",
+    "fillableDigitalStatus": "not_available",
+    "usageGuidance": "Use os quadros como apoio para criar uma história por fala, gesto ou silêncio; lápis é opcional.",
   },
   {
     "id": "REC-38",
@@ -724,7 +1066,16 @@ export const officialResources: OfficialResourceMetadata[] = [
     "accessPlan": "Exclusivo do Completo",
     "baseMode": "PDFViewer",
     "interactiveCandidates": [],
-    "componentStatus": "proposta para sprint digital; não implementado"
+    "componentStatus": "proposta para sprint digital; não implementado",
+    "useModes": ["impresso","apoio_visual_tela","hibrido_impresso_ou_digital"],
+    "printerlessSuitable": true,
+    "printerlessPlatformAvailable": false,
+    "physicalPiecesRequired": true,
+    "digitalExperienceType": null,
+    "digitalImplementationStatus": "not_selected",
+    "digitalTestStatus": "not_applicable",
+    "fillableDigitalStatus": "not_available",
+    "usageGuidance": "Mostre as respostas e aceite apontamento ou outra forma de comunicação; não exige cartas recortadas.",
   },
   {
     "id": "REC-39",
@@ -742,7 +1093,16 @@ export const officialResources: OfficialResourceMetadata[] = [
     "accessPlan": "Exclusivo do Completo",
     "baseMode": "PDFViewer",
     "interactiveCandidates": [],
-    "componentStatus": "proposta para sprint digital; não implementado"
+    "componentStatus": "proposta para sprint digital; não implementado",
+    "useModes": ["impresso","apoio_visual_tela","hibrido_impresso_ou_digital"],
+    "printerlessSuitable": true,
+    "printerlessPlatformAvailable": false,
+    "physicalPiecesRequired": true,
+    "digitalExperienceType": null,
+    "digitalImplementationStatus": "not_selected",
+    "digitalTestStatus": "not_applicable",
+    "fillableDigitalStatus": "not_available",
+    "usageGuidance": "Mostre o caminho da missão e acompanhe as estações por apontamento e decisão compartilhada; falar também atende às missões.",
   },
   {
     "id": "REC-40",
@@ -760,6 +1120,15 @@ export const officialResources: OfficialResourceMetadata[] = [
     "accessPlan": "Exclusivo do Completo",
     "baseMode": "PDFViewer",
     "interactiveCandidates": [],
-    "componentStatus": "proposta para sprint digital; não implementado"
+    "componentStatus": "proposta para sprint digital; não implementado",
+    "useModes": ["impresso","apoio_visual_tela","hibrido_impresso_ou_digital"],
+    "printerlessSuitable": true,
+    "printerlessPlatformAvailable": false,
+    "physicalPiecesRequired": false,
+    "digitalExperienceType": null,
+    "digitalImplementationStatus": "not_selected",
+    "digitalTestStatus": "not_applicable",
+    "fillableDigitalStatus": "not_available",
+    "usageGuidance": "Mostre o mapa e aponte etapas disponíveis; recortar e organizar os cartões é opcional.",
   }
 ];

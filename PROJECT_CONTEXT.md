@@ -78,3 +78,13 @@ Scripts: `bun run typecheck`, `bun run lint`, `bun run build`, `bun run test`. A
 
 
 - Refinamento visual do REC-10: as quatro ilustrações e seus textos aprovados foram reorganizados em quadros maiores para leitura melhor nas miniaturas e no detalhe; o texto foi transcrito sem alteração a partir do PDF oficial.
+
+
+## Modos de utilização (11/12/2026)
+- Metadados de modos sincronizados com a fonte oficial local `CATALOGO_OFICIAL_CAIXA_TOD.json`; nenhum PDF ou guia comercial integral foi adicionado ao repositório público.
+- Os 40 recursos têm versão imprimível; 27 são adequados como apoio visual estático em tela; 28 permitem alternativa entre papel e tela sem exigir combinação; 12 dependem de peças impressas para a mecânica integral.
+- `printerlessPlatformAvailable` é separado de adequação. O filtro “Utilizar sem impressora” retorna somente recursos com experiência integral operacional confirmada: atualmente apenas REC34.
+- O filtro de modo utiliza `uso`; o atalho sem impressora usa `semImpressora=true`. Os filtros combinam-se com frente, idade, tipo e situação. Momentos da sessão continuam sem associação oficial por recurso; selecionar um momento não zera indevidamente o catálogo nem presume recomendações.
+- Ícones usam os modos explicitamente classificados; não inferem interatividade por texto livre. Só REC34 recebe ação para iniciar experiência. As demais nove experiências do escopo original continuam planejadas, não implementadas/testadas; preenchimento digital indisponível.
+- Arquivos completos seguem sem acesso protegido conectado. Não publicar PDFs, criar senha de homologação no frontend, adicionar infraestrutura paga ou configurar Cloudflare nesta alteração.
+- Classificação etária aprovada preservada. A oferta permanece em 40 recursos; não há Momentos Interativos REC41–45 cadastrados nesta revisão.
