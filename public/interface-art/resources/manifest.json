@@ -1,6 +1,6 @@
 {
-  "version": 4,
-  "source": "Uma composição visual WebP reduzida por recurso, derivada das miniaturas oficiais; arquivos integrais permanecem privados.",
+  "version": 5,
+  "source": "Composições visuais reduzidas por recurso, derivadas de prévias oficiais; REC-22 usa recortes reais da página 2. Arquivos integrais permanecem privados.",
   "items": [
     {
       "id": "REC-01",
@@ -151,10 +151,10 @@
     },
     {
       "id": "REC-22",
-      "src": "/interface-art/resources/REC-22.webp",
+      "src": "/interface-art/resources/REC-22.svg",
       "width": 480,
       "height": 304,
-      "format": "image/webp"
+      "format": "image/svg+xml"
     },
     {
       "id": "REC-23",
