@@ -159,7 +159,7 @@ function ResourceDetailPage({
           <div className="mt-4 rounded-xl border border-foreground/10 bg-background/70 p-3 text-xs leading-5 text-muted-foreground">
             <p><strong className="text-foreground">Faixa prioritária:</strong> {resource.commercialAge}</p>
             {resource.adaptationBands.length > 0 && <p className="mt-1"><strong className="text-foreground">Também utilizável com adaptação:</strong> {resource.adaptationBands.join(", ")} anos</p>}
-            <p className="mt-2">{resource.ageRationale}</p>
+            <p className="mt-2">{resource.ageClassificationRationale}</p>
             {resource.ageAdaptationInstructions && <p className="mt-2">{resource.ageAdaptationInstructions}</p>}
             <p className="mt-2">A faixa é uma orientação de adequação do material; não limita o acesso nem substitui a avaliação profissional.</p>
           </div>
