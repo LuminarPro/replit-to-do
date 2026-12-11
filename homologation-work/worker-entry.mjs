@@ -173,34 +173,56 @@ async function handlePrivateFile(request, env, url) {
 }
 
 async function handleHomologation(request, env, url) {
-  if (!env.HOMOLOGATION_PASSWORD || !env.HOMOLOGATION_SIGNING_KEY || !env.PRIVATE_FILES) {
-    return response("A homologação ainda não foi configurada.", 503);
-  }
-  const authenticated = await hasSession(request, env.HOMOLOGATION_SIGNING_KEY);
-  if (url.pathname === "/homologacao/sair") {
-    return new Response(null, { status: 303, headers: { location: "/homologacao", "set-cookie": `${SESSION_COOKIE}=; Path=/; Max-Age=0; Secure; HttpOnly; SameSite=Strict`, "cache-control": "no-store" } });
-  }
-  if (request.method === "POST" && url.pathname === "/homologacao") {
-    const origin = request.headers.get("origin");
-    if (!origin || new URL(origin).host !== url.host) return response("Origem não autorizada.", 403);
-    const length = Number(request.headers.get("content-length") ?? 0);
-    if (length > 4096) return response("Requisição muito grande.", 413);
-    const body = new URLSearchParams(await request.text());
-    const password = body.get("password") ?? "";
-    if (password.length > 256 || !(await passwordMatches(password, env.HOMOLOGATION_PASSWORD))) {
-      return response(loginPage("A senha não confere. Tente novamente."), 401);
+  let phase = "verificação de configuração";
+  try {
+    if (!env || typeof env !== "object") {
+      return response("O Worker não encaminhou as configurações para a homologação.", 503);
     }
-    const token = await issueSession(env.HOMOLOGATION_SIGNING_KEY);
-    return new Response(null, { status: 303, headers: { location: "/homologacao", "set-cookie": `${SESSION_COOKIE}=${token}; Path=/; Max-Age=28800; Secure; HttpOnly; SameSite=Strict`, "cache-control": "no-store" } });
+    if (!env.HOMOLOGATION_PASSWORD || !env.HOMOLOGATION_SIGNING_KEY || !env.PRIVATE_FILES) {
+      return response("A homologação ainda não foi configurada por completo.", 503);
+    }
+
+    phase = "verificação da sessão";
+    const authenticated = await hasSession(request, env.HOMOLOGATION_SIGNING_KEY);
+    if (url.pathname === "/homologacao/sair") {
+      return new Response(null, { status: 303, headers: { location: "/homologacao", "set-cookie": `${SESSION_COOKIE}=; Path=/; Max-Age=0; Secure; HttpOnly; SameSite=Strict`, "cache-control": "no-store" } });
+    }
+    if (request.method === "POST" && url.pathname === "/homologacao") {
+      phase = "validação do formulário";
+      const origin = request.headers.get("origin");
+      if (!origin || new URL(origin).host !== url.host) return response("Origem não autorizada.", 403);
+      const length = Number(request.headers.get("content-length") ?? 0);
+      if (length > 4096) return response("Requisição muito grande.", 413);
+      const body = new URLSearchParams(await request.text());
+      const password = body.get("password") ?? "";
+      if (password.length > 256 || !(await passwordMatches(password, env.HOMOLOGATION_PASSWORD))) {
+        return response(loginPage("A senha não confere. Tente novamente."), 401);
+      }
+      phase = "criação da sessão";
+      const token = await issueSession(env.HOMOLOGATION_SIGNING_KEY);
+      return new Response(null, { status: 303, headers: { location: "/homologacao", "set-cookie": `${SESSION_COOKIE}=${token}; Path=/; Max-Age=28800; Secure; HttpOnly; SameSite=Strict`, "cache-control": "no-store" } });
+    }
+    if (!authenticated) {
+      phase = "exibição da tela de acesso";
+      return response(loginPage(), 200);
+    }
+    if (url.pathname === "/homologacao/arquivo") {
+      phase = "leitura do arquivo protegido";
+      return handlePrivateFile(request, env, url);
+    }
+    if (url.pathname === "/homologacao/visualizar") {
+      phase = "montagem do visualizador";
+      const ref = url.searchParams.get("ref") ?? "";
+      const doc = documentForRef(ref);
+      return doc ? response(viewerPage(doc, ref)) : response("Material não encontrado.", 404);
+    }
+    phase = "montagem da biblioteca";
+    return response(libraryPage());
+  } catch (error) {
+    // Expose only the failing stage, never credentials, request content, or a stack trace.
+    console.error("[homologacao] falha interna", phase, error);
+    return response(`Não foi possível abrir a homologação. Etapa com falha: ${phase}.`, 500);
   }
-  if (!authenticated) return response(loginPage(), 200);
-  if (url.pathname === "/homologacao/arquivo") return handlePrivateFile(request, env, url);
-  if (url.pathname === "/homologacao/visualizar") {
-    const ref = url.searchParams.get("ref") ?? "";
-    const doc = documentForRef(ref);
-    return doc ? response(viewerPage(doc, ref)) : response("Material não encontrado.", 404);
-  }
-  return response(libraryPage());
 }
 
 export default {
