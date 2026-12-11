@@ -209,8 +209,7 @@ export default {
     if (url.pathname === "/homologacao" || url.pathname.startsWith("/homologacao/")) {
       return handleHomologation(request, env, url);
     }
-    const app = await import("./app.mjs");
-    return app.default.fetch(request, env, ctx);
+    return response("Rota não encontrada.", 404);
   },
 };
 
