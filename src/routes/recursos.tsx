@@ -17,6 +17,7 @@ import { officialResources, type OfficialResourceMetadata } from "@/data/resourc
 import { fronts, moments, situations } from "@/data/toolbox";
 import { resourceArtworkSrc } from "@/data/resource-art";
 import { Rec34Interactive } from "@/components/rec34-interactive";
+import { partitionResourcesByAge } from "@/data/age-classification";
 
 interface ResourceSearch {
   frente?: string;
@@ -27,6 +28,7 @@ interface ResourceSearch {
   tipo?: string;
   recurso?: string;
   modo?: string;
+  somentePrioritarios?: string;
 }
 
 export const Route = createFileRoute("/recursos")({
@@ -39,6 +41,7 @@ export const Route = createFileRoute("/recursos")({
     ...(typeof search["tipo"] === "string" ? { tipo: search["tipo"] } : {}),
     ...(typeof search["recurso"] === "string" ? { recurso: search["recurso"] } : {}),
     ...(typeof search["modo"] === "string" ? { modo: search["modo"] } : {}),
+    ...(typeof search["somentePrioritarios"] === "string" ? { somentePrioritarios: search["somentePrioritarios"] } : {}),
   }),
   head: () => ({
     meta: [
@@ -153,6 +156,13 @@ function ResourceDetailPage({
               {resource.commercialAge}
             </span>
           </div>
+          <div className="mt-4 rounded-xl border border-foreground/10 bg-background/70 p-3 text-xs leading-5 text-muted-foreground">
+            <p><strong className="text-foreground">Faixa prioritária:</strong> {resource.commercialAge}</p>
+            {resource.adaptationBands.length > 0 && <p className="mt-1"><strong className="text-foreground">Também utilizável com adaptação:</strong> {resource.adaptationBands.join(", ")} anos</p>}
+            <p className="mt-2">{resource.ageRationale}</p>
+            {resource.ageAdaptationInstructions && <p className="mt-2">{resource.ageAdaptationInstructions}</p>}
+            <p className="mt-2">A faixa é uma orientação de adequação do material; não limita o acesso nem substitui a avaliação profissional.</p>
+          </div>
 
           <section className="mt-6 border-t border-foreground/10 pt-5">
             <div className="mb-3 flex items-center justify-between gap-2">
@@ -192,6 +202,21 @@ function ResourceDetailPage({
   );
 }
 
+function ResourceGrid({ resources }: { resources: OfficialResourceMetadata[] }) {
+  return <div className="grid grid-cols-1 gap-4 min-[520px]:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">{resources.map((resource) => <ResourceCard key={resource.id} resource={resource} />)}</div>;
+}
+
+function ResourceAgeSection({ title, description, resources }: { title: string; description: string; resources: OfficialResourceMetadata[] }) {
+  if (resources.length === 0) return null;
+  return <section className="mb-7" aria-label={title}>
+    <header className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
+      <div><h2 className="font-display text-2xl font-semibold text-foreground">{title}</h2><p className="mt-1 text-xs text-muted-foreground">{description}</p></div>
+      <span className="text-xs font-semibold text-muted-foreground">{resources.length} {resources.length === 1 ? "recurso" : "recursos"}</span>
+    </header>
+    <ResourceGrid resources={resources} />
+  </section>;
+}
+
 function ResourcesPage() {
   const search = Route.useSearch();
   const navigate = useNavigate({ from: "/recursos" });
@@ -202,13 +227,12 @@ function ResourcesPage() {
   const setFilter = (key: keyof ResourceSearch, value: string) => {
     void navigate({ search: (previous) => ({ ...previous, [key]: value || undefined }) });
   };
-  const hasFilters = Boolean(search["frente"] || search["situacao"] || search["momento"] || search["q"] || search["idade"] || search["tipo"]);
+  const hasFilters = Boolean(search["frente"] || search["situacao"] || search["momento"] || search["q"] || search["idade"] || search["tipo"] || search["somentePrioritarios"]);
   const situationIds = activeSituation ? new Set(activeSituation.resourceIds) : null;
   const filtered = officialResources.filter((resource) => {
     if (activeMoment) return false;
     if (activeFront && resource.front !== activeFront.name) return false;
     if (situationIds && !situationIds.has(resource.id)) return false;
-    if (search["idade"] && !resource.adaptationBands.includes(search["idade"])) return false;
     if (search["tipo"] && resource.format !== search["tipo"]) return false;
     if (search["q"]) {
       const query = search["q"].trim().toLocaleLowerCase("pt-BR");
@@ -216,6 +240,11 @@ function ResourcesPage() {
     }
     return true;
   });
+  const ageGroups = search["idade"] ? partitionResourcesByAge(filtered, search["idade"]) : null;
+  const onlyPriority = search["somentePrioritarios"] === "true";
+  const visibleResources = ageGroups
+    ? onlyPriority ? ageGroups.priority : [...ageGroups.priority, ...ageGroups.adaptable, ...ageGroups.neutral]
+    : filtered;
   const reset = () => { void navigate({ search: {} }); };
 
   if (activeResource) {
@@ -267,12 +296,13 @@ function ResourcesPage() {
         </div>
         <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-foreground/10 pt-3">
           <p className="flex items-center gap-2 text-xs text-muted-foreground" aria-live="polite">
-            <SlidersHorizontal className="size-3.5" aria-hidden="true" /><strong className="text-foreground">{activeMoment ? 0 : filtered.length}</strong> recursos encontrados
+            <SlidersHorizontal className="size-3.5" aria-hidden="true" /><strong className="text-foreground">{activeMoment ? 0 : visibleResources.length}</strong> recursos encontrados
           </p>
           {hasFilters && <button type="button" onClick={reset} className="inline-flex min-h-9 items-center gap-1.5 rounded-full px-3 text-xs font-bold text-coral-dark hover:bg-coral-soft"><RotateCcw className="size-3.5" aria-hidden="true" />Limpar filtros</button>}
         </div>
         {activeMoment && <p className="mt-3 rounded-xl border border-amber-700/15 bg-[#FCEBC0]/45 px-3 py-2 text-xs leading-5 text-muted-foreground">O catálogo oficial ainda não relaciona recursos individuais a momentos da sessão. Por isso, este recorte não atribui materiais automaticamente.</p>}
         {activeSituation && <p className="mt-3 text-[11px] leading-5 text-muted-foreground">Atalho de navegação do catálogo; não é uma recomendação clínica.</p>}
+        {search["idade"] && <label className="mt-3 flex min-h-10 items-center gap-2 text-xs font-semibold text-foreground"><input type="checkbox" checked={onlyPriority} onChange={(event) => setFilter("somentePrioritarios", event.currentTarget.checked ? "true" : "")} className="size-4 accent-[var(--coral)]" />Mostrar somente recursos prioritários para {search["idade"]} anos</label>}
       </section>
 
       {hasFilters && <div className="mb-4 flex flex-wrap gap-2" aria-label="Filtros ativos">
@@ -284,9 +314,7 @@ function ResourcesPage() {
         {activeMoment && <button onClick={() => setFilter("momento", "")} className="rounded-full bg-secondary px-3 py-1.5 text-xs font-semibold text-foreground">{activeMoment.label} ×</button>}
       </div>}
 
-      {filtered.length
-        ? <div className="grid grid-cols-1 gap-4 min-[520px]:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">{filtered.map((resource) => <ResourceCard key={resource.id} resource={resource} />)}</div>
-        : <div className="rounded-2xl border border-dashed border-foreground/20 bg-paper px-5 py-10 text-center"><h2 className="font-display text-2xl text-foreground">Nenhum recurso neste recorte</h2><p className="mt-2 text-sm text-muted-foreground">Altere ou limpe os filtros para explorar o catálogo.</p></div>}
+      {visibleResources.length ? (ageGroups && !onlyPriority ? <><ResourceAgeSection title="Prioritários para esta faixa" description="Estrutura do material alinhada a esta faixa etária." resources={ageGroups.priority} /><ResourceAgeSection title="Utilizáveis com adaptação" description="Podem ser considerados com os ajustes descritos no material e no guia." resources={ageGroups.adaptable} /><ResourceAgeSection title="Faixa etária neutra" description="O catálogo não define prioridade etária específica." resources={ageGroups.neutral} /></> : <ResourceGrid resources={visibleResources} />) : <div className="rounded-2xl border border-dashed border-foreground/20 bg-paper px-5 py-10 text-center"><h2 className="font-display text-2xl text-foreground">Nenhum recurso neste recorte</h2><p className="mt-2 text-sm text-muted-foreground">Altere ou limpe os filtros para explorar o catálogo.</p></div>}
       <p className="mt-5 rounded-xl border border-foreground/10 bg-paper/70 p-3 text-[11px] leading-5 text-muted-foreground">Os cards mostram metadados oficiais e prévias visuais reduzidas. Os arquivos completos ainda não estão conectados a um acesso protegido.</p>
     </main>
   );
