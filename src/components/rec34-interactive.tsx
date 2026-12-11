@@ -1,25 +1,102 @@
 import { useState } from "react";
 import {
   ArrowLeft,
-  BookOpen,
-  Blocks,
   Check,
   CirclePause,
-  Gamepad2,
-  Pencil,
-  Route,
   Sparkles,
-  type LucideIcon,
 } from "lucide-react";
 
-const activities: { id: string; label: string; Icon: LucideIcon; tone: string }[] = [
-  { id: "desenhar", label: "Desenhar", Icon: Pencil, tone: "bg-[#D6EBF6]" },
-  { id: "historia", label: "Ler ou ouvir história", Icon: BookOpen, tone: "bg-[#E9DCF5]" },
-  { id: "construir", label: "Construir", Icon: Blocks, tone: "bg-[#DDF0DF]" },
-  { id: "jogo", label: "Jogo de mesa", Icon: Gamepad2, tone: "bg-[#FCEBC0]" },
-  { id: "percurso", label: "Fazer um percurso", Icon: Route, tone: "bg-[#FADDDC]" },
-  { id: "brincadeira", label: "Inventar uma brincadeira", Icon: Sparkles, tone: "bg-[#E9DCF5]" },
+const activities: { id: string; label: string; tone: string }[] = [
+  { id: "desenhar", label: "Desenhar", tone: "bg-[#D6EBF6]" },
+  { id: "historia", label: "Ler ou ouvir história", tone: "bg-[#E9DCF5]" },
+  { id: "construir", label: "Construir", tone: "bg-[#DDF0DF]" },
+  { id: "jogo", label: "Jogo de mesa", tone: "bg-[#FCEBC0]" },
+  { id: "percurso", label: "Fazer um percurso", tone: "bg-[#FADDDC]" },
+  { id: "brincadeira", label: "Inventar uma brincadeira", tone: "bg-[#E9DCF5]" },
 ];
+
+function ActivityIllustration({ id, className }: { id: string; className: string }) {
+  const navy = "#20384B";
+  const paper = "#FFFDF8";
+  return (
+    <svg viewBox="0 0 128 88" className={className} aria-hidden="true" focusable="false">
+      <ellipse cx="64" cy="80" rx="42" ry="4" fill={navy} opacity=".08" />
+      {id === "desenhar" && (
+        <g stroke={navy} strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+          <rect x="47" y="10" width="53" height="63" rx="5" fill={paper} />
+          <circle cx="72" cy="29" r="8" fill="#F6D36E" />
+          <path d="m53 59 12-16 9 10 7-8 13 15v7H53Z" fill="#B9D8BE" />
+          <path d="M22 66 49 27l7 5-27 39-10 4Z" fill="#D77B69" />
+          <path d="m19 75 10-4-7-5" fill="#F6D36E" />
+          <path d="M59 39h9M85 39h5" />
+        </g>
+      )}
+      {id === "historia" && (
+        <g stroke={navy} strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M64 29c-14-9-29-10-46-5v42c17-5 32-4 46 5Z" fill={paper} />
+          <path d="M64 29c14-9 29-10 46-5v42c-17-5-32-4-46 5Z" fill="#F7EED9" />
+          <path d="M64 29v42M25 34c11-3 22-2 30 2M25 42c9-2 18-1 25 2M74 34c8-3 18-4 28-2" fill="none" />
+          <circle cx="89" cy="48" r="7" fill="#F6D36E" />
+          <path d="M76 61c4-9 10-12 16-9 4 2 6 5 7 9" fill="#B9D8BE" />
+          <path d="M35 57c0-5 4-9 9-9s9 4 9 9" fill="#D6EBF6" />
+          <circle cx="44" cy="45" r="6" fill="#D8A17B" />
+          <path d="M38 44c1-7 11-9 14-2" fill="#8A5A44" />
+        </g>
+      )}
+      {id === "construir" && (
+        <g stroke={navy} strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M28 69h71V77H28Z" fill="#D9C6AA" />
+          <rect x="35" y="48" width="27" height="21" rx="3" fill="#D6EBF6" />
+          <rect x="64" y="48" width="27" height="21" rx="3" fill="#F6D36E" />
+          <rect x="49" y="26" width="27" height="21" rx="3" fill="#D77B69" />
+          <rect x="78" y="32" width="20" height="15" rx="3" fill="#CBB9DD" />
+          <path d="M103 20c-8 0-12 5-14 11l9 8c4-3 8-7 8-13" fill="#D8A17B" />
+          <path d="m98 34 8-7" />
+          <circle cx="108" cy="18" r="3" fill="#F6D36E" stroke="none" />
+        </g>
+      )}
+      {id === "jogo" && (
+        <g stroke={navy} strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round">
+          <rect x="20" y="16" width="88" height="58" rx="11" fill={paper} />
+          <path d="M32 58c10-12 19-12 28 0s17 12 26 0 13-11 18-7" fill="none" stroke="#D77B69" strokeDasharray="2 5" />
+          <circle cx="36" cy="54" r="5" fill="#9CCFE0" />
+          <circle cx="60" cy="59" r="5" fill="#B9D8BE" />
+          <circle cx="84" cy="56" r="5" fill="#CBB9DD" />
+          <rect x="78" y="23" width="20" height="19" rx="4" fill="#F6D36E" transform="rotate(8 88 32)" />
+          <circle cx="84" cy="29" r="1.6" fill={navy} stroke="none" />
+          <circle cx="92" cy="36" r="1.6" fill={navy} stroke="none" />
+          <circle cx="91" cy="28" r="1.6" fill={navy} stroke="none" />
+        </g>
+      )}
+      {id === "percurso" && (
+        <g stroke={navy} strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M18 70c16-21 26-14 40-31s26-10 38-25" fill="none" stroke="#97CDB9" strokeWidth="5" strokeDasharray="2 7" />
+          <path d="M96 15h19M110 15v19" />
+          <path d="M111 16 124 21l-13 6Z" fill="#D77B69" />
+          <ellipse cx="30" cy="66" rx="8" ry="4" fill="#D6EBF6" />
+          <ellipse cx="52" cy="50" rx="8" ry="4" fill="#F6D36E" />
+          <ellipse cx="78" cy="34" rx="8" ry="4" fill="#CBB9DD" />
+          <circle cx="39" cy="23" r="7" fill="#D8A17B" />
+          <path d="M37 31v14m0-8-9 5m9-5 8 5m-8 3-7 9m7-9 8 8" fill="none" />
+          <path d="M34 22c2-8 12-8 14-1" fill="#8A5A44" />
+        </g>
+      )}
+      {id === "brincadeira" && (
+        <g stroke={navy} strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M22 31h84v42H22Z" fill="#F7D9D2" />
+          <path d="M33 31v42m62-42v42" />
+          <path d="M41 73V48c0-8 9-13 23-13s23 5 23 13v25" fill="#FFF6E7" />
+          <circle cx="54" cy="52" r="5" fill="#D8A17B" />
+          <circle cx="74" cy="52" r="5" fill="#D8A17B" />
+          <path d="M49 50c1-8 10-10 13-3m6 3c2-8 11-8 13-1" fill="#8A5A44" />
+          <path d="M49 62c4-4 8-4 11 0m8 0c4-4 8-4 11 0" fill="none" />
+          <path d="m29 25 5-9 5 9 9 2-7 6 2 9-9-5-8 5 2-9-7-6Z" fill="#F6D36E" />
+          <path d="M101 20h10m-5-5v10" />
+        </g>
+      )}
+    </svg>
+  );
+}
 
 type ChildChoice = string | "passar" | "outra" | null;
 
@@ -70,7 +147,7 @@ export function Rec34Interactive({ onBack }: { onBack: () => void }) {
           <p className="mt-3 max-w-2xl text-sm leading-6 text-muted-foreground">Selecione de uma a quatro atividades que realmente possam acontecer neste encontro. A criança verá somente as opções que você escolher.</p>
 
           <div className="mt-6 grid grid-cols-1 gap-3 min-[520px]:grid-cols-2 lg:grid-cols-3" aria-label="Atividades que podem ser apresentadas">
-            {activities.map(({ id, label, Icon, tone }) => {
+            {activities.map(({ id, label, tone }) => {
               const selected = available.includes(id);
               const limitReached = available.length === 4 && !selected;
               return (
@@ -80,11 +157,9 @@ export function Rec34Interactive({ onBack }: { onBack: () => void }) {
                   aria-pressed={selected}
                   disabled={limitReached}
                   onClick={() => toggleActivity(id)}
-                  className={`relative flex min-h-[112px] items-center gap-3 rounded-2xl border p-4 text-left transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-coral disabled:cursor-not-allowed disabled:opacity-50 ${selected ? "border-[#458D89] ring-2 ring-[#458D89]/20" : "border-foreground/10 hover:border-foreground/25"} ${tone}`}
+                  className={`relative flex min-h-[124px] items-center gap-2 rounded-2xl border p-3 text-left transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-coral disabled:cursor-not-allowed disabled:opacity-50 ${selected ? "border-[#458D89] ring-2 ring-[#458D89]/20" : "border-foreground/10 hover:border-foreground/25"} ${tone}`}
                 >
-                  <span className="flex size-14 shrink-0 items-center justify-center rounded-xl bg-white/80 text-foreground">
-                    <Icon className="size-7" aria-hidden="true" />
-                  </span>
+                  <ActivityIllustration id={id} className="h-[62px] w-[82px] shrink-0 sm:h-[70px] sm:w-[94px]" />
                   <span className="min-w-0 flex-1 text-sm font-bold leading-5 text-foreground">{label}</span>
                   {selected && <Check className="absolute right-3 top-3 size-4 text-[#286B68]" aria-label="Selecionada" />}
                 </button>
@@ -114,7 +189,7 @@ export function Rec34Interactive({ onBack }: { onBack: () => void }) {
           </div>
 
           <div className="grid grid-cols-1 gap-3 min-[520px]:grid-cols-2 lg:grid-cols-3" aria-label="Opções de atividade">
-            {selectedActivities.map(({ id, label, Icon, tone }) => {
+            {selectedActivities.map(({ id, label, tone }) => {
               const selected = choice === id;
               return (
                 <button
@@ -122,9 +197,9 @@ export function Rec34Interactive({ onBack }: { onBack: () => void }) {
                   type="button"
                   aria-pressed={selected}
                   onClick={() => setChoice(id)}
-                  className={`flex min-h-[150px] flex-col items-center justify-center gap-3 rounded-[1.5rem] border-2 p-5 text-center transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-coral ${selected ? "border-[#458D89] ring-4 ring-[#458D89]/15" : "border-white hover:border-foreground/20"} ${tone}`}
+                  className={`flex min-h-[164px] flex-col items-center justify-center gap-2 rounded-[1.5rem] border-2 p-4 text-center transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-coral ${selected ? "border-[#458D89] ring-4 ring-[#458D89]/15" : "border-white hover:border-foreground/20"} ${tone}`}
                 >
-                  <span className="flex size-16 items-center justify-center rounded-2xl bg-white/85 text-foreground"><Icon className="size-8" aria-hidden="true" /></span>
+                  <ActivityIllustration id={id} className="h-[84px] w-[116px]" />
                   <span className="text-base font-bold leading-5 text-foreground">{label}</span>
                 </button>
               );
