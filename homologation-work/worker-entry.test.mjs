@@ -38,6 +38,7 @@ async function login(env) {
     body,
   }), env, {});
   assert.equal(response.status, 303);
+  assert.equal(response.headers.get("location"), "/");
   return response.headers.get("set-cookie").split(";")[0];
 }
 
@@ -64,8 +65,8 @@ test("valid login grants private PDF access and supports byte ranges", async () 
   assert.match(cookie, /^tod_homologacao=/);
 
   const library = await worker.fetch(new Request("https://caixatod.example/homologacao", { headers: { cookie } }), env, {});
-  assert.equal(library.status, 200);
-  assert.match(await library.text(), /40 recursos e 40 guias/);
+  assert.equal(library.status, 303);
+  assert.equal(library.headers.get("location"), "/");
 
   const response = await worker.fetch(new Request("https://caixatod.example/homologacao/arquivo?ref=pdf%2FREC-01%2Fresource", {
     headers: { cookie, range: "bytes=5-9" },

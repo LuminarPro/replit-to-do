@@ -31,6 +31,6 @@ function GuidesPage() {
     </section>
     <p className="mb-4 text-xs text-muted-foreground" aria-live="polite">{entries.length} guias relacionados aos recursos oficiais</p>
     <div className="grid gap-3 xl:grid-cols-2">{entries.map((resource) => <GuideCard key={resource.id} resource={resource}/>)}</div>
-    <p className="mt-5 flex items-start gap-2 rounded-xl border border-foreground/10 bg-paper p-3 text-[11px] leading-5 text-muted-foreground"><BookOpen className="mt-0.5 size-4 shrink-0 text-coral-dark" aria-hidden="true"/>Os arquivos integrais dos guias ainda não estão conectados a um acesso protegido.</p>
+    <p className="mt-5 flex items-start gap-2 rounded-xl border border-foreground/10 bg-paper p-3 text-[11px] leading-5 text-muted-foreground"><BookOpen className="mt-0.5 size-4 shrink-0 text-coral-dark" aria-hidden="true"/>Os guias são servidos pelo acesso protegido da biblioteca. Abra um guia somente depois de entrar na homologação.</p>
   </main>;
 }

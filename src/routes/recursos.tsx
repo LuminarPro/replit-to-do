@@ -18,6 +18,8 @@ import { officialResources, type OfficialResourceMetadata } from "@/data/resourc
 import { fronts, moments, situations } from "@/data/toolbox";
 import { resourceArtworkSrc } from "@/data/resource-art";
 import { Rec34Interactive } from "@/components/rec34-interactive";
+import { FillableWorksheet } from "@/components/fillable-worksheet";
+import { protectedDocumentUrl } from "@/lib/protected-documents";
 import { partitionResourcesByAge } from "@/data/age-classification";
 
 interface ResourceSearch {
@@ -90,27 +92,19 @@ function ResourcePreviewGallery({
 }
 
 function ResourceAccessOption({
-  icon: Icon,
-  title,
-  detail,
+  icon: Icon, title, detail, href, downloadHref, downloadLabel,
 }: {
-  icon: typeof Printer;
-  title: string;
-  detail: string;
+  icon: typeof Printer; title: string; detail: string; href: string; downloadHref: string; downloadLabel: string;
 }) {
   return (
-    <div
-      aria-disabled="true"
-      className="flex min-h-[76px] items-center gap-3 rounded-2xl border border-foreground/10 bg-background/75 px-3 py-3 sm:px-4"
-    >
-      <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-white text-coral-dark shadow-sm">
-        <Icon className="size-5" aria-hidden="true" />
-      </span>
-      <span className="min-w-0 flex-1">
-        <span className="block text-sm font-bold text-foreground">{title}</span>
-        <span className="mt-1 block text-[11px] leading-4 text-muted-foreground">{detail}</span>
-      </span>
-      <ShieldCheck className="size-4 shrink-0 text-muted-foreground/70" aria-hidden="true" />
+    <div className="flex min-h-[76px] items-center gap-3 rounded-2xl border border-foreground/10 bg-background/75 px-3 py-3 sm:px-4">
+      <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-white text-coral-dark shadow-sm"><Icon className="size-5" aria-hidden="true" /></span>
+      <span className="min-w-0 flex-1"><span className="block text-sm font-bold text-foreground">{title}</span><span className="mt-1 block text-[11px] leading-4 text-muted-foreground">{detail}</span></span>
+      <div className="flex shrink-0 items-center gap-2">
+        <a href={href} target="_blank" rel="noreferrer" className="inline-flex min-h-9 items-center rounded-full border border-foreground/15 px-3 text-[11px] font-bold text-foreground hover:bg-paper">Abrir</a>
+        <a href={downloadHref} className="inline-flex min-h-9 items-center rounded-full bg-foreground px-3 text-[11px] font-bold text-background hover:opacity-90">{downloadLabel}</a>
+      </div>
+      <ShieldCheck className="hidden size-4 shrink-0 text-muted-foreground/70 sm:block" aria-label="Acesso protegido" />
     </div>
   );
 }
@@ -120,11 +114,13 @@ function ResourceDetailPage({
   frontColor,
   onBack,
   onStartDigital,
+  onFillWorksheet,
 }: {
   resource: OfficialResourceMetadata;
   frontColor: string | undefined;
   onBack: () => void;
   onStartDigital: () => void;
+  onFillWorksheet: () => void;
 }) {
   return (
     <main className="mx-auto w-full max-w-[var(--content-max)] px-[var(--space-page)] py-5 sm:py-7">
@@ -175,8 +171,14 @@ function ResourceDetailPage({
               <ResourceModeIcons resource={resource} />
             </div>
             <div className="grid gap-2">
-              <ResourceAccessOption icon={Printer} title="Material em PDF" detail="Arquivo completo ainda não disponível na biblioteca." />
-              <ResourceAccessOption icon={BookOpen} title="Guia profissional" detail="Conteúdo integral ainda não disponível na biblioteca." />
+              <ResourceAccessOption icon={Printer} title="Material em PDF" detail="Arquivo oficial servido pelo acesso protegido." href={protectedDocumentUrl(resource.id, "resource")} downloadHref={protectedDocumentUrl(resource.id, "resource", true)} downloadLabel="Baixar PDF" />
+              <ResourceAccessOption icon={BookOpen} title="Guia profissional" detail="Guia oficial servido pelo acesso protegido." href={protectedDocumentUrl(resource.id, "guide")} downloadHref={protectedDocumentUrl(resource.id, "guide", true)} downloadLabel="Baixar guia" />
+              {["REC-07", "REC-11", "REC-32"].includes(resource.id) && (
+                <button type="button" onClick={onFillWorksheet} className="flex min-h-[76px] items-center gap-3 rounded-2xl border border-foreground/10 bg-[#E9DCF5]/65 px-3 py-3 text-left transition hover:bg-[#E9DCF5] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-coral sm:px-4">
+                  <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-white text-foreground shadow-sm"><Monitor className="size-5" aria-hidden="true" /></span>
+                  <span><span className="block text-sm font-bold text-foreground">Preencher na tela</span><span className="mt-1 block text-[11px] leading-4 text-muted-foreground">Campos temporários; imprimir ou salvar uma cópia em PDF.</span></span>
+                </button>
+              )}
               {resource.id === "REC-34" && (
                 <button type="button" onClick={onStartDigital} className="flex min-h-[76px] items-center gap-3 rounded-2xl border border-foreground/10 bg-[#DDF0DF]/65 px-3 py-3 text-left transition hover:bg-[#DDF0DF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-coral sm:px-4">
                   <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-white text-[#286B68] shadow-sm"><Monitor className="size-5" aria-hidden="true" /></span>
@@ -258,10 +260,13 @@ function ResourcesPage() {
 
   if (activeResource) {
     const front = fronts.find((item) => item.name === activeResource.front);
+    if (["REC-07", "REC-11", "REC-32"].includes(activeResource.id) && search["modo"] === "preencher") {
+      return <FillableWorksheet resource={activeResource} onBack={() => setFilter("modo", "")} />;
+    }
     if (activeResource.id === "REC-34" && search["modo"] === "interativo") {
       return <Rec34Interactive onBack={() => setFilter("modo", "")} />;
     }
-    return <ResourceDetailPage resource={activeResource} frontColor={front?.hex} onBack={() => setFilter("recurso", "")} onStartDigital={() => setFilter("modo", "interativo")} />;
+    return <ResourceDetailPage resource={activeResource} frontColor={front?.hex} onBack={() => setFilter("recurso", "")} onStartDigital={() => setFilter("modo", "interativo")} onFillWorksheet={() => setFilter("modo", "preencher")} />;
   }
 
   return (

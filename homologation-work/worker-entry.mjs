@@ -243,6 +243,10 @@ async function handleHomologation(request, env, url) {
       phase = "exibição da tela de acesso";
       return response(loginPage(), 200);
     }
+    if ((url.pathname === "/homologacao" || url.pathname === "/homologacao/") && request.method === "GET") {
+      phase = "retorno à biblioteca principal";
+      return new Response(null, { status: 303, headers: { location: "/", "cache-control": "no-store" } });
+    }
     if (url.pathname === "/homologacao/arquivo") {
       phase = "leitura do arquivo protegido";
       return handlePrivateFile(request, env, url);
