@@ -1,103 +1,439 @@
-import { useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
+import type { CSSProperties, PointerEvent } from "react";
 import { ArrowLeft, Eraser, Printer } from "lucide-react";
+import * as pdfjsLib from "pdfjs-dist";
+import type { PDFDocumentProxy, RenderTask } from "pdfjs-dist";
+import pdfWorkerUrl from "pdfjs-dist/build/pdf.worker.min.mjs?url";
 import type { OfficialResourceMetadata } from "@/data/resources";
 import { protectedDocumentUrl } from "@/lib/protected-documents";
 import "@/styles/fillable-worksheet.css";
 
+pdfjsLib.GlobalWorkerOptions.workerSrc = pdfWorkerUrl;
+
 type ChoiceState = Record<string, string[]>;
 type FieldState = Record<string, string>;
-const difficult = ["Pedir ajuda", "Ver exemplo", "Tentar de outro jeito", "Pausa combinada", "Outra etapa", "Parar por hoje"];
-const sharing = ["Contar", "Guardar", "Escolher outra coisa", "Não conversar agora"];
-const signals = ["Respiração rápida", "Respiração tranquila", "Batimentos acelerados", "Batimentos tranquilos", "Corpo tenso", "Corpo relaxado"];
-const supports = ["Ajuda", "Exemplo", "Pausa", "Mudar ideia", "Deixar para depois"];
-const bodyRegions = ["Cabeça", "Tronco", "Braço esquerdo", "Braço direito", "Perna esquerda", "Perna direita"];
+type Point = { id: number; x: number; y: number };
+type Position = { left: number; top: number; width: number; height: number };
+
+const difficult = [
+  "Pedir ajuda",
+  "Ver um exemplo",
+  "Tentar de outro jeito",
+  "Fazer uma pausa combinada",
+  "Escolher outra etapa",
+  "Parar por hoje",
+];
+const sharing = ["Contar como foi", "Guardar uma ideia", "Escolher outra coisa", "Não conversar agora"];
+const signals = [
+  "Respiração rápida",
+  "Respiração tranquila",
+  "Batimentos acelerados",
+  "Batimentos tranquilos",
+  "Corpo tenso",
+  "Corpo relaxado",
+];
+const supports = ["Pedir ajuda", "Ver exemplo", "Fazer uma pausa", "Mudar de ideia", "Deixar para depois"];
 
 export function FillableWorksheet({ resource, onBack }: { resource: OfficialResourceMetadata; onBack: () => void }) {
   const [fields, setFields] = useState<FieldState>({});
   const [choices, setChoices] = useState<ChoiceState>({});
-  const setText = (key: string, value: string) => setFields((old) => ({ ...old, [key]: value }));
-  const toggle = (group: string, value: string) => setChoices((old) => {
-    const current = old[group] ?? [];
-    return { ...old, [group]: current.includes(value) ? current.filter((item) => item !== value) : [...current, value] };
-  });
-  const textField = (key: string, label: string) => (
-    <label className="worksheet-field" key={key}>
-      <span>{label}</span>
-      <textarea rows={3} value={fields[key] ?? ""} onChange={(event) => setText(key, event.currentTarget.value)} />
+  const [markers, setMarkers] = useState<Record<string, Point[]>>({ front: [], back: [] });
+  const [pdf, setPdf] = useState<PDFDocumentProxy | null>(null);
+  const [pageSizes, setPageSizes] = useState<Array<{ width: number; height: number }>>([]);
+  const [loadError, setLoadError] = useState("");
+  const [rendered, setRendered] = useState(false);
+  const pageRefs = useRef<Array<HTMLDivElement | null>>([]);
+  const canvasRefs = useRef<Array<HTMLCanvasElement | null>>([]);
+  const renderTasks = useRef<RenderTask[]>([]);
+  const nextMarkerId = useRef(0);
+  const pdfUrl = protectedDocumentUrl(resource.id, "resource");
+
+  const setText = (key: string, value: string) => {
+    setFields((old) => ({ ...old, [key]: value, ...(resource.id === "REC-11" && key === "otherSensation" ? { optOut: "" } : {}) }));
+  };
+
+  const toggle = (group: string, value: string) => {
+    setChoices((old) => {
+      const current = old[group] ?? [];
+      return {
+        ...old,
+        [group]: current.includes(value) ? current.filter((item) => item !== value) : [...current, value],
+      };
+    });
+    if (resource.id === "REC-11") setFields((old) => ({ ...old, optOut: "" }));
+  };
+
+  const chooseNotToMark = () => {
+    const choosing = fields.optOut !== "selected";
+    setFields((old) => ({ ...old, optOut: choosing ? "selected" : "" , otherSensation: choosing ? "" : old.otherSensation ?? "" }));
+    if (choosing) {
+      setChoices((old) => ({ ...old, signals: [] }));
+      setMarkers({ front: [], back: [] });
+    }
+  };
+
+  useEffect(() => {
+    let disposed = false;
+    let loadingTask: ReturnType<typeof pdfjsLib.getDocument> | undefined;
+    setLoadError("");
+    setRendered(false);
+    setPdf(null);
+    setPageSizes([]);
+
+    if (import.meta.env.MODE === "test") {
+      setPageSizes([{ width: 595.28, height: 841.89 }, { width: 595.28, height: 841.89 }]);
+      return () => {
+        disposed = true;
+      };
+    }
+
+    const loadPdf = async () => {
+      try {
+        const response = await fetch(pdfUrl, { credentials: "same-origin", cache: "no-store" });
+        if (!response.ok) throw new Error("PDF indisponível (" + response.status + ").");
+        const bytes = new Uint8Array(await response.arrayBuffer());
+        loadingTask = pdfjsLib.getDocument({ data: bytes });
+        const document = await loadingTask.promise;
+        if (disposed) {
+          await document.destroy();
+          return;
+        }
+        const sizes = await Promise.all(
+          Array.from({ length: document.numPages }, async (_, index) => {
+            const page = await document.getPage(index + 1);
+            const viewport = page.getViewport({ scale: 1 });
+            return { width: viewport.width, height: viewport.height };
+          }),
+        );
+        if (!disposed) {
+          setPageSizes(sizes);
+          setPdf(document);
+        } else {
+          await document.destroy();
+        }
+      } catch (error) {
+        if (!disposed) {
+          setLoadError(error instanceof Error ? error.message : "Não foi possível abrir o PDF oficial.");
+        }
+      }
+    };
+
+    void loadPdf();
+    return () => {
+      disposed = true;
+      renderTasks.current.forEach((task) => task.cancel());
+      if (loadingTask) void loadingTask.destroy();
+    };
+  }, [pdfUrl]);
+
+  useEffect(() => {
+    if (!pdf || import.meta.env.MODE === "test") return;
+    let cancelled = false;
+    let renderVersion = 0;
+    let resizeTimer: ReturnType<typeof setTimeout> | undefined;
+
+    const renderAllPages = async () => {
+      const version = ++renderVersion;
+      renderTasks.current.forEach((task) => task.cancel());
+      renderTasks.current = [];
+      setRendered(false);
+
+      try {
+        for (let index = 0; index < pageSizes.length; index += 1) {
+          const canvas = canvasRefs.current[index];
+          const pageElement = pageRefs.current[index];
+          if (!canvas || !pageElement || pageElement.clientWidth === 0) continue;
+          const page = await pdf.getPage(index + 1);
+          const base = page.getViewport({ scale: 1 });
+          const pixelRatio = Math.max(1, window.devicePixelRatio || 1);
+          const scale = Math.min((pageElement.clientWidth * pixelRatio) / base.width, 3);
+          const viewport = page.getViewport({ scale });
+          const context = canvas.getContext("2d");
+          if (!context || cancelled || version !== renderVersion) return;
+          canvas.width = Math.ceil(viewport.width);
+          canvas.height = Math.ceil(viewport.height);
+          const task = page.render({ canvasContext: context, viewport });
+          renderTasks.current.push(task);
+          await task.promise;
+          if (cancelled || version !== renderVersion) return;
+        }
+        if (!cancelled) setRendered(true);
+      } catch (error) {
+        if (!cancelled && !(error instanceof Error && error.name === "RenderingCancelledException")) {
+          setLoadError("Não foi possível renderizar as páginas do PDF oficial.");
+        }
+      }
+    };
+
+    const scheduleRender = () => {
+      if (resizeTimer) clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => void renderAllPages(), 100);
+    };
+
+    void renderAllPages();
+    const observer = typeof ResizeObserver !== "undefined" ? new ResizeObserver(scheduleRender) : null;
+    pageRefs.current.forEach((page) => {
+      if (page) observer?.observe(page);
+    });
+    window.addEventListener("resize", scheduleRender);
+
+    return () => {
+      cancelled = true;
+      if (resizeTimer) clearTimeout(resizeTimer);
+      observer?.disconnect();
+      window.removeEventListener("resize", scheduleRender);
+      renderTasks.current.forEach((task) => task.cancel());
+    };
+  }, [pdf, pageSizes]);
+
+  const clear = () => {
+    setFields({});
+    setChoices({});
+    setMarkers({ front: [], back: [] });
+  };
+
+  const writeField = (key: string, label: string, position: Position) => (
+    <label className="worksheet-writing-zone" key={key} style={positionStyle(position)}>
+      <span className="worksheet-sr-only">{label}</span>
+      <textarea
+        aria-label={label}
+        value={fields[key] ?? ""}
+        onChange={(event) => setText(key, event.currentTarget.value)}
+        spellCheck={false}
+      />
     </label>
   );
-  const choiceField = (group: string, label: string, options: string[]) => (
-    <fieldset className="worksheet-fieldset" key={group}>
-      <legend>{label}</legend>
-      <div className="worksheet-choices">
-        {options.map((option) => (
-          <label className="worksheet-choice" key={option}>
-            <input type="checkbox" checked={choices[group]?.includes(option) ?? false} onChange={() => toggle(group, option)} />
-            <span>{option}</span>
-          </label>
-        ))}
-      </div>
-    </fieldset>
+
+  const chooseArea = (
+    group: string,
+    value: string,
+    label: string,
+    position: Position,
+    tile = false,
+    selected = choices[group]?.includes(value) ?? false,
+  ) => (
+    <button
+      key={group + value}
+      type="button"
+      className={"worksheet-hitbox" + (tile ? " worksheet-hitbox-tile" : "") + (selected ? " is-selected" : "")}
+      style={positionStyle(position)}
+      aria-label={label}
+      aria-pressed={selected}
+      onClick={() => {
+        if (group === "optOut") chooseNotToMark();
+        else toggle(group, value);
+      }}
+    >
+      <span className="worksheet-choice-mark" aria-hidden="true">{selected ? "✓" : ""}</span>
+    </button>
   );
-  const bodyMaps = () => (
-    <div className="worksheet-maps">
-      {(["front", "back"] as const).map((side) => {
-        const label = side === "front" ? "Frente" : "Costas";
-        return (
-          <fieldset className="worksheet-fieldset" key={side}>
-            <legend>Corpo — {label.toLocaleLowerCase("pt-BR")}</legend>
-            <div className="worksheet-map">
-              <svg viewBox="0 0 140 280" role="img" aria-label={"Mapa corporal de " + label.toLocaleLowerCase("pt-BR")}>
-                <circle cx="70" cy="34" r="22" />
-                <path d="M46 62 Q70 54 94 62 L92 153 L48 153 Z M43 64 L28 69 L13 144 Q10 154 23 157 L46 94 Z M97 64 L112 69 L127 144 Q130 154 117 157 L94 94 Z M48 158 L67 158 L65 264 L46 264 Z M73 158 L92 158 L94 264 L75 264 Z" />
-              </svg>
-              <div className="worksheet-choices">
-                {bodyRegions.map((region) => (
-                  <label className="worksheet-choice" key={region}>
-                    <input type="checkbox" checked={choices[side]?.includes(region) ?? false} onChange={() => toggle(side, region)} />
-                    <span>{region}</span>
-                  </label>
-                ))}
-              </div>
-            </div>
-          </fieldset>
-        );
-      })}
-    </div>
+
+  const markMap = (side: "front" | "back", event: PointerEvent<HTMLButtonElement>) => {
+    const bounds = event.currentTarget.getBoundingClientRect();
+    if (!bounds.width || !bounds.height) return;
+    const x = Math.max(0, Math.min(100, ((event.clientX - bounds.left) / bounds.width) * 100));
+    const y = Math.max(0, Math.min(100, ((event.clientY - bounds.top) / bounds.height) * 100));
+    setMarkers((old) => ({ ...old, [side]: [...(old[side] ?? []), { id: nextMarkerId.current++, x, y }] }));
+  };
+
+  const mapControl = (side: "front" | "back", label: string, position: Position) => (
+    <Fragment key={side}>
+      <button
+        type="button"
+        className="worksheet-map-target"
+        style={positionStyle(position)}
+        aria-label={"Marcar no mapa do corpo — " + label.toLocaleLowerCase("pt-BR") + ". Toque ou clique na região desejada."}
+        onPointerDown={(event) => markMap(side, event)}
+        onClick={(event) => {
+          if (event.detail === 0) setMarkers((old) => ({ ...old, [side]: [...(old[side] ?? []), { id: nextMarkerId.current++, x: 50, y: 45 }] }));
+        }}
+      />
+      {(markers[side] ?? []).map((marker) => (
+        <button
+          key={marker.id}
+          type="button"
+          className="worksheet-map-marker"
+          style={{ left: position.left + (marker.x / 100) * position.width + "%", top: position.top + (marker.y / 100) * position.height + "%" }}
+          aria-label={"Remover marca do mapa — " + label.toLocaleLowerCase("pt-BR")}
+          onPointerDown={(event) => event.stopPropagation()}
+          onClick={(event) => {
+            event.stopPropagation();
+            setMarkers((old) => ({ ...old, [side]: (old[side] ?? []).filter((item) => item.id !== marker.id) }));
+          }}
+        >×</button>
+      ))}
+    </Fragment>
   );
-  const report = resource.id === "REC-07"
-    ? [["Escolha / atividade", fields["activity"] ?? ""], ["Primeiro passo", fields["firstStep"] ?? ""], ["Se ficar difícil", choices["difficult"]?.join("; ") ?? ""], ["Apoio", fields["support"] ?? ""], ["O que prefiro agora", choices["sharing"]?.join("; ") ?? ""]]
-    : resource.id === "REC-11"
-      ? [["Corpo — frente", choices["front"]?.join("; ") ?? ""], ["Corpo — costas", choices["back"]?.join("; ") ?? ""], ["Sinais", choices["signals"]?.join("; ") ?? ""], ["Outra sensação", fields["otherSensation"] ?? ""], ["Minha escolha", fields["optOut"] ?? ""]]
-      : [["Começo", fields["start"] ?? ""], ["Meio", fields["middle"] ?? ""], ["Fim ou pausa", fields["end"] ?? ""], ["Apoios", choices["supports"]?.join("; ") ?? ""]];
+
+  const overlaysForPage = (page: number) => {
+    if (resource.id === "REC-11" && page === 1) {
+      return (
+        <>
+          {mapControl("front", "frente", { left: 5.4, top: 22, width: 43.2, height: 60 })}
+          {mapControl("back", "costas", { left: 50.8, top: 22, width: 43.2, height: 60 })}
+        </>
+      );
+    }
+    if (resource.id === "REC-11" && page === 2) {
+      const positions: Position[] = [
+        { left: 5.6, top: 15.3, width: 42, height: 13.4 },
+        { left: 50.6, top: 15.3, width: 42, height: 13.4 },
+        { left: 5.6, top: 31, width: 42, height: 13.4 },
+        { left: 50.6, top: 31, width: 42, height: 13.4 },
+        { left: 5.6, top: 46.6, width: 42, height: 13.4 },
+        { left: 50.6, top: 46.6, width: 42, height: 13.4 },
+      ];
+      const signalAreas = signals.map((signal, index) => chooseArea("signals", signal, signal, positions[index], true));
+      const otherArea = chooseArea("signals", "Outra sensação", "Selecionar Outra sensação", { left: 5.6, top: 63.6, width: 42, height: 14 }, true);
+      const optOut = chooseArea(
+        "optOut",
+        "selected",
+        "Não sei / prefiro não marcar",
+        { left: 50.6, top: 63.6, width: 42, height: 14 },
+        true,
+        fields.optOut === "selected",
+      );
+      return (
+        <>
+          {signalAreas}
+          {otherArea}
+          {optOut}
+          {writeField("otherSensation", "Outra sensação — escrever aqui é opcional", { left: 22, top: 72.8, width: 22.5, height: 4.2 })}
+        </>
+      );
+    }
+
+    if (resource.id === "REC-07" && page === 1) {
+      return (
+        <>
+          {writeField("activity", "O que eu escolho fazer ou experimentar?", { left: 30.5, top: 23.5, width: 60.2, height: 21.8 })}
+          {writeField("firstStep", "Qual pode ser meu primeiro passo?", { left: 30.5, top: 64.3, width: 60.2, height: 17.8 })}
+        </>
+      );
+    }
+
+    if (resource.id === "REC-07" && page === 2) {
+      const difficultPositions = [
+        { left: 26, top: 20, width: 32, height: 5.4 },
+        { left: 58, top: 20, width: 33, height: 5.4 },
+        { left: 26, top: 31, width: 32, height: 5.4 },
+        { left: 58, top: 31, width: 33, height: 5.4 },
+        { left: 26, top: 42, width: 32, height: 5.4 },
+        { left: 58, top: 42, width: 33, height: 5.4 },
+      ];
+      const sharingPositions = [
+        { left: 27, top: 66.8, width: 30, height: 5.4 },
+        { left: 57, top: 66.8, width: 30, height: 5.4 },
+        { left: 27, top: 73, width: 30, height: 5.4 },
+        { left: 57, top: 73, width: 30, height: 5.4 },
+      ];
+      return (
+        <>
+          {difficult.map((option, index) => chooseArea("difficult", option, option, difficultPositions[index]))}
+          {writeField("difficultOther", "Espaço para desenho ou outra ideia", { left: 26, top: 82.8, width: 65, height: 4 })}
+          {writeField("support", "Quem ou o que pode me apoiar?", { left: 26.5, top: 52, width: 64, height: 4 })}
+          {sharing.map((option, index) => chooseArea("sharing", option, option, sharingPositions[index]))}
+          {writeField("shareOther", "Minha ideia pode ser outra", { left: 28, top: 82.2, width: 64, height: 4.4 })}
+        </>
+      );
+    }
+
+    if (resource.id === "REC-32" && page === 1) {
+      return (
+        <>
+          {writeField("start", "Começo — o que escolho experimentar primeiro?", { left: 8, top: 31.8, width: 84, height: 9 })}
+          {writeField("middle", "Meio — que passo ou apoio pode vir depois?", { left: 8, top: 54.6, width: 84, height: 9 })}
+          {writeField("end", "Fim ou pausa — como quero continuar, mudar ou terminar?", { left: 8, top: 77.4, width: 84, height: 9 })}
+        </>
+      );
+    }
+
+    if (resource.id === "REC-32" && page === 2) {
+      const supportPositions = [
+        { left: 5.7, top: 20.4, width: 42, height: 6.1 },
+        { left: 50.3, top: 20.4, width: 42, height: 6.1 },
+        { left: 5.7, top: 29.4, width: 42, height: 6.1 },
+        { left: 50.3, top: 29.4, width: 42, height: 6.1 },
+        { left: 5.7, top: 38.3, width: 42, height: 6.1 },
+      ];
+      return (
+        <>
+          {supports.map((option, index) => chooseArea("supports", option, option, supportPositions[index], true))}
+          {writeField("myIdea", "Minha ideia pode ser outra", { left: 5.7, top: 52, width: 88.6, height: 26.2 })}
+        </>
+      );
+    }
+
+    return null;
+  };
 
   return (
     <main className="worksheet-page">
       <div className="worksheet-screen">
         <button type="button" onClick={onBack} className="worksheet-back"><ArrowLeft size={16} /> Voltar ao recurso</button>
-        <section className="worksheet-card">
-          <p className="worksheet-eyebrow">{resource.id} · FICHA WEB</p>
-          <h1>{resource.name}</h1>
-          <p className="worksheet-note">Preenchimento opcional, mediado pela profissional. Os dados ficam apenas nesta página e são apagados ao sair ou recarregar. Esta ficha não altera o PDF original.</p>
-          <div className="worksheet-fields">
-            {resource.id === "REC-07" && <>{textField("activity", "Escolha / atividade")}{textField("firstStep", "Primeiro passo")}{choiceField("difficult", "Se ficar difícil, posso…", difficult)}{textField("support", "Quem ou o que pode me apoiar?")}{choiceField("sharing", "Depois, prefiro…", sharing)}</>}
-            {resource.id === "REC-11" && <><p className="worksheet-note">As sensações são exemplos. Não definem uma emoção, não há resposta certa e a criança pode não marcar.</p><fieldset className="worksheet-fieldset"><legend>Minha escolha</legend><div className="worksheet-choices">{["Não sei", "Prefiro não marcar"].map((option) => <label className="worksheet-choice" key={option}><input type="checkbox" checked={fields["optOut"] === option} onChange={() => { const next = fields["optOut"] === option ? "" : option; setFields((old) => ({ ...old, optOut: next, otherSensation: next ? "" : old["otherSensation"] ?? "" })); if (next) setChoices((old) => ({ ...old, front: [], back: [], signals: [] })); }} /><span>{option}</span></label>)}</div></fieldset>{bodyMaps()}{choiceField("signals", "Sinais — exemplos opcionais", signals)}{textField("otherSensation", "Outra sensação")}</>}
-            {resource.id === "REC-32" && <>{textField("start", "Começo — o que escolho experimentar primeiro?")}{textField("middle", "Meio — que passo ou apoio pode vir depois?")}{textField("end", "Fim ou pausa — como quero continuar, mudar ou terminar?")}{choiceField("supports", "Apoios, se quiser", supports)}</>}
-          </div>
-          <div className="worksheet-actions">
-            <button type="button" className="worksheet-button worksheet-button-outline" onClick={() => { setFields({}); setChoices({}); }}><Eraser size={16} /> Limpar preenchimento</button>
-            <button type="button" className="worksheet-button worksheet-button-primary" onClick={() => window.print()}><Printer size={16} /> Imprimir / salvar preenchido em PDF</button>
-            <a className="worksheet-button worksheet-button-outline" href={protectedDocumentUrl(resource.id, "resource")} target="_blank" rel="noreferrer">Abrir PDF original</a>
-          </div>
-          <p className="worksheet-note">Para exportar, escolha “Salvar como PDF” na janela de impressão do navegador. Nenhum preenchimento é enviado.</p>
+        <section className="worksheet-intro" aria-labelledby="worksheet-title">
+          <p className="worksheet-eyebrow">{resource.id} · FICHA DIGITAL</p>
+          <h1 id="worksheet-title">{resource.name}</h1>
+          <p>Você está preenchendo o próprio material oficial. O PDF permanece igual; suas marcações aparecem sobre as folhas e ficam somente nesta página.</p>
+          {resource.id === "REC-11" && <p className="worksheet-guidance">As sensações são exemplos; não definem uma emoção. Não há resposta certa e a criança pode não marcar.</p>}
+          {loadError ? (
+            <p className="worksheet-error" role="alert">{loadError} <a href={pdfUrl} target="_blank" rel="noreferrer">Abrir o PDF original</a></p>
+          ) : !pdf ? (
+            <p className="worksheet-status" role="status">Carregando o PDF oficial protegido…</p>
+          ) : !rendered ? (
+            <p className="worksheet-status" role="status">Preparando as folhas para preencher…</p>
+          ) : null}
         </section>
+
+        {pageSizes.length > 0 && (
+          <div className="worksheet-document" aria-label={"Páginas oficiais de " + resource.id + " para preenchimento digital"}>
+            {pageSizes.map((size, index) => {
+              const pageNumber = index + 1;
+              return (
+                <section
+                  key={pageNumber}
+                  ref={(element) => { pageRefs.current[index] = element; }}
+                  className="worksheet-pdf-page"
+                  style={{ aspectRatio: size.width + " / " + size.height }}
+                  aria-label={"Página " + pageNumber + " do PDF"}
+                >
+                  <canvas
+                    ref={(element) => { canvasRefs.current[index] = element; }}
+                    className="worksheet-pdf-canvas"
+                    aria-hidden="true"
+                  />
+                  <div className="worksheet-overlay">{overlaysForPage(pageNumber)}</div>
+                </section>
+              );
+            })}
+          </div>
+        )}
+
+        <div className="worksheet-actions">
+          <button type="button" className="worksheet-button worksheet-button-outline" onClick={clear}>
+            <Eraser size={16} /> Limpar preenchimento
+          </button>
+          <button
+            type="button"
+            className="worksheet-button worksheet-button-primary"
+            onClick={() => window.print()}
+            disabled={!rendered && import.meta.env.MODE !== "test"}
+          >
+            <Printer size={16} /> Imprimir / salvar as folhas preenchidas
+          </button>
+          <a className="worksheet-button worksheet-button-outline" href={pdfUrl} target="_blank" rel="noreferrer">Abrir PDF original</a>
+        </div>
+        <p className="worksheet-note">Ao sair ou recarregar, o preenchimento é apagado. Para guardar uma cópia, escolha “Salvar como PDF” na impressão.</p>
       </div>
-      <article className="worksheet-print">
-        <h1>{resource.id} · {resource.name}</h1>
-        <p>Ficha web preenchida para uso profissional. Não altera o PDF original.</p>
-        {resource.id === "REC-11" && <p>As sensações são exemplos; não definem uma emoção. Não há resposta certa e a criança pode não marcar.</p>}
-        <dl>{report.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value || "Não preenchido"}</dd></div>)}</dl>
-      </article>
     </main>
   );
+}
+
+function positionStyle(position: Position): CSSProperties {
+  return {
+    left: position.left + "%",
+    top: position.top + "%",
+    width: position.width + "%",
+    height: position.height + "%",
+  };
 }
