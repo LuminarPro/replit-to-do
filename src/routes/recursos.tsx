@@ -20,8 +20,11 @@ import { resourceArtworkSrc } from "@/data/resource-art";
 import { Rec34Interactive } from "@/components/rec34-interactive";
 import { FillableWorksheet } from "@/components/fillable-worksheet";
 import { ScreenPresentation } from "@/components/screen-presentation";
+import { DigitalDeck } from "@/components/digital-deck";
 import { protectedDocumentUrl } from "@/lib/protected-documents";
 import { partitionResourcesByAge } from "@/data/age-classification";
+
+const digitalDeckIds = new Set(["REC-01", "REC-06", "REC-09", "REC-15", "REC-17", "REC-21", "REC-25", "REC-33", "REC-35", "REC-38"]);
 
 interface ResourceSearch {
   frente?: string;
@@ -177,6 +180,12 @@ function ResourceDetailPage({
             <div className="grid gap-2">
               <ResourceAccessOption icon={Printer} title="Material em PDF" detail="Arquivo oficial servido pelo acesso protegido." href={protectedDocumentUrl(resource.id, "resource")} downloadHref={protectedDocumentUrl(resource.id, "resource", true)} downloadLabel="Baixar PDF" />
               <ResourceAccessOption icon={BookOpen} title="Guia profissional" detail="Guia oficial servido pelo acesso protegido." href={protectedDocumentUrl(resource.id, "guide")} downloadHref={protectedDocumentUrl(resource.id, "guide", true)} downloadLabel="Baixar guia" />
+              {digitalDeckIds.has(resource.id) && (
+                <button type="button" onClick={onStartDigital} className="flex min-h-[76px] items-center gap-3 rounded-2xl border border-foreground/10 bg-[#E9DCF5]/55 px-3 py-3 text-left transition hover:bg-[#E9DCF5] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-coral sm:px-4">
+                  <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-white text-foreground shadow-sm"><Monitor className="size-5" aria-hidden="true" /></span>
+                  <span><span className="block text-sm font-bold text-foreground">Usar baralho digital</span><span className="mt-1 block text-[11px] leading-4 text-muted-foreground">Abra uma carta oficial por vez para escolher, apontar ou conversar. A escolha não é registrada.</span></span>
+                </button>
+              )}
               {resource.useModes.includes("apoio_visual_tela") && (
                 <button type="button" onClick={onUseOnScreen} className="flex min-h-[76px] items-center gap-3 rounded-2xl border border-foreground/10 bg-[#EAF5F3] px-3 py-3 text-left transition hover:bg-[#D8ECE9] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-coral sm:px-4">
                   <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-white text-[#285D5A] shadow-sm"><Monitor className="size-5" aria-hidden="true" /></span>
@@ -273,13 +282,16 @@ function ResourcesPage() {
     if (search["modo"] === "apresentar") {
       return <ScreenPresentation resource={activeResource} onBack={() => setFilter("modo", "")} />;
     }
+    if (digitalDeckIds.has(activeResource.id) && search["modo"] === "baralho") {
+      return <DigitalDeck resource={activeResource} onBack={() => setFilter("modo", "")} />;
+    }
     if (["REC-07", "REC-11", "REC-32"].includes(activeResource.id) && search["modo"] === "preencher") {
       return <FillableWorksheet resource={activeResource} onBack={() => setFilter("modo", "")} />;
     }
     if (activeResource.id === "REC-34" && search["modo"] === "interativo") {
       return <Rec34Interactive onBack={() => setFilter("modo", "")} />;
     }
-    return <ResourceDetailPage resource={activeResource} frontColor={front?.hex} onBack={() => setFilter("recurso", "")} onStartDigital={() => setFilter("modo", "interativo")} onFillWorksheet={() => setFilter("modo", "preencher")} onUseOnScreen={() => setFilter("modo", "apresentar")} />;
+    return <ResourceDetailPage resource={activeResource} frontColor={front?.hex} onBack={() => setFilter("recurso", "")} onStartDigital={() => setFilter("modo", digitalDeckIds.has(activeResource.id) ? "baralho" : "interativo")} onFillWorksheet={() => setFilter("modo", "preencher")} onUseOnScreen={() => setFilter("modo", "apresentar")} />;
   }
 
   return (
