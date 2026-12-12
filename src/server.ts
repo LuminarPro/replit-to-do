@@ -2,7 +2,11 @@ import "./lib/error-capture";
 
 import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
-import homologationWorker from "../homologation-work/worker-entry.mjs";
+import homologationWorkerEntry from "../homologation-work/worker-entry.mjs";
+
+const homologationWorker = homologationWorkerEntry as typeof homologationWorkerEntry & {
+  isAuthenticated(request: Request, env: unknown): Promise<boolean>;
+};
 
 type ServerEntry = {
   fetch: (request: Request, env: unknown, ctx: unknown) => Promise<Response> | Response;

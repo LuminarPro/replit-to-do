@@ -66,10 +66,10 @@ export function FillableWorksheet({ resource, onBack }: { resource: OfficialReso
     </div>
   );
   const report = resource.id === "REC-07"
-    ? [["Escolha / atividade", fields.activity ?? ""], ["Primeiro passo", fields.firstStep ?? ""], ["Se ficar difícil", choices.difficult?.join("; ") ?? ""], ["Apoio", fields.support ?? ""], ["O que prefiro agora", choices.sharing?.join("; ") ?? ""]]
+    ? [["Escolha / atividade", fields["activity"] ?? ""], ["Primeiro passo", fields["firstStep"] ?? ""], ["Se ficar difícil", choices["difficult"]?.join("; ") ?? ""], ["Apoio", fields["support"] ?? ""], ["O que prefiro agora", choices["sharing"]?.join("; ") ?? ""]]
     : resource.id === "REC-11"
-      ? [["Corpo — frente", choices.front?.join("; ") ?? ""], ["Corpo — costas", choices.back?.join("; ") ?? ""], ["Sinais", choices.signals?.join("; ") ?? ""], ["Outra sensação", fields.otherSensation ?? ""], ["Minha escolha", fields.optOut ?? ""]]
-      : [["Começo", fields.start ?? ""], ["Meio", fields.middle ?? ""], ["Fim ou pausa", fields.end ?? ""], ["Apoios", choices.supports?.join("; ") ?? ""]];
+      ? [["Corpo — frente", choices["front"]?.join("; ") ?? ""], ["Corpo — costas", choices["back"]?.join("; ") ?? ""], ["Sinais", choices["signals"]?.join("; ") ?? ""], ["Outra sensação", fields["otherSensation"] ?? ""], ["Minha escolha", fields["optOut"] ?? ""]]
+      : [["Começo", fields["start"] ?? ""], ["Meio", fields["middle"] ?? ""], ["Fim ou pausa", fields["end"] ?? ""], ["Apoios", choices["supports"]?.join("; ") ?? ""]];
 
   return (
     <main className="worksheet-page">
@@ -81,7 +81,7 @@ export function FillableWorksheet({ resource, onBack }: { resource: OfficialReso
           <p className="worksheet-note">Preenchimento opcional, mediado pela profissional. Os dados ficam apenas nesta página e são apagados ao sair ou recarregar. Esta ficha não altera o PDF original.</p>
           <div className="worksheet-fields">
             {resource.id === "REC-07" && <>{textField("activity", "Escolha / atividade")}{textField("firstStep", "Primeiro passo")}{choiceField("difficult", "Se ficar difícil, posso…", difficult)}{textField("support", "Quem ou o que pode me apoiar?")}{choiceField("sharing", "Depois, prefiro…", sharing)}</>}
-            {resource.id === "REC-11" && <><p className="worksheet-note">As sensações são exemplos. Não definem uma emoção, não há resposta certa e a criança pode não marcar.</p><fieldset className="worksheet-fieldset"><legend>Minha escolha</legend><div className="worksheet-choices">{["Não sei", "Prefiro não marcar"].map((option) => <label className="worksheet-choice" key={option}><input type="checkbox" checked={fields.optOut === option} onChange={() => { const next = fields.optOut === option ? "" : option; setFields((old) => ({ ...old, optOut: next, otherSensation: next ? "" : old.otherSensation ?? "" })); if (next) setChoices((old) => ({ ...old, front: [], back: [], signals: [] })); }} /><span>{option}</span></label>)}</div></fieldset>{bodyMaps()}{choiceField("signals", "Sinais — exemplos opcionais", signals)}{textField("otherSensation", "Outra sensação")}</>}
+            {resource.id === "REC-11" && <><p className="worksheet-note">As sensações são exemplos. Não definem uma emoção, não há resposta certa e a criança pode não marcar.</p><fieldset className="worksheet-fieldset"><legend>Minha escolha</legend><div className="worksheet-choices">{["Não sei", "Prefiro não marcar"].map((option) => <label className="worksheet-choice" key={option}><input type="checkbox" checked={fields["optOut"] === option} onChange={() => { const next = fields["optOut"] === option ? "" : option; setFields((old) => ({ ...old, optOut: next, otherSensation: next ? "" : old.otherSensation ?? "" })); if (next) setChoices((old) => ({ ...old, front: [], back: [], signals: [] })); }} /><span>{option}</span></label>)}</div></fieldset>{bodyMaps()}{choiceField("signals", "Sinais — exemplos opcionais", signals)}{textField("otherSensation", "Outra sensação")}</>}
             {resource.id === "REC-32" && <>{textField("start", "Começo — o que escolho experimentar primeiro?")}{textField("middle", "Meio — que passo ou apoio pode vir depois?")}{textField("end", "Fim ou pausa — como quero continuar, mudar ou terminar?")}{choiceField("supports", "Apoios, se quiser", supports)}</>}
           </div>
           <div className="worksheet-actions">
