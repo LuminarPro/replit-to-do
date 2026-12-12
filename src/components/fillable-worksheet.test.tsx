@@ -15,7 +15,7 @@ describe("FillableWorksheet", () => {
     render(<FillableWorksheet resource={worksheet("REC-07")} onBack={vi.fn()} />);
     fireEvent.change(screen.getByLabelText("Escolha / atividade"), { target: { value: "Desenhar" } });
     fireEvent.click(screen.getByRole("checkbox", { name: "Pedir ajuda" }));
-    expect(screen.getByText("Desenhar")).toBeInTheDocument();
+    expect(screen.getByLabelText("Escolha / atividade")).toHaveValue("Desenhar");
     fireEvent.click(screen.getByRole("button", { name: /Imprimir/ }));
     expect(print).toHaveBeenCalledOnce();
     print.mockRestore();
