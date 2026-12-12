@@ -1,6 +1,6 @@
 import { Fragment, useEffect, useRef, useState } from "react";
 import type { CSSProperties, PointerEvent } from "react";
-import { ArrowLeft, Eraser, Printer } from "lucide-react";
+import { ArrowLeft, Eraser, Pencil, Printer, Undo2 } from "lucide-react";
 import * as pdfjsLib from "pdfjs-dist";
 import type { PDFDocumentProxy, RenderTask } from "pdfjs-dist";
 import pdfWorkerUrl from "pdfjs-dist/build/pdf.worker.min.mjs?url";
@@ -9,6 +9,9 @@ import { protectedDocumentUrl } from "@/lib/protected-documents";
 import "@/styles/fillable-worksheet.css";
 
 pdfjsLib.GlobalWorkerOptions.workerSrc = pdfWorkerUrl;
+
+type Stroke = { id: number; points: Array<{ x: number; y: number }> };
+type DrawingState = Record<string, Stroke[]>;
 
 type ChoiceState = Record<string, string[]>;
 type FieldState = Record<string, string>;
@@ -38,6 +41,9 @@ export function FillableWorksheet({ resource, onBack }: { resource: OfficialReso
   const [fields, setFields] = useState<FieldState>({});
   const [choices, setChoices] = useState<ChoiceState>({});
   const [markers, setMarkers] = useState<Record<string, Point[]>>({ front: [], back: [] });
+  const [drawings, setDrawings] = useState<DrawingState>({});
+  const [activeDrawing, setActiveDrawing] = useState<{ key: string; strokeId: number } | null>(null);
+  const nextStrokeId = useRef(0);
   const [pdf, setPdf] = useState<PDFDocumentProxy | null>(null);
   const [pageSizes, setPageSizes] = useState<Array<{ width: number; height: number }>>([]);
   const [loadError, setLoadError] = useState("");
@@ -204,6 +210,52 @@ export function FillableWorksheet({ resource, onBack }: { resource: OfficialReso
     </label>
   );
 
+  const drawField = (key: string, label: string, position: Position) => {
+    const strokes = drawings[key] ?? [];
+    const startStroke = (event: PointerEvent<HTMLDivElement>) => {
+      if (event.button !== 0 && event.pointerType !== "touch") return;
+      event.preventDefault();
+      event.currentTarget.setPointerCapture(event.pointerId);
+      const bounds = event.currentTarget.getBoundingClientRect();
+      const strokeId = nextStrokeId.current++;
+      const point = { x: Math.max(0, Math.min(100, ((event.clientX - bounds.left) / bounds.width) * 100)), y: Math.max(0, Math.min(100, ((event.clientY - bounds.top) / bounds.height) * 100)) };
+      setDrawings((old) => ({ ...old, [key]: [...(old[key] ?? []), { id: strokeId, points: [point] }] }));
+      setActiveDrawing({ key, strokeId });
+    };
+    const moveStroke = (event: PointerEvent<HTMLDivElement>) => {
+      if (activeDrawing?.key !== key) return;
+      const bounds = event.currentTarget.getBoundingClientRect();
+      const point = { x: Math.max(0, Math.min(100, ((event.clientX - bounds.left) / bounds.width) * 100)), y: Math.max(0, Math.min(100, ((event.clientY - bounds.top) / bounds.height) * 100)) };
+      setDrawings((old) => ({ ...old, [key]: (old[key] ?? []).map((stroke) => stroke.id === activeDrawing?.strokeId ? { ...stroke, points: [...stroke.points, point] } : stroke) }));
+    };
+    const stopStroke = () => setActiveDrawing((active) => active?.key === key ? null : active);
+    const clearDrawing = () => setDrawings((old) => ({ ...old, [key]: [] }));
+    const undoDrawing = () => setDrawings((old) => ({ ...old, [key]: (old[key] ?? []).slice(0, -1) }));
+    return (
+      <div className="worksheet-drawing-zone" key={key} style={positionStyle(position)}>
+        <div className="worksheet-drawing-controls worksheet-screen-only">
+          <span className="worksheet-sr-only">{label}: desenho opcional</span>
+          <button type="button" aria-label={"Desfazer último traço — " + label} title="Desfazer traço" onClick={undoDrawing} disabled={!strokes.length}><Undo2 size={12} /></button>
+          <button type="button" aria-label={"Apagar desenho — " + label} title="Apagar desenho" onClick={clearDrawing} disabled={!strokes.length}><Eraser size={12} /></button>
+        </div>
+        <div
+          className="worksheet-drawing-surface"
+          role="img"
+          aria-label={label + ". Desenhe com o mouse, toque ou caneta. Campo opcional."}
+          onPointerDown={startStroke}
+          onPointerMove={moveStroke}
+          onPointerUp={stopStroke}
+          onPointerCancel={stopStroke}
+          onLostPointerCapture={stopStroke}
+        >
+          <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+            {(drawings[key] ?? []).map((stroke) => <polyline key={stroke.id} points={stroke.points.map((point) => point.x + "," + point.y).join(" ")} />)}
+          </svg>
+        </div>
+      </div>
+    );
+  };
+
   const chooseArea = (
     group: string,
     value: string,
@@ -298,6 +350,7 @@ export function FillableWorksheet({ resource, onBack }: { resource: OfficialReso
           {signalAreas}
           {otherArea}
           {optOut}
+          {drawField("otherSensation", "Outra sensação — desenhar aqui é opcional", { left: 22, top: 72.8, width: 22.5, height: 4.2 })}
           {writeField("otherSensation", "Outra sensação — escrever aqui é opcional", { left: 22, top: 72.8, width: 22.5, height: 4.2 })}
         </>
       );
@@ -306,8 +359,10 @@ export function FillableWorksheet({ resource, onBack }: { resource: OfficialReso
     if (resource.id === "REC-07" && page === 1) {
       return (
         <>
-          {writeField("activity", "O que eu escolho fazer ou experimentar?", { left: 30.5, top: 23.5, width: 60.2, height: 21.8 })}
-          {writeField("firstStep", "Qual pode ser meu primeiro passo?", { left: 30.5, top: 64.3, width: 60.2, height: 17.8 })}
+          {drawField("activity", "Minha atividade ou ideia — espaço para desenhar", { left: 30.5, top: 23.5, width: 60.2, height: 21.8 })}
+          {writeField("activity", "Minha atividade ou ideia — espaço para escrever", { left: 30.5, top: 23.5, width: 60.2, height: 21.8 })}
+          {drawField("firstStep", "Meu primeiro passo — espaço para desenhar", { left: 30.5, top: 64.3, width: 60.2, height: 17.8 })}
+          {writeField("firstStep", "Meu primeiro passo — espaço para escrever", { left: 30.5, top: 64.3, width: 60.2, height: 17.8 })}
         </>
       );
     }
@@ -330,10 +385,13 @@ export function FillableWorksheet({ resource, onBack }: { resource: OfficialReso
       return (
         <>
           {difficult.map((option, index) => chooseArea("difficult", option, option, difficultPositions[index]))}
-          {writeField("difficultOther", "Espaço para desenho ou outra ideia", { left: 26, top: 82.8, width: 65, height: 4 })}
-          {writeField("support", "Quem ou o que pode me apoiar?", { left: 26.5, top: 52, width: 64, height: 4 })}
+          {drawField("difficultOther", "Espaço para desenho ou outra ideia", { left: 26, top: 82.8, width: 65, height: 4 })}
+          {writeField("difficultOtherText", "Outra ideia — escrever aqui é opcional", { left: 26, top: 82.8, width: 65, height: 4 })}
+          {drawField("support", "Quem ou o que pode me apoiar — espaço para desenhar", { left: 26.5, top: 52, width: 64, height: 4 })}
+          {writeField("support", "Quem ou o que pode me apoiar — espaço para escrever", { left: 26.5, top: 52, width: 64, height: 4 })}
           {sharing.map((option, index) => chooseArea("sharing", option, option, sharingPositions[index]))}
-          {writeField("shareOther", "Minha ideia pode ser outra", { left: 28, top: 82.2, width: 64, height: 4.4 })}
+          {drawField("shareOther", "Minha ideia pode ser outra — espaço para desenhar", { left: 28, top: 82.2, width: 64, height: 4.4 })}
+          {writeField("shareOther", "Minha ideia pode ser outra — espaço para escrever", { left: 28, top: 82.2, width: 64, height: 4.4 })}
         </>
       );
     }
@@ -359,7 +417,8 @@ export function FillableWorksheet({ resource, onBack }: { resource: OfficialReso
       return (
         <>
           {supports.map((option, index) => chooseArea("supports", option, option, supportPositions[index], true))}
-          {writeField("myIdea", "Minha ideia pode ser outra", { left: 5.7, top: 52, width: 88.6, height: 26.2 })}
+          {drawField("myIdea", "Minha ideia pode ser outra", { left: 5.7, top: 52, width: 88.6, height: 26.2 })}
+          {writeField("myIdeaText", "Minha ideia — escrever aqui é opcional", { left: 5.7, top: 52, width: 88.6, height: 26.2 })}
         </>
       );
     }
@@ -374,7 +433,7 @@ export function FillableWorksheet({ resource, onBack }: { resource: OfficialReso
         <section className="worksheet-intro" aria-labelledby="worksheet-title">
           <p className="worksheet-eyebrow">{resource.id} · FICHA DIGITAL</p>
           <h1 id="worksheet-title">{resource.name}</h1>
-          <p>Você está preenchendo o próprio material oficial. O PDF permanece igual; suas marcações aparecem sobre as folhas e ficam somente nesta página.</p>
+          <p>Você está usando as próprias folhas oficiais. Escreva, desenhe, marque opções ou deixe espaços em branco, conforme preferir. As alterações ficam somente nesta página.</p>
           {resource.id === "REC-11" && <p className="worksheet-guidance">As sensações são exemplos; não definem uma emoção. Não há resposta certa e a criança pode não marcar.</p>}
           {loadError ? (
             <p className="worksheet-error" role="alert">{loadError} <a href={pdfUrl} target="_blank" rel="noreferrer">Abrir o PDF original</a></p>
@@ -409,7 +468,7 @@ export function FillableWorksheet({ resource, onBack }: { resource: OfficialReso
           </div>
         )}
 
-        <div className="worksheet-actions">
+        <div className="worksheet-actions worksheet-screen-only">
           <button type="button" className="worksheet-button worksheet-button-outline" onClick={clear}>
             <Eraser size={16} /> Limpar preenchimento
           </button>
