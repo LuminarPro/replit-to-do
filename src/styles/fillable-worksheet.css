@@ -25,8 +25,9 @@
 .worksheet-hitbox-tile{border-radius:2px}
 .worksheet-hitbox-tile:hover{background:rgba(53,160,185,.12)}
 .worksheet-hitbox-tile.is-selected{border:2px solid #d77765;background:rgba(215,119,101,.1)}
-.worksheet-choice-mark{position:absolute;left:2px;top:50%;display:flex;width:12px;height:12px;align-items:center;justify-content:center;transform:translateY(-50%);border:1px solid #35b3c8;background:#fff;color:#18384b;font:700 10px/1 Arial,sans-serif}
-.worksheet-hitbox-tile .worksheet-choice-mark{left:5px;top:6px;transform:none;border-color:#20384b;border-radius:50%}
+.worksheet-choice-mark{position:absolute;left:2px;top:10%;display:flex;width:16px;height:16px;align-items:center;justify-content:center;transform:none;border:0;background:transparent;color:#18384b;font:700 14px/1 Arial,sans-serif;opacity:0}
+.worksheet-hitbox.is-selected .worksheet-choice-mark{opacity:1}
+.worksheet-hitbox-tile .worksheet-choice-mark{left:5px;top:6px;transform:none;border:0;border-radius:50%}
 .worksheet-map-target{display:block;padding:0;border:0;border-radius:35%;background:transparent;cursor:crosshair}
 .worksheet-map-marker{display:flex;width:22px;height:22px;align-items:center;justify-content:center;transform:translate(-50%,-50%);border:2px solid white;border-radius:50%;background:#d77765;color:#fff;box-shadow:0 1px 4px rgba(20,35,50,.35);font:700 15px/1 Arial,sans-serif;cursor:pointer}
 .worksheet-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}

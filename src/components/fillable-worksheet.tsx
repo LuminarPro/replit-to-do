@@ -203,19 +203,23 @@ export function FillableWorksheet({ resource, onBack }: { resource: OfficialReso
     setActiveDrawing(null);
   };
 
-  const writeField = (key: string, label: string, position: Position) => (
-    <label className="worksheet-writing-zone" key={key} style={positionStyle(position)}>
-      <span className="worksheet-sr-only">{label}</span>
-      <textarea
-        aria-label={label}
-        value={fields[key] ?? ""}
-        onChange={(event) => setText(key, event.currentTarget.value)}
-        spellCheck={false}
-      />
-    </label>
-  );
+  const writeField = (key: string, label: string, position: Position) => {
+    if (tool !== "write") return null;
+    return (
+      <label className="worksheet-writing-zone" key={key} style={positionStyle(position)}>
+        <span className="worksheet-sr-only">{label}</span>
+        <textarea
+          aria-label={label}
+          value={fields[key] ?? ""}
+          onChange={(event) => setText(key, event.currentTarget.value)}
+          spellCheck={false}
+        />
+      </label>
+    );
+  };
 
   const drawField = (key: string, label: string, position: Position) => {
+    if (tool !== "draw") return null;
     const strokes = drawings[key] ?? [];
     const startStroke = (event: PointerEvent<HTMLDivElement>) => {
       if (event.button !== 0 && event.pointerType !== "touch") return;
@@ -366,7 +370,7 @@ export function FillableWorksheet({ resource, onBack }: { resource: OfficialReso
     if (resource.id === "REC-07" && page === 1) {
       return (
         <>
-          {drawField("activity", "Minha atividade ou ideia — espaço para desenhar", { left: 30.5, top: 23.5, width: 60.2, height: 21.8 })}
+          {drawField("activity", "Minha atividade ou ideia — espaço para desenhar", { left: 30.5, top: 27.5, width: 60.2, height: 17.9 })}
           {writeField("activity", "Minha atividade ou ideia — espaço para escrever", { left: 30.5, top: 23.5, width: 60.2, height: 21.8 })}
           {drawField("firstStep", "Meu primeiro passo — espaço para desenhar", { left: 30.5, top: 64.3, width: 60.2, height: 17.8 })}
           {writeField("firstStep", "Meu primeiro passo — espaço para escrever", { left: 30.5, top: 64.3, width: 60.2, height: 17.8 })}
@@ -453,8 +457,8 @@ export function FillableWorksheet({ resource, onBack }: { resource: OfficialReso
 
         <div className="worksheet-tools worksheet-screen-only" role="group" aria-label="Ferramenta de preenchimento">
           <span className="worksheet-tools-label">Como preencher:</span>
-          <button type="button" className={"worksheet-tool" + (tool === "write" ? " is-selected" : "")} aria-pressed={tool === "write"} onClick={() => setTool("write")}>Escrever</button>
-          <button type="button" className={"worksheet-tool" + (tool === "draw" ? " is-selected" : "")} aria-pressed={tool === "draw"} onClick={() => setTool("draw")}><Pencil size={14} /> Desenhar</button>
+          <button type="button" className={"worksheet-tool" + (tool === "write" ? " is-selected" : "")} aria-pressed={tool === "write"} onClick={() => { setActiveDrawing(null); setTool("write"); }}>Escrever</button>
+          <button type="button" className={"worksheet-tool" + (tool === "draw" ? " is-selected" : "")} aria-pressed={tool === "draw"} onClick={() => { setActiveDrawing(null); setTool("draw"); }}><Pencil size={14} /> Desenhar</button>
           <span className="worksheet-tools-hint">Escolha a ferramenta e use os espaços da própria folha.</span>
         </div>
         {pageSizes.length > 0 && (
