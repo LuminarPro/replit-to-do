@@ -73,10 +73,11 @@ export function FillableWorksheet({ resource, onBack }: { resource: OfficialReso
 
   const chooseNotToMark = () => {
     const choosing = fields.optOut !== "selected";
-    setFields((old) => ({ ...old, optOut: choosing ? "selected" : "" , otherSensation: choosing ? "" : old.otherSensation ?? "" }));
+    setFields((old) => ({ ...old, optOut: choosing ? "selected" : "" , otherSensation: choosing ? "" : old.otherSensation ?? "", otherSensationMap: choosing ? "" : old.otherSensationMap ?? "" }));
     if (choosing) {
       setChoices((old) => ({ ...old, signals: [] }));
       setMarkers({ front: [], back: [] });
+      setDrawings((old) => ({ ...old, otherSensation: [], otherSensationMap: [] }));
     }
   };
 
@@ -327,8 +328,8 @@ export function FillableWorksheet({ resource, onBack }: { resource: OfficialReso
         <>
           {mapControl("front", "frente", { left: 5.4, top: 22, width: 43.2, height: 60 })}
           {mapControl("back", "costas", { left: 50.8, top: 22, width: 43.2, height: 60 })}
-          {drawField("otherSensation", "Outra sensação — espaço para desenhar ou sinalizar", { left: 5.6, top: 84.4, width: 88.8, height: 5.5 })}
-          {writeField("otherSensation", "Outra sensação — escrever uma palavra ou símbolo, se quiser", { left: 5.6, top: 84.4, width: 88.8, height: 5.5 })}
+          {drawField("otherSensationMap", "Outra sensação — espaço para desenhar ou sinalizar", { left: 5.6, top: 84.4, width: 88.8, height: 5.5 })}
+          {writeField("otherSensationMap", "Outra sensação — escrever uma palavra ou símbolo, se quiser", { left: 5.6, top: 84.4, width: 88.8, height: 5.5 })}
         </>
       );
     }
