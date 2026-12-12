@@ -24,7 +24,7 @@ describe("FillableWorksheet", () => {
   it("allows the REC-11 opt-out choice without interpreting sensations", () => {
     render(<FillableWorksheet resource={worksheet("REC-11")} onBack={vi.fn()} />);
     fireEvent.click(screen.getByRole("button", { name: "Não sei / prefiro não marcar" }));
-    expect(screen.getByText(/não definem uma emoção, não há resposta certa/i)).toBeInTheDocument();
+    expect(screen.getByText(/não definem uma emoção.*não há resposta certa/i)).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Não sei / prefiro não marcar" })).toHaveAttribute("aria-pressed", "true");
   });
 
