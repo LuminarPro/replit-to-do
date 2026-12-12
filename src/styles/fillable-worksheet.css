@@ -54,3 +54,20 @@
   .worksheet-hitbox-tile.is-selected{border:2px solid #d77765!important;background:rgba(215,119,101,.12)!important}
   .worksheet-map-marker{print-color-adjust:exact;-webkit-print-color-adjust:exact}
 }
+/* Desenho livre diretamente nos espaços oficiais do PDF. */
+.worksheet-drawing-zone{position:absolute;pointer-events:none}
+.worksheet-drawing-surface{position:absolute;inset:0;z-index:1;pointer-events:auto;touch-action:none;cursor:crosshair}
+.worksheet-drawing-surface svg{display:block;width:100%;height:100%;overflow:visible}
+.worksheet-drawing-surface polyline{fill:none;stroke:#17364e;stroke-width:1.15;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.worksheet-drawing-controls{position:absolute;right:3px;top:3px;z-index:3;display:flex;gap:3px}
+.worksheet-drawing-controls button{display:inline-flex;width:23px;height:23px;align-items:center;justify-content:center;border:1px solid rgba(31,52,70,.22);border-radius:50%;background:rgba(255,255,255,.94);color:#20384b;box-shadow:0 1px 4px rgba(20,35,50,.12);cursor:pointer}
+.worksheet-drawing-controls button:disabled{opacity:.35}
+.worksheet-screen-only{display:flex}
+@media print{
+  .worksheet-screen-only{display:none!important}
+  .worksheet-drawing-zone{pointer-events:none!important}
+  .worksheet-drawing-surface{pointer-events:none!important}
+  .worksheet-drawing-surface polyline{stroke:#101820!important;stroke-width:1.15!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  .worksheet-writing-zone{z-index:2}
+  .worksheet-drawing-zone{z-index:1}
+}
