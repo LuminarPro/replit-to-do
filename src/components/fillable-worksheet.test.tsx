@@ -10,25 +10,25 @@ function worksheet(id: string) {
 }
 
 describe("FillableWorksheet", () => {
-  it("provides the official planning prompts for REC-07 and prints the temporary sheet", () => {
+  it("shows the official REC-07 worksheet fields and prints the filled official pages", () => {
     const print = vi.spyOn(window, "print").mockImplementation(() => undefined);
     render(<FillableWorksheet resource={worksheet("REC-07")} onBack={vi.fn()} />);
-    fireEvent.change(screen.getByLabelText("Escolha / atividade"), { target: { value: "Desenhar" } });
-    fireEvent.click(screen.getByRole("checkbox", { name: "Pedir ajuda" }));
-    expect(screen.getByLabelText("Escolha / atividade")).toHaveValue("Desenhar");
+    fireEvent.change(screen.getByLabelText("O que eu escolho fazer ou experimentar?"), { target: { value: "Desenhar" } });
+    fireEvent.click(screen.getByRole("button", { name: "Pedir ajuda" }));
+    expect(screen.getByLabelText("O que eu escolho fazer ou experimentar?")).toHaveValue("Desenhar");
     fireEvent.click(screen.getByRole("button", { name: /Imprimir/ }));
     expect(print).toHaveBeenCalledOnce();
     print.mockRestore();
   });
 
-  it("allows REC-11 opt-out and keeps the non-interpretive notice visible", () => {
+  it("allows the REC-11 opt-out choice without interpreting sensations", () => {
     render(<FillableWorksheet resource={worksheet("REC-11")} onBack={vi.fn()} />);
-    fireEvent.click(screen.getByRole("checkbox", { name: "Prefiro não marcar" }));
+    fireEvent.click(screen.getByRole("button", { name: "Não sei / prefiro não marcar" }));
     expect(screen.getByText(/não definem uma emoção, não há resposta certa/i)).toBeInTheDocument();
-    expect(screen.getByRole("checkbox", { name: "Prefiro não marcar" })).toBeChecked();
+    expect(screen.getByRole("button", { name: "Não sei / prefiro não marcar" })).toHaveAttribute("aria-pressed", "true");
   });
 
-  it("offers the beginning, middle, end-or-pause fields for REC-32", () => {
+  it("keeps REC-32 fields on their corresponding PDF pages", () => {
     render(<FillableWorksheet resource={worksheet("REC-32")} onBack={vi.fn()} />);
     expect(screen.getByLabelText("Começo — o que escolho experimentar primeiro?")).toBeInTheDocument();
     expect(screen.getByLabelText("Meio — que passo ou apoio pode vir depois?")).toBeInTheDocument();
