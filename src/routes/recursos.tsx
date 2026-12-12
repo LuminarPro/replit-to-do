@@ -19,6 +19,7 @@ import { fronts, moments, situations } from "@/data/toolbox";
 import { resourceArtworkSrc } from "@/data/resource-art";
 import { Rec34Interactive } from "@/components/rec34-interactive";
 import { FillableWorksheet } from "@/components/fillable-worksheet";
+import { ScreenPresentation } from "@/components/screen-presentation";
 import { protectedDocumentUrl } from "@/lib/protected-documents";
 import { partitionResourcesByAge } from "@/data/age-classification";
 
@@ -115,12 +116,14 @@ function ResourceDetailPage({
   onBack,
   onStartDigital,
   onFillWorksheet,
+  onUseOnScreen,
 }: {
   resource: OfficialResourceMetadata;
   frontColor: string | undefined;
   onBack: () => void;
   onStartDigital: () => void;
   onFillWorksheet: () => void;
+  onUseOnScreen: () => void;
 }) {
   return (
     <main className="mx-auto w-full max-w-[var(--content-max)] px-[var(--space-page)] py-5 sm:py-7">
@@ -166,7 +169,7 @@ function ResourceDetailPage({
           </div>
 
           <section className="mt-6 border-t border-foreground/10 pt-5">
-            <div className="mb-3 flex items-center justify-between gap-2">
+            <div className="mb-3 grid gap-2">
               <h2 className="font-display text-xl font-semibold text-foreground sm:text-2xl">Escolha como utilizar</h2>
               <ResourceModeIcons resource={resource} />
               {resource.useModes.length > 1 && <p className="text-[10px] leading-4 text-muted-foreground">{resource.useModes.includes("hibrido_impresso_e_tela") ? "O modo híbrido exige papel e tela ao mesmo tempo. As demais opções podem ser escolhidas separadamente." : "Escolha uma das formas disponíveis; papel e tela são alternativas, não precisam ser usados juntos."}</p>}
@@ -174,6 +177,12 @@ function ResourceDetailPage({
             <div className="grid gap-2">
               <ResourceAccessOption icon={Printer} title="Material em PDF" detail="Arquivo oficial servido pelo acesso protegido." href={protectedDocumentUrl(resource.id, "resource")} downloadHref={protectedDocumentUrl(resource.id, "resource", true)} downloadLabel="Baixar PDF" />
               <ResourceAccessOption icon={BookOpen} title="Guia profissional" detail="Guia oficial servido pelo acesso protegido." href={protectedDocumentUrl(resource.id, "guide")} downloadHref={protectedDocumentUrl(resource.id, "guide", true)} downloadLabel="Baixar guia" />
+              {resource.useModes.includes("apoio_visual_tela") && (
+                <button type="button" onClick={onUseOnScreen} className="flex min-h-[76px] items-center gap-3 rounded-2xl border border-foreground/10 bg-[#EAF5F3] px-3 py-3 text-left transition hover:bg-[#D8ECE9] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-coral sm:px-4">
+                  <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-white text-[#285D5A] shadow-sm"><Monitor className="size-5" aria-hidden="true" /></span>
+                  <span><span className="block text-sm font-bold text-foreground">Usar na tela</span><span className="mt-1 block text-[11px] leading-4 text-muted-foreground">Apresente o PDF original; a profissional conduz por fala, imagem ou apontamento.</span></span>
+                </button>
+              )}
               {["REC-07", "REC-11", "REC-32"].includes(resource.id) && (
                 <button type="button" onClick={onFillWorksheet} className="flex min-h-[76px] items-center gap-3 rounded-2xl border border-foreground/10 bg-[#E9DCF5]/65 px-3 py-3 text-left transition hover:bg-[#E9DCF5] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-coral sm:px-4">
                   <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-white text-foreground shadow-sm"><Monitor className="size-5" aria-hidden="true" /></span>
@@ -261,13 +270,16 @@ function ResourcesPage() {
 
   if (activeResource) {
     const front = fronts.find((item) => item.name === activeResource.front);
+    if (search["modo"] === "apresentar") {
+      return <ScreenPresentation resource={activeResource} onBack={() => setFilter("modo", "")} />;
+    }
     if (["REC-07", "REC-11", "REC-32"].includes(activeResource.id) && search["modo"] === "preencher") {
       return <FillableWorksheet resource={activeResource} onBack={() => setFilter("modo", "")} />;
     }
     if (activeResource.id === "REC-34" && search["modo"] === "interativo") {
       return <Rec34Interactive onBack={() => setFilter("modo", "")} />;
     }
-    return <ResourceDetailPage resource={activeResource} frontColor={front?.hex} onBack={() => setFilter("recurso", "")} onStartDigital={() => setFilter("modo", "interativo")} onFillWorksheet={() => setFilter("modo", "preencher")} />;
+    return <ResourceDetailPage resource={activeResource} frontColor={front?.hex} onBack={() => setFilter("recurso", "")} onStartDigital={() => setFilter("modo", "interativo")} onFillWorksheet={() => setFilter("modo", "preencher")} onUseOnScreen={() => setFilter("modo", "apresentar")} />;
   }
 
   return (
