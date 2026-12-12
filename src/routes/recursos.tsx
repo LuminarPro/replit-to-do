@@ -169,6 +169,7 @@ function ResourceDetailPage({
             <div className="mb-3 flex items-center justify-between gap-2">
               <h2 className="font-display text-xl font-semibold text-foreground sm:text-2xl">Escolha como utilizar</h2>
               <ResourceModeIcons resource={resource} />
+              {resource.useModes.length > 1 && <p className="text-[10px] leading-4 text-muted-foreground">{resource.useModes.includes("hibrido_impresso_e_tela") ? "O modo híbrido exige papel e tela ao mesmo tempo. As demais opções podem ser escolhidas separadamente." : "Escolha uma das formas disponíveis; papel e tela são alternativas, não precisam ser usados juntos."}</p>}
             </div>
             <div className="grid gap-2">
               <ResourceAccessOption icon={Printer} title="Material em PDF" detail="Arquivo oficial servido pelo acesso protegido." href={protectedDocumentUrl(resource.id, "resource")} downloadHref={protectedDocumentUrl(resource.id, "resource", true)} downloadLabel="Baixar PDF" />
@@ -187,7 +188,7 @@ function ResourceDetailPage({
               )}
             </div>
             <p className="mt-3 text-[11px] leading-5 text-muted-foreground">
-              {resource.printerlessPlatformAvailable ? "Experiência digital operacional: pode ser iniciada sem impressão." : resource.printerlessSuitable ? "O conteúdo é adequado como apoio visual na tela, mas o arquivo integral ainda não está conectado." : "A mecânica integral depende do material impresso; o arquivo ainda não está conectado."}
+              {resource.printerlessPlatformAvailable ? (resource.useModes.includes("digital_interativo") || resource.useModes.includes("preenchimento_digital") ? "A opção digital está disponível e pode ser usada sem impressão." : "O PDF pode ser usado na tela como apoio visual, sem impressão, conforme a orientação do material.") : resource.printerlessSuitable ? "O material é adequado para uso na tela, mas ainda não está disponível nesta biblioteca." : "A mecânica integral depende do material impresso."}
             </p>
           </section>
           <p className="mt-4 text-[11px] leading-5 text-muted-foreground">
@@ -309,8 +310,9 @@ function ResourcesPage() {
           </label>
           <label className="text-[11px] font-semibold text-muted-foreground">Modo de utilização
             <select value={search["uso"] ?? ""} onChange={(event) => setFilter("uso", event.currentTarget.value)} className="mt-1 block min-h-10 w-full rounded-xl border border-foreground/15 bg-background px-3 text-xs text-foreground">
-              <option value="">Todos</option><option value="impresso">Impresso</option><option value="apoio_visual_tela">Apoio visual na tela</option><option value="digital_interativo">Digital interativo</option><option value="preenchimento_digital">Preenchimento digital</option><option value="hibrido_impresso_ou_digital">Híbrido — papel ou tela</option>
+              <option value="">Todos</option><option value="impresso">Impresso</option><option value="apoio_visual_tela">Apoio visual na tela</option><option value="digital_interativo">Digital interativo</option><option value="preenchimento_digital">Preenchimento digital</option><option value="hibrido_impresso_e_tela">Híbrido — impresso + tela juntos</option>
             </select>
+            <span className="mt-1 block text-[10px] font-normal leading-4">O modo híbrido só se aplica quando papel e tela são usados juntos.</span>
           </label>
         </div>
         <label className="mt-3 flex min-h-10 items-center gap-2 rounded-xl border border-[#B8D9D7] bg-[#EAF5F3] px-3 text-xs font-semibold text-foreground"><input type="checkbox" checked={search["semImpressora"] === "true"} onChange={(event) => setFilter("semImpressora", event.currentTarget.checked ? "true" : "")} className="size-4 accent-[var(--coral)]" />Utilizar sem impressora <span className="ml-auto text-[10px] font-normal text-muted-foreground">mostra só o que está operacional</span></label>
@@ -330,14 +332,14 @@ function ResourcesPage() {
         {activeSituation && <button onClick={() => setFilter("situacao", "")} className="rounded-full bg-secondary px-3 py-1.5 text-xs font-semibold text-foreground">{activeSituation.label} ×</button>}
         {search["idade"] && <button onClick={() => setFilter("idade", "")} className="rounded-full bg-secondary px-3 py-1.5 text-xs font-semibold text-foreground">{search["idade"]} anos ×</button>}
         {search["tipo"] && <button onClick={() => setFilter("tipo", "")} className="rounded-full bg-secondary px-3 py-1.5 text-xs font-semibold text-foreground">{search["tipo"]} ×</button>}
-        {search["uso"] && <button onClick={() => setFilter("uso", "")} className="rounded-full bg-secondary px-3 py-1.5 text-xs font-semibold text-foreground">{({impresso:"Impresso",apoio_visual_tela:"Apoio visual na tela",digital_interativo:"Digital interativo",preenchimento_digital:"Preenchimento digital",hibrido_impresso_ou_digital:"Híbrido — papel ou tela"} as Record<string,string>)[search["uso"]] ?? search["uso"]} ×</button>}
+        {search["uso"] && <button onClick={() => setFilter("uso", "")} className="rounded-full bg-secondary px-3 py-1.5 text-xs font-semibold text-foreground">{({impresso:"Impresso",apoio_visual_tela:"Apoio visual na tela",digital_interativo:"Digital interativo",preenchimento_digital:"Preenchimento digital",hibrido_impresso_e_tela:"Híbrido — impresso + tela juntos"} as Record<string,string>)[search["uso"]] ?? search["uso"]} ×</button>}
         {search["semImpressora"] === "true" && <button onClick={() => setFilter("semImpressora", "")} className="rounded-full bg-[#EAF5F3] px-3 py-1.5 text-xs font-semibold text-foreground">Utilizar sem impressora ×</button>}
         {search["q"] && <button onClick={() => setFilter("q", "")} className="rounded-full bg-secondary px-3 py-1.5 text-xs font-semibold text-foreground">Busca: {search["q"]} ×</button>}
         {activeMoment && <button onClick={() => setFilter("momento", "")} className="rounded-full bg-secondary px-3 py-1.5 text-xs font-semibold text-foreground">{activeMoment.label} ×</button>}
       </div>}
 
       {visibleResources.length ? (ageGroups && !onlyPriority ? <><ResourceAgeSection title="Prioritários para esta faixa" description="Estrutura do material alinhada a esta faixa etária." resources={ageGroups.priority} /><ResourceAgeSection title="Utilizáveis com adaptação" description="Podem ser considerados com os ajustes descritos no material e no guia." resources={ageGroups.adaptable} /><ResourceAgeSection title="Faixa etária neutra" description="O catálogo não define prioridade etária específica." resources={ageGroups.neutral} /></> : <ResourceGrid resources={visibleResources} />) : <div className="rounded-2xl border border-dashed border-foreground/20 bg-paper px-5 py-10 text-center"><h2 className="font-display text-2xl text-foreground">Nenhum recurso neste recorte</h2><p className="mt-2 text-sm text-muted-foreground">Altere ou limpe os filtros para explorar o catálogo.</p></div>}
-      <p className="mt-5 rounded-xl border border-foreground/10 bg-paper/70 p-3 text-[11px] leading-5 text-muted-foreground">Os modos indicam adequação do material, não acesso ao arquivo. No momento, REC34 é a única experiência confirmada para uso integral sem impressora; os arquivos completos aguardam acesso protegido.</p>
+      <p className="mt-5 rounded-xl border border-foreground/10 bg-paper/70 p-3 text-[11px] leading-5 text-muted-foreground">Os modos separam alternativas de uso do uso híbrido: só o híbrido exige papel e tela ao mesmo tempo. “Utilizar sem impressora” reúne materiais adequados e disponíveis para condução integral na tela.</p>
     </main>
   );
 }
