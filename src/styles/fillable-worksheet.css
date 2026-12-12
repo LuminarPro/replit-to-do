@@ -71,3 +71,14 @@
   .worksheet-writing-zone{z-index:2}
   .worksheet-drawing-zone{z-index:1}
 }
+
+.worksheet-tools{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:12px 0;padding:10px 12px;border:1px solid rgba(31,52,70,.12);border-radius:14px;background:rgba(255,255,255,.72)}
+.worksheet-tools-label{font-size:12px;font-weight:750;color:#20384b}
+.worksheet-tool{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:6px 12px;border:1px solid rgba(31,52,70,.17);border-radius:999px;background:#fff;color:#20384b;font-size:12px;font-weight:700;cursor:pointer}
+.worksheet-tool.is-selected{border-color:#20384b;background:#20384b;color:#fff}
+.worksheet-tool:focus-visible{outline:2px solid #d77765;outline-offset:2px}
+.worksheet-tools-hint{flex-basis:100%;font-size:11px;color:#647689}
+.worksheet-drawing-surface{pointer-events:none}
+.worksheet-drawing-surface.is-active{pointer-events:auto}
+
+.worksheet-drawing-surface.is-active{z-index:4}
