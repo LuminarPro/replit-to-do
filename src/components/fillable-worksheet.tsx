@@ -12,6 +12,7 @@ pdfjsLib.GlobalWorkerOptions.workerSrc = pdfWorkerUrl;
 
 type Stroke = { id: number; points: Array<{ x: number; y: number }> };
 type DrawingState = Record<string, Stroke[]>;
+type WorksheetTool = "write" | "draw";
 
 type ChoiceState = Record<string, string[]>;
 type FieldState = Record<string, string>;
@@ -42,6 +43,7 @@ export function FillableWorksheet({ resource, onBack }: { resource: OfficialReso
   const [choices, setChoices] = useState<ChoiceState>({});
   const [markers, setMarkers] = useState<Record<string, Point[]>>({ front: [], back: [] });
   const [drawings, setDrawings] = useState<DrawingState>({});
+  const [tool, setTool] = useState<WorksheetTool>("write");
   const [activeDrawing, setActiveDrawing] = useState<{ key: string; strokeId: number } | null>(null);
   const nextStrokeId = useRef(0);
   const [pdf, setPdf] = useState<PDFDocumentProxy | null>(null);
@@ -196,6 +198,8 @@ export function FillableWorksheet({ resource, onBack }: { resource: OfficialReso
     setFields({});
     setChoices({});
     setMarkers({ front: [], back: [] });
+    setDrawings({});
+    setActiveDrawing(null);
   };
 
   const writeField = (key: string, label: string, position: Position) => (
@@ -239,7 +243,7 @@ export function FillableWorksheet({ resource, onBack }: { resource: OfficialReso
           <button type="button" aria-label={"Apagar desenho — " + label} title="Apagar desenho" onClick={clearDrawing} disabled={!strokes.length}><Eraser size={12} /></button>
         </div>
         <div
-          className="worksheet-drawing-surface"
+          className={"worksheet-drawing-surface" + (tool === "draw" ? " is-active" : "")}
           role="img"
           aria-label={label + ". Desenhe com o mouse, toque ou caneta. Campo opcional."}
           onPointerDown={startStroke}
@@ -323,6 +327,8 @@ export function FillableWorksheet({ resource, onBack }: { resource: OfficialReso
         <>
           {mapControl("front", "frente", { left: 5.4, top: 22, width: 43.2, height: 60 })}
           {mapControl("back", "costas", { left: 50.8, top: 22, width: 43.2, height: 60 })}
+          {drawField("otherSensation", "Outra sensação — espaço para desenhar ou sinalizar", { left: 5.6, top: 84.4, width: 88.8, height: 5.5 })}
+          {writeField("otherSensation", "Outra sensação — escrever uma palavra ou símbolo, se quiser", { left: 5.6, top: 84.4, width: 88.8, height: 5.5 })}
         </>
       );
     }
@@ -444,6 +450,12 @@ export function FillableWorksheet({ resource, onBack }: { resource: OfficialReso
           ) : null}
         </section>
 
+        <div className="worksheet-tools worksheet-screen-only" role="group" aria-label="Ferramenta de preenchimento">
+          <span className="worksheet-tools-label">Como preencher:</span>
+          <button type="button" className={"worksheet-tool" + (tool === "write" ? " is-selected" : "")} aria-pressed={tool === "write"} onClick={() => setTool("write")}>Escrever</button>
+          <button type="button" className={"worksheet-tool" + (tool === "draw" ? " is-selected" : "")} aria-pressed={tool === "draw"} onClick={() => setTool("draw")}><Pencil size={14} /> Desenhar</button>
+          <span className="worksheet-tools-hint">Escolha a ferramenta e use os espaços da própria folha.</span>
+        </div>
         {pageSizes.length > 0 && (
           <div className="worksheet-document" aria-label={"Páginas oficiais de " + resource.id + " para preenchimento digital"}>
             {pageSizes.map((size, index) => {
