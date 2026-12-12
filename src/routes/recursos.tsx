@@ -186,13 +186,13 @@ function ResourceDetailPage({
                   <span><span className="block text-sm font-bold text-foreground">Usar baralho digital</span><span className="mt-1 block text-[11px] leading-4 text-muted-foreground">Abra uma carta oficial por vez para escolher, apontar ou conversar. A escolha não é registrada.</span></span>
                 </button>
               )}
-              {resource.id === "REC-13" && (
+              {["REC-10", "REC-13", "REC-27"].includes(resource.id) && (
                 <button type="button" onClick={onStartDigital} className="flex min-h-[76px] items-center gap-3 rounded-2xl border border-foreground/10 bg-[#E9DCF5]/65 px-3 py-3 text-left transition hover:bg-[#E9DCF5] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-coral sm:px-4">
                   <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-white text-foreground shadow-sm"><Monitor className="size-5" aria-hidden="true" /></span>
-                  <span><span className="block text-sm font-bold text-foreground">Explorar a roda na tela</span><span className="mt-1 block text-[11px] leading-4 text-muted-foreground">Selecione uma possibilidade no próprio recurso, troque de ideia ou passe. Nada fica registrado.</span></span>
+                  <span><span className="block text-sm font-bold text-foreground">{resource.id === "REC-13" ? "Explorar a roda na tela" : resource.id === "REC-10" ? "Usar o termômetro na tela" : "Escolher uma ação na tela"}</span><span className="mt-1 block text-[11px] leading-4 text-muted-foreground">{resource.id === "REC-13" ? "Selecione uma possibilidade no próprio recurso, troque de ideia ou passe. Nada fica registrado." : resource.id === "REC-10" ? "Indique uma faixa opcional e, se quiser, escolha formas de apoio. Nada é avaliado ou registrado." : "Escolha pausar, escolher ou seguir/encerrar; você também pode passar. Nada fica registrado."}</span></span>
                 </button>
               )}
-              {resource.useModes.includes("apoio_visual_tela") && (
+                            {resource.useModes.includes("apoio_visual_tela") && (
                 <button type="button" onClick={onUseOnScreen} className="flex min-h-[76px] items-center gap-3 rounded-2xl border border-foreground/10 bg-[#EAF5F3] px-3 py-3 text-left transition hover:bg-[#D8ECE9] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-coral sm:px-4">
                   <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-white text-[#285D5A] shadow-sm"><Monitor className="size-5" aria-hidden="true" /></span>
                   <span><span className="block text-sm font-bold text-foreground">Usar na tela</span><span className="mt-1 block text-[11px] leading-4 text-muted-foreground">Apresente o PDF original; a profissional conduz por fala, imagem ou apontamento.</span></span>
@@ -285,7 +285,7 @@ function ResourcesPage() {
 
   if (activeResource) {
     const front = fronts.find((item) => item.name === activeResource.front);
-    if (search["modo"] === "apresentar" || (activeResource.id === "REC-13" && search["modo"] === "interativo")) {
+    if (search["modo"] === "apresentar" || (["REC-10", "REC-13", "REC-27"].includes(activeResource.id) && search["modo"] === "interativo")) {
       return <ScreenPresentation resource={activeResource} onBack={() => setFilter("modo", "")} />;
     }
     if (digitalDeckIds.has(activeResource.id) && search["modo"] === "baralho") {

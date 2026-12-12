@@ -18,6 +18,31 @@ const wheelChoices = [
   { id: "end", label: "Encerrar", detail: "Terminar por agora.", start: 120, end: 180, color: "#FFF9E9" },
 ] as const;
 
+const thermometerBands = [
+  { id: "calm", label: "Bem tranquilo / do meu jeito agora", x: 5.6, y: 23.2, width: 68, height: 10.6, color: "#DDF0DF" },
+  { id: "mixed", label: "Um pouco mexido", x: 5.6, y: 35.7, width: 68, height: 10.6, color: "#FFE9A6" },
+  { id: "difficult", label: "Está ficando difícil", x: 5.6, y: 48.1, width: 68, height: 10.6, color: "#F9D9D8" },
+  { id: "intense", label: "Muito intenso para mim agora", x: 5.6, y: 60.7, width: 68, height: 10.6, color: "#E6DCF2" },
+];
+const thermometerNoChoice = [
+  { id: "not_choose_band", label: "Não quero escolher uma faixa", x: 76.2, y: 49.6, width: 16.9, height: 11.8, color: "#D8ECF5" },
+  { id: "not_say", label: "Não sei / não quero dizer", x: 76.2, y: 63.6, width: 16.9, height: 11.8, color: "#DDF0DF" },
+];
+const thermometerSupports = [
+  { id: "listen", label: "Escuta", x: 5.6, y: 82.8 },
+  { id: "time", label: "Um tempo", x: 34.2, y: 82.8 },
+  { id: "calm_voice", label: "Voz tranquila", x: 62.5, y: 82.8 },
+  { id: "option", label: "Uma opção", x: 5.6, y: 87.0 },
+  { id: "safe_support", label: "Apoio seguro", x: 34.2, y: 87.0 },
+  { id: "another_idea", label: "Outra ideia", x: 62.5, y: 87.0 },
+];
+const actionChoices = [
+  { id: "pause", label: "Pausar", x: 5.6, y: 22.3, width: 88.2, height: 15.1, color: "#F68169" },
+  { id: "choose", label: "Escolher", x: 5.6, y: 38.9, width: 88.2, height: 15.1, color: "#FFD45E" },
+  { id: "continue_or_end", label: "Seguir ou encerrar", x: 5.6, y: 55.7, width: 88.2, height: 15.1, color: "#94CBB2" },
+  { id: "pass", label: "Não responder ou não usar esta folha", x: 5.6, y: 78, width: 88.2, height: 5.6, color: "#D8ECF5" },
+];
+
 function wheelSectorPath(start: number, end: number) {
   const cx = 50;
   const cy = 41.5;
@@ -53,11 +78,13 @@ export function ScreenPresentation({ resource, onBack }: { resource: OfficialRes
   const [fullscreen, setFullscreen] = useState(false);
   const [canvasSize, setCanvasSize] = useState<{ width: number; height: number } | null>(null);
   const [selectedChoice, setSelectedChoice] = useState<string | null>(null);
+  const [selectedSupports, setSelectedSupports] = useState<string[]>([]);
   const viewerRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const currentTask = useRef<RenderTask | null>(null);
   const isInteractiveWheel = resource.id === "REC-13";
+  const isInteractiveSelector = ["REC-10", "REC-13", "REC-27"].includes(resource.id);
 
   useEffect(() => {
     let disposed = false;
@@ -78,6 +105,7 @@ export function ScreenPresentation({ resource, onBack }: { resource: OfficialRes
         setPageCount(document.numPages);
         setPageNumber(1);
         setSelectedChoice(null);
+        setSelectedSupports([]);
       } catch (cause) {
         if (!disposed) setError(cause instanceof Error ? cause.message : "Não foi possível abrir o PDF oficial.");
       } finally {
@@ -175,13 +203,19 @@ export function ScreenPresentation({ resource, onBack }: { resource: OfficialRes
     }
   };
   const selectChoice = (id: string) => setSelectedChoice(id);
+  const toggleSupport = (id: string) => setSelectedSupports((current) => current.includes(id) ? current.filter((value) => value !== id) : [...current, id]);
+  const clearSelections = () => { setSelectedChoice(null); setSelectedSupports([]); };
   const onChoiceKey = (event: KeyboardEvent<SVGPathElement | SVGRectElement>, id: string) => {
     if (event.key === "Enter" || event.key === " ") {
       event.preventDefault();
       selectChoice(id);
     }
   };
-  const choiceLabel = (id: string) => wheelChoices.find((choice) => choice.id === id)?.label ?? "Possibilidade";
+  const choiceLabel = (id: string) => wheelChoices.find((choice) => choice.id === id)?.label
+    ?? thermometerBands.find((choice) => choice.id === id)?.label
+    ?? thermometerNoChoice.find((choice) => choice.id === id)?.label
+    ?? actionChoices.find((choice) => choice.id === id)?.label
+    ?? "Possibilidade";
 
   return (
     <main ref={viewerRef} className="min-h-[calc(100dvh-5rem)] bg-background px-4 py-5 text-foreground sm:px-7">
@@ -190,9 +224,9 @@ export function ScreenPresentation({ resource, onBack }: { resource: OfficialRes
           <ArrowLeft className="size-4" aria-hidden="true" />Voltar ao recurso
         </button>
         <header className="mb-4 rounded-2xl border border-foreground/10 bg-paper p-4 sm:p-5">
-          <p className="text-[10px] font-extrabold uppercase tracking-[.15em] text-coral-dark">{resource.id} · {isInteractiveWheel ? "Roda interativa na tela" : "Apoio visual na tela"}</p>
+          <p className="text-[10px] font-extrabold uppercase tracking-[.15em] text-coral-dark">{resource.id} · {isInteractiveSelector ? (resource.id === "REC-13" ? "Roda interativa na tela" : "Escolha interativa na tela") : "Apoio visual na tela"}</p>
           <h1 className="mt-1 font-display text-2xl font-semibold sm:text-3xl">{resource.name}</h1>
-          <p className="mt-2 text-sm leading-6 text-muted-foreground">{isInteractiveWheel ? "Selecione uma possibilidade diretamente na roda ou em um dos cartões. A profissional confirma se a opção está disponível. A criança também pode mudar de ideia ou passar." : "PDF oficial para a profissional apresentar as imagens e conduzir a atividade. A criança pode apontar ou conversar; esta visualização não registra escolhas."}</p>
+          <p className="mt-2 text-sm leading-6 text-muted-foreground">{isInteractiveWheel ? "Selecione uma possibilidade diretamente na roda ou em um dos cartões. A profissional confirma se a opção está disponível. A criança também pode mudar de ideia ou passar." : resource.id === "REC-10" ? "A criança pode indicar uma faixa se quiser e selecionar formas de apoio. As faixas são exemplos, não uma avaliação; também é possível não responder." : resource.id === "REC-27" ? "Clique em pausar, escolher ou seguir/encerrar. A cor organiza alternativas; não indica nível, nota ou resposta certa. Também é possível passar." : "PDF oficial para a profissional apresentar as imagens e conduzir a atividade. A criança pode apontar ou conversar; esta visualização não registra escolhas."}</p>
         </header>
         <section aria-label={"Apresentação do material " + resource.name} className="overflow-hidden rounded-2xl border border-foreground/10 bg-paper shadow-[var(--shadow-card)]">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-foreground/10 px-3 py-3 sm:px-5">
@@ -214,32 +248,56 @@ export function ScreenPresentation({ resource, onBack }: { resource: OfficialRes
             {!loading && !error && (
               <div className="relative shrink-0 self-start bg-white shadow-[0_8px_30px_-12px_rgba(32,56,75,.35)]" style={canvasSize ? { width: canvasSize.width, height: canvasSize.height } : undefined}>
                 <canvas ref={canvasRef} aria-label={"Página " + pageNumber + " do material " + resource.name} className="block max-w-none" />
-                {isInteractiveWheel && canvasSize && pageNumber === 1 && (
-                  <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="absolute inset-0 size-full" aria-label="Escolha uma possibilidade na roda ou nos cartões">
-                    {wheelChoices.map((choice) => {
+                {isInteractiveSelector && canvasSize && pageNumber === 1 && (
+                  <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="absolute inset-0 size-full" aria-label={resource.id === "REC-13" ? "Escolha uma possibilidade na roda ou nos cartões" : resource.id === "REC-10" ? "Selecione uma faixa ou formas de apoio opcionais" : "Selecione uma ação ou passe"}>
+                    {resource.id === "REC-13" && wheelChoices.map((choice) => {
                       const selected = selectedChoice === choice.id;
                       return <path key={choice.id} d={wheelSectorPath(choice.start, choice.end)} role="button" tabIndex={0} aria-label={choice.label + ". " + choice.detail} aria-pressed={selected} onClick={() => selectChoice(choice.id)} onKeyDown={(event) => onChoiceKey(event, choice.id)} fill={selected ? choice.color : "transparent"} fillOpacity={selected ? 0.38 : 0.001} stroke={selected ? "#17364e" : "transparent"} strokeWidth="0.38" className="cursor-pointer focus:outline-none" />;
                     })}
-                    {cardSlots.map((slot) => {
+                    {resource.id === "REC-10" && thermometerBands.map((choice) => {
+                      const selected = selectedChoice === choice.id;
+                      return <rect key={choice.id} x={choice.x} y={choice.y} width={choice.width} height={choice.height} role="button" tabIndex={0} aria-label={choice.label} aria-pressed={selected} onClick={() => selectChoice(choice.id)} onKeyDown={(event) => onChoiceKey(event, choice.id)} fill={selected ? choice.color : "transparent"} fillOpacity={selected ? 0.34 : 0.001} stroke={selected ? "#17364e" : "transparent"} strokeWidth="0.45" className="cursor-pointer focus:outline-none focus-visible:stroke-foreground" />;
+                    })}
+                    {resource.id === "REC-10" && thermometerNoChoice.map((choice) => {
+                      const selected = selectedChoice === choice.id;
+                      return <rect key={choice.id} x={choice.x} y={choice.y} width={choice.width} height={choice.height} role="button" tabIndex={0} aria-label={choice.label} aria-pressed={selected} onClick={() => selectChoice(choice.id)} onKeyDown={(event) => onChoiceKey(event, choice.id)} fill={selected ? choice.color : "transparent"} fillOpacity={selected ? 0.36 : 0.001} stroke={selected ? "#17364e" : "transparent"} strokeWidth="0.45" className="cursor-pointer focus:outline-none focus-visible:stroke-foreground" />;
+                    })}
+                    {resource.id === "REC-10" && thermometerSupports.map((choice) => {
+                      const selected = selectedSupports.includes(choice.id);
+                      return <rect key={choice.id} x={choice.x} y={choice.y} width="27.6" height="3.1" role="button" tabIndex={0} aria-label={"Selecionar apoio: " + choice.label} aria-pressed={selected} onClick={() => toggleSupport(choice.id)} onKeyDown={(event) => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); toggleSupport(choice.id); } }} fill={selected ? "#B9A6D3" : "transparent"} fillOpacity={selected ? 0.38 : 0.001} stroke={selected ? "#17364e" : "transparent"} strokeWidth="0.4" className="cursor-pointer focus:outline-none focus-visible:stroke-foreground" />;
+                    })}
+                    {resource.id === "REC-27" && actionChoices.map((choice) => {
+                      const selected = selectedChoice === choice.id;
+                      return <rect key={choice.id} x={choice.x} y={choice.y} width={choice.width} height={choice.height} rx="0.5" role="button" tabIndex={0} aria-label={choice.label} aria-pressed={selected} onClick={() => selectChoice(choice.id)} onKeyDown={(event) => onChoiceKey(event, choice.id)} fill={selected ? choice.color : "transparent"} fillOpacity={selected ? 0.36 : 0.001} stroke={selected ? "#17364e" : "transparent"} strokeWidth="0.45" className="cursor-pointer focus:outline-none focus-visible:stroke-foreground" />;
+                    })}
+                    {resource.id === "REC-13" && cardSlots.map((slot) => {
                       const selected = selectedChoice === slot.id;
                       const choice = wheelChoices.find((item) => item.id === slot.id)!;
                       return <rect key={slot.id} x={slot.x} y={slot.y} width="28.8" height="6.6" rx="0.5" role="button" tabIndex={0} aria-label={"Selecionar " + choice.label} aria-pressed={selected} onClick={() => selectChoice(slot.id)} onKeyDown={(event) => onChoiceKey(event, slot.id)} fill={selected ? choice.color : "transparent"} fillOpacity={selected ? 0.38 : 0.001} stroke={selected ? "#17364e" : "transparent"} strokeWidth="0.38" className="cursor-pointer focus:outline-none" />;
                     })}
-                    <circle cx="50" cy="41.5" r="5.7" role="button" tabIndex={0} aria-label="Passar sem escolher" onClick={() => setSelectedChoice(null)} onKeyDown={(event) => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); setSelectedChoice(null); } }} fill="transparent" className="cursor-pointer focus:outline-none" />
+                    {isInteractiveWheel && <circle cx="50" cy="41.5" r="5.7" role="button" tabIndex={0} aria-label="Passar sem escolher" onClick={clearSelections} onKeyDown={(event) => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); clearSelections(); } }} fill="transparent" className="cursor-pointer focus:outline-none focus-visible:stroke-foreground" />}
                   </svg>
                 )}
               </div>
             )}
             {rendering && !loading && <span className="sr-only" role="status">Atualizando página</span>}
           </div>
-          {isInteractiveWheel && (
+          {isInteractiveSelector && (
             <div className="border-t border-foreground/10 bg-paper px-4 py-3 text-center" aria-live="polite">
-              {selectedChoice ? <p className="text-sm font-semibold text-foreground">{choiceLabel(selectedChoice)} selecionado(a). A escolha é temporária e não fica registrada.</p> : <p className="text-sm text-muted-foreground">Toque ou clique em uma opção. O centro da roda permite passar sem escolher.</p>}
-              <button type="button" onClick={() => setSelectedChoice(null)} className="mt-2 min-h-9 rounded-full border border-foreground/15 px-4 text-xs font-semibold hover:bg-white">Passar / limpar seleção</button>
+              {selectedChoice || selectedSupports.length > 0 ? (
+                <p className="text-sm font-semibold text-foreground">
+                  {selectedChoice ? choiceLabel(selectedChoice) + " selecionado(a)." : ""}
+                  {selectedSupports.length > 0 ? " Apoios: " + selectedSupports.map((id) => thermometerSupports.find((item) => item.id === id)?.label).filter(Boolean).join(", ") + "." : ""}
+                  {" "}Seleção temporária; nada fica registrado.
+                </p>
+              ) : (
+                <p className="text-sm text-muted-foreground">{resource.id === "REC-13" ? "Toque ou clique em uma opção. O centro da roda permite passar sem escolher." : resource.id === "REC-10" ? "A faixa e os apoios são opcionais. É possível escolher vários apoios ou não marcar nada." : "Escolha uma alternativa disponível ou passe sem selecionar."}</p>
+              )}
+              <button type="button" onClick={clearSelections} className="mt-2 min-h-9 rounded-full border border-foreground/15 px-4 text-xs font-semibold hover:bg-white">Passar / limpar seleção</button>
             </div>
           )}
           <div className="flex flex-wrap items-center justify-between gap-2 border-t border-foreground/10 px-4 py-3 text-[11px] text-muted-foreground sm:px-5">
-            <span>{isInteractiveWheel ? "A escolha não é guardada; verifique se a opção está realmente disponível." : "Use as setas para avançar pelas páginas; a profissional conduz a atividade."}</span>
+            <span>{isInteractiveSelector ? "A escolha não é guardada; confirme se as opções fazem sentido no momento." : "Use as setas para avançar pelas páginas; a profissional conduz a atividade."}</span>
             <span>As escolhas não são guardadas.</span>
           </div>
         </section>
