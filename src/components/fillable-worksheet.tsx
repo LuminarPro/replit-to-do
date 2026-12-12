@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
+import type { CSSProperties, PointerEvent } from "react";
 import { ArrowLeft, Eraser, Printer } from "lucide-react";
 import * as pdfjsLib from "pdfjs-dist";
 import type { PDFDocumentProxy, RenderTask } from "pdfjs-dist";
@@ -191,7 +192,7 @@ export function FillableWorksheet({ resource, onBack }: { resource: OfficialReso
     setMarkers({ front: [], back: [] });
   };
 
-  const writeField = (page: number, key: string, label: string, position: Position) => (
+  const writeField = (key: string, label: string, position: Position) => (
     <label className="worksheet-writing-zone" key={key} style={positionStyle(position)}>
       <span className="worksheet-sr-only">{label}</span>
       <textarea
@@ -218,13 +219,16 @@ export function FillableWorksheet({ resource, onBack }: { resource: OfficialReso
       style={positionStyle(position)}
       aria-label={label}
       aria-pressed={selected}
-      onClick={() => toggle(group, value)}
+      onClick={() => {
+        if (group === "optOut") chooseNotToMark();
+        else toggle(group, value);
+      }}
     >
       <span className="worksheet-choice-mark" aria-hidden="true">{selected ? "✓" : ""}</span>
     </button>
   );
 
-  const markMap = (side: "front" | "back", event: React.PointerEvent<HTMLButtonElement>) => {
+  const markMap = (side: "front" | "back", event: PointerEvent<HTMLButtonElement>) => {
     const bounds = event.currentTarget.getBoundingClientRect();
     if (!bounds.width || !bounds.height) return;
     const x = Math.max(0, Math.min(100, ((event.clientX - bounds.left) / bounds.width) * 100));
@@ -233,7 +237,7 @@ export function FillableWorksheet({ resource, onBack }: { resource: OfficialReso
   };
 
   const mapControl = (side: "front" | "back", label: string, position: Position) => (
-    <React.Fragment key={side}>
+    <Fragment key={side}>
       <button
         type="button"
         className="worksheet-map-target"
@@ -258,7 +262,7 @@ export function FillableWorksheet({ resource, onBack }: { resource: OfficialReso
           }}
         >×</button>
       ))}
-    </React.Fragment>
+    </Fragment>
   );
 
   const overlaysForPage = (page: number) => {
@@ -294,7 +298,7 @@ export function FillableWorksheet({ resource, onBack }: { resource: OfficialReso
           {signalAreas}
           {otherArea}
           {optOut}
-          {writeField(2, "otherSensation", "Outra sensação — escrever aqui é opcional", { left: 22, top: 72.8, width: 22.5, height: 4.2 })}
+          {writeField("otherSensation", "Outra sensação — escrever aqui é opcional", { left: 22, top: 72.8, width: 22.5, height: 4.2 })}
         </>
       );
     }
@@ -302,8 +306,8 @@ export function FillableWorksheet({ resource, onBack }: { resource: OfficialReso
     if (resource.id === "REC-07" && page === 1) {
       return (
         <>
-          {writeField(1, "activity", "O que eu escolho fazer ou experimentar?", { left: 30.5, top: 23.5, width: 60.2, height: 21.8 })}
-          {writeField(1, "firstStep", "Qual pode ser meu primeiro passo?", { left: 30.5, top: 64.3, width: 60.2, height: 17.8 })}
+          {writeField("activity", "O que eu escolho fazer ou experimentar?", { left: 30.5, top: 23.5, width: 60.2, height: 21.8 })}
+          {writeField("firstStep", "Qual pode ser meu primeiro passo?", { left: 30.5, top: 64.3, width: 60.2, height: 17.8 })}
         </>
       );
     }
@@ -326,10 +330,10 @@ export function FillableWorksheet({ resource, onBack }: { resource: OfficialReso
       return (
         <>
           {difficult.map((option, index) => chooseArea("difficult", option, option, difficultPositions[index]))}
-          {writeField(2, "difficultOther", "Espaço para desenho ou outra ideia", { left: 26, top: 82.8, width: 65, height: 4 })}
-          {writeField(2, "support", "Quem ou o que pode me apoiar?", { left: 26.5, top: 52, width: 64, height: 4 })}
+          {writeField("difficultOther", "Espaço para desenho ou outra ideia", { left: 26, top: 82.8, width: 65, height: 4 })}
+          {writeField("support", "Quem ou o que pode me apoiar?", { left: 26.5, top: 52, width: 64, height: 4 })}
           {sharing.map((option, index) => chooseArea("sharing", option, option, sharingPositions[index]))}
-          {writeField(2, "shareOther", "Minha ideia pode ser outra", { left: 28, top: 82.2, width: 64, height: 4.4 })}
+          {writeField("shareOther", "Minha ideia pode ser outra", { left: 28, top: 82.2, width: 64, height: 4.4 })}
         </>
       );
     }
@@ -337,9 +341,9 @@ export function FillableWorksheet({ resource, onBack }: { resource: OfficialReso
     if (resource.id === "REC-32" && page === 1) {
       return (
         <>
-          {writeField(1, "start", "Começo — o que escolho experimentar primeiro?", { left: 8, top: 31.8, width: 84, height: 9 })}
-          {writeField(1, "middle", "Meio — que passo ou apoio pode vir depois?", { left: 8, top: 54.6, width: 84, height: 9 })}
-          {writeField(1, "end", "Fim ou pausa — como quero continuar, mudar ou terminar?", { left: 8, top: 77.4, width: 84, height: 9 })}
+          {writeField("start", "Começo — o que escolho experimentar primeiro?", { left: 8, top: 31.8, width: 84, height: 9 })}
+          {writeField("middle", "Meio — que passo ou apoio pode vir depois?", { left: 8, top: 54.6, width: 84, height: 9 })}
+          {writeField("end", "Fim ou pausa — como quero continuar, mudar ou terminar?", { left: 8, top: 77.4, width: 84, height: 9 })}
         </>
       );
     }
@@ -355,7 +359,7 @@ export function FillableWorksheet({ resource, onBack }: { resource: OfficialReso
       return (
         <>
           {supports.map((option, index) => chooseArea("supports", option, option, supportPositions[index], true))}
-          {writeField(2, "myIdea", "Minha ideia pode ser outra", { left: 5.7, top: 52, width: 88.6, height: 26.2 })}
+          {writeField("myIdea", "Minha ideia pode ser outra", { left: 5.7, top: 52, width: 88.6, height: 26.2 })}
         </>
       );
     }
@@ -425,7 +429,7 @@ export function FillableWorksheet({ resource, onBack }: { resource: OfficialReso
   );
 }
 
-function positionStyle(position: Position): React.CSSProperties {
+function positionStyle(position: Position): CSSProperties {
   return {
     left: position.left + "%",
     top: position.top + "%",
