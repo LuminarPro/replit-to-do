@@ -67,7 +67,7 @@ function useSoundEngine() {
     } catch {
       // Áudio é opcional; indisponibilidade do navegador não interrompe a rodada.
     }
-  };
+  }, []);
 }
 
 function makeTargets(mode: GameMode, reversed: boolean, version: number): Target[] {
