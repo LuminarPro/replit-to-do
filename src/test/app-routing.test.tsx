@@ -17,4 +17,14 @@ describe("App routing", () => {
       expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
     },
   );
+
+  it("matches the Freio Rápido game outside the bonus-list layout", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+
+    const matches = router.matchRoutes("/bonus/freio-rapido");
+    const routeIds = matches.map((match) => match.routeId);
+
+    expect(routeIds.at(-1)).toBe("/bonus_/freio-rapido");
+    expect(routeIds).not.toContain("/bonus");
+  });
 });
