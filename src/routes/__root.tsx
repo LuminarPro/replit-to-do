@@ -4,6 +4,7 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useRouterState,
   HeadContent,
   Scripts,
   type ErrorComponentProps,
@@ -73,13 +74,16 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const pathname = useRouterState({ select: (state) => state.location.pathname });
   return <QueryClientProvider client={queryClient}>
-    <div className="app-frame min-h-screen">
-      <SiteHeader />
-      <div className="app-main min-w-0">
-        <Outlet />
-        <SiteFooter />
+    {pathname === "/entrar" ? <Outlet /> : (
+      <div className="app-frame min-h-screen">
+        <SiteHeader />
+        <div className="app-main min-w-0">
+          <Outlet />
+          <SiteFooter />
+        </div>
       </div>
-    </div>
+    )}
   </QueryClientProvider>;
 }
