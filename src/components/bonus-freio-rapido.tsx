@@ -95,10 +95,11 @@ export function BonusFreioRapido() {
   const [heldCount, setHeldCount] = useState(0);
   const [holdProgress, setHoldProgress] = useState(0);
   const [feedback, setFeedback] = useState("");
-  const [targets, setTargets] = useState<Target[]>([]);
+  const targets = makeTargets(mode, reversed, round);
   const touchedBlocked = useRef(new Set<number>());
   const switchTriggered = useRef(false);
   const holdTimer = useRef<number | null>(null);
+  const ruleResumeTimer = useRef<number | null>(null);
   const holdStart = useRef<number | null>(null);
   const playTone = useSoundEngine();
   const remaining = Math.max(0, 45 - elapsed);
@@ -107,28 +108,31 @@ export function BonusFreioRapido() {
 
   useEffect(() => {
     if (phase !== "playing") return;
-    const clock = window.setInterval(() => setElapsed((current) => {
-      if (current >= 44) {
+    const clock = window.setTimeout(() => {
+      if (elapsed >= 44) {
+        setElapsed(45);
         setPhase("complete");
         if (soundOn) playTone("finish");
-        return 45;
+      } else {
+        setElapsed(elapsed + 1);
       }
-      return current + 1;
-    }), 1000);
-    return () => window.clearInterval(clock);
-  }, [phase, soundOn, playTone]);
+    }, 1000);
+    return () => window.clearTimeout(clock);
+  }, [elapsed, phase, soundOn, playTone]);
 
   useEffect(() => {
     if (phase !== "playing" || mode !== "troca" || switchTriggered.current || elapsed < 22) return;
     switchTriggered.current = true;
-    setReversed(true);
-    setRulePause(true);
-    setFeedback("Atenção: a regra virou!");
-    const timer = window.setTimeout(() => {
-      setRulePause(false);
-      setFeedback("");
-    }, 1500);
-    return () => window.clearTimeout(timer);
+    ruleResumeTimer.current = window.setTimeout(() => {
+      setReversed(true);
+      setRulePause(true);
+      setFeedback("Atenção: a regra virou!");
+      ruleResumeTimer.current = window.setTimeout(() => {
+        setRulePause(false);
+        setFeedback("");
+        ruleResumeTimer.current = null;
+      }, 1500);
+    }, 0);
   }, [elapsed, mode, phase]);
 
   useEffect(() => {
@@ -139,11 +143,6 @@ export function BonusFreioRapido() {
     }, currentAge.interval);
     return () => window.clearInterval(refresh);
   }, [currentAge.interval, mode, phase, rulePause]);
-
-  useEffect(() => {
-    if (phase !== "playing" || mode === "segura" || rulePause) return;
-    setTargets(makeTargets(mode, reversed, round));
-  }, [mode, phase, reversed, round, rulePause]);
 
   useEffect(() => {
     if (phase !== "playing" || mode === "segura" || rulePause) return;
@@ -163,6 +162,7 @@ export function BonusFreioRapido() {
 
   useEffect(() => () => {
     if (holdTimer.current !== null) window.clearInterval(holdTimer.current);
+    if (ruleResumeTimer.current !== null) window.clearTimeout(ruleResumeTimer.current);
   }, []);
 
   const startRound = () => {
@@ -176,7 +176,6 @@ export function BonusFreioRapido() {
     setHeldCount(0);
     setHoldProgress(0);
     setFeedback("");
-    setTargets(makeTargets(mode, false, 0));
     setPhase("playing");
   };
 
@@ -254,7 +253,6 @@ export function BonusFreioRapido() {
   const resetToSetup = () => {
     setPhase("setup");
     setElapsed(0);
-    setTargets([]);
     setFeedback("");
   };
 
