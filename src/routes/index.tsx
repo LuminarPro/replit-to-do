@@ -9,10 +9,22 @@ import { StatusBadge } from "@/components/status-badge";
 import { bonuses, fronts, moments, officialMetrics, situations } from "@/data/toolbox";
 
 const situationArtwork: Record<string, { src: string; position?: string; sprite?: boolean }> = {
-  recusa: { src: "/interface-art/situation-shortcuts/situations-sprite.png", position: "0%", sprite: true },
-  frustracao: { src: "/interface-art/situation-shortcuts/situations-sprite.png", position: "50%", sprite: true },
+  recusa: {
+    src: "/interface-art/situation-shortcuts/situations-sprite.png",
+    position: "0%",
+    sprite: true,
+  },
+  frustracao: {
+    src: "/interface-art/situation-shortcuts/situations-sprite.png",
+    position: "50%",
+    sprite: true,
+  },
   "esperar-a-vez": { src: "/interface-art/situation-shortcuts/wait-turn.png" },
-  irritabilidade: { src: "/interface-art/situation-shortcuts/situations-sprite.png", position: "100%", sprite: true },
+  irritabilidade: {
+    src: "/interface-art/situation-shortcuts/situations-sprite.png",
+    position: "100%",
+    sprite: true,
+  },
   engajamento: { src: "/interface-art/situation-shortcuts/engagement.png" },
   alternativa: { src: "/interface-art/situation-shortcuts/alternative.png" },
 };
@@ -32,12 +44,14 @@ export const Route = createFileRoute("/")({
       { title: "TOD | Caixa de Ferramentas Terapêuticas" },
       {
         name: "description",
-        content: "Conheça a estrutura inicial da Caixa de Ferramentas Terapêuticas TOD: cinco frentes, recursos, guias profissionais e bônus em preparação.",
+        content:
+          "Conheça a estrutura inicial da Caixa de Ferramentas Terapêuticas TOD: cinco frentes, recursos, guias profissionais e bônus em preparação.",
       },
       { property: "og:title", content: "TOD | Caixa de Ferramentas Terapêuticas" },
       {
         property: "og:description",
-        content: "Uma apresentação provisória da estrutura TOD, com conteúdos em produção e revisão.",
+        content:
+          "Uma apresentação provisória da estrutura TOD, com conteúdos em produção e revisão.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -61,13 +75,25 @@ function HomePage() {
               <br />
               <span className="relative inline-block text-coral-dark">
                 Muitas possibilidades.
-                <svg viewBox="0 0 420 16" className="absolute -bottom-2 left-0 w-full text-coral" preserveAspectRatio="none" aria-hidden="true">
-                  <path d="M3 11c100-8 251-9 414-3" stroke="currentColor" strokeWidth="4" strokeLinecap="round" fill="none" />
+                <svg
+                  viewBox="0 0 420 16"
+                  className="absolute -bottom-2 left-0 w-full text-coral"
+                  preserveAspectRatio="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M3 11c100-8 251-9 414-3"
+                    stroke="currentColor"
+                    strokeWidth="4"
+                    strokeLinecap="round"
+                    fill="none"
+                  />
                 </svg>
               </span>
             </h1>
             <p className="mt-8 max-w-[540px] text-base leading-7 text-muted-foreground sm:text-lg sm:leading-8">
-              Conheça a estrutura inicial da Caixa de Ferramentas Terapêuticas TOD: recursos, guias profissionais e bônus em produção e revisão.
+              Conheça a estrutura inicial da Caixa de Ferramentas Terapêuticas TOD: recursos, guias
+              profissionais e bônus em produção e revisão.
             </p>
             <div className="mt-8 flex flex-col gap-3 min-[420px]:flex-row">
               <Link
@@ -98,8 +124,12 @@ function HomePage() {
               className={`py-7 sm:py-9 ${index % 2 === 1 ? "border-l border-foreground/10 pl-5 sm:pl-8" : ""} ${index > 1 ? "border-t border-foreground/10 lg:border-t-0" : ""} ${index > 0 ? "lg:border-l lg:border-foreground/10 lg:pl-8" : ""}`}
             >
               <div className="flex items-baseline gap-2">
-                <strong className="font-display text-4xl font-semibold tracking-[-0.05em] text-foreground sm:text-5xl">{metric.value}</strong>
-                <span className="text-xs font-bold uppercase tracking-[0.1em] text-coral-dark">oficial</span>
+                <strong className="font-display text-4xl font-semibold tracking-[-0.05em] text-foreground sm:text-5xl">
+                  {metric.value}
+                </strong>
+                <span className="text-xs font-bold uppercase tracking-[0.1em] text-coral-dark">
+                  oficial
+                </span>
               </div>
               <p className="mt-2 text-sm font-bold capitalize text-foreground">{metric.label}</p>
               <p className="mt-1 text-[11px] text-muted-foreground sm:text-xs">{metric.detail}</p>
@@ -127,12 +157,19 @@ function HomePage() {
                   <span className="flex size-10 items-center justify-center rounded-full border border-foreground/15 text-foreground">
                     <CalendarRange className="size-4" aria-hidden="true" />
                   </span>
-                  <span className="text-xs font-bold tracking-[0.15em] text-foreground/35">0{index + 1}</span>
+                  <span className="text-xs font-bold tracking-[0.15em] text-foreground/35">
+                    0{index + 1}
+                  </span>
                 </div>
                 <div className="mt-8">
                   <div className="flex items-center justify-between gap-4">
-                    <h3 className="font-display text-3xl tracking-[-0.035em] text-foreground">{moment.label}</h3>
-                    <ArrowUpRight className="size-5 text-coral-dark transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" aria-hidden="true" />
+                    <h3 className="font-display text-3xl tracking-[-0.035em] text-foreground">
+                      {moment.label}
+                    </h3>
+                    <ArrowUpRight
+                      className="size-5 text-coral-dark transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"
+                      aria-hidden="true"
+                    />
                   </div>
                   <p className="mt-2 text-sm text-muted-foreground">{moment.description}</p>
                 </div>
@@ -151,7 +188,10 @@ function HomePage() {
           />
           <div className="mb-6 flex items-start gap-3 rounded-2xl border border-foreground/10 bg-paper p-4 text-sm leading-6 text-muted-foreground">
             <Info className="mt-1 size-4 shrink-0 text-coral-dark" aria-hidden="true" />
-            <p>Estes atalhos funcionam somente como filtros de catálogo e nunca como recomendação clínica.</p>
+            <p>
+              Estes atalhos funcionam somente como filtros de catálogo e nunca como recomendação
+              clínica.
+            </p>
           </div>
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
             {situations.map((situation) => {
@@ -166,21 +206,41 @@ function HomePage() {
                   className="group relative flex min-h-[176px] flex-col overflow-hidden rounded-[22px] border border-foreground/10 bg-paper p-4 transition-all duration-300 hover:-translate-y-1 hover:border-coral/40 hover:shadow-soft focus-visible:z-10 sm:min-h-[184px] sm:rounded-[24px] sm:p-5"
                 >
                   <div className="flex items-start justify-between">
-                    <span className={`relative grid size-14 shrink-0 place-items-center overflow-hidden rounded-[20px] p-1 ${situationTones[situation.id] ?? "bg-secondary text-foreground"}`} aria-hidden="true">
+                    <span
+                      className={`relative grid size-14 shrink-0 place-items-center overflow-hidden rounded-[20px] p-1 ${situationTones[situation.id] ?? "bg-secondary text-foreground"}`}
+                      aria-hidden="true"
+                    >
                       {artwork.sprite ? (
                         <span
                           className="absolute inset-1 rounded-[15px] bg-no-repeat"
-                          style={{ backgroundImage: `url("${artwork.src}")`, backgroundSize: "300% 100%", backgroundPosition: `${artwork.position} center` }}
+                          style={{
+                            backgroundImage: `url("${artwork.src}")`,
+                            backgroundSize: "300% 100%",
+                            backgroundPosition: `${artwork.position} center`,
+                          }}
                         />
                       ) : (
-                        <img src={artwork.src} alt="" loading="lazy" decoding="async" className="size-full rounded-[15px] bg-paper/60 object-contain" />
+                        <img
+                          src={artwork.src}
+                          alt=""
+                          loading="lazy"
+                          decoding="async"
+                          className="size-full rounded-[15px] bg-paper/60 object-contain"
+                        />
                       )}
                     </span>
-                    <ArrowUpRight className="mt-1 size-4 text-foreground/35 transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-coral-dark" aria-hidden="true" />
+                    <ArrowUpRight
+                      className="mt-1 size-4 text-foreground/35 transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-coral-dark"
+                      aria-hidden="true"
+                    />
                   </div>
                   <div className="mt-auto pt-4">
-                    <h3 className="text-sm font-bold leading-snug text-foreground">{situation.label}</h3>
-                    <p className="mt-1.5 text-[11px] font-medium text-muted-foreground">Explorar materiais</p>
+                    <h3 className="text-sm font-bold leading-snug text-foreground">
+                      {situation.label}
+                    </h3>
+                    <p className="mt-1.5 text-[11px] font-medium text-muted-foreground">
+                      Explorar materiais
+                    </p>
                   </div>
                 </Link>
               );
@@ -204,12 +264,17 @@ function HomePage() {
           />
           <div className="grid grid-cols-1 gap-3 min-[480px]:grid-cols-6 sm:gap-5 lg:grid-cols-12">
             {fronts.map((front, index) => {
-              const placement = index === 3
-                ? "min-[480px]:col-span-3 min-[740px]:col-span-2 min-[740px]:col-start-2 lg:col-span-4 lg:col-start-3"
-                : index === 4
-                  ? "min-[480px]:col-span-3 min-[480px]:col-start-4 min-[740px]:col-span-2 min-[740px]:col-start-4 lg:col-span-4 lg:col-start-7"
-                  : "min-[480px]:col-span-3 min-[740px]:col-span-2 lg:col-span-4";
-              return <div key={front.id} className={placement}><FrontCard front={front} /></div>;
+              const placement =
+                index === 3
+                  ? "min-[480px]:col-span-3 min-[740px]:col-span-2 min-[740px]:col-start-2 lg:col-span-4 lg:col-start-3"
+                  : index === 4
+                    ? "min-[480px]:col-span-3 min-[480px]:col-start-4 min-[740px]:col-span-2 min-[740px]:col-start-4 lg:col-span-4 lg:col-start-7"
+                    : "min-[480px]:col-span-3 min-[740px]:col-span-2 lg:col-span-4";
+              return (
+                <div key={front.id} className={placement}>
+                  <FrontCard front={front} />
+                </div>
+              );
             })}
           </div>
         </div>
@@ -218,18 +283,23 @@ function HomePage() {
       <section className="border-t border-foreground/10 bg-paper section-space">
         <div className="mx-auto w-full max-w-[1280px] px-5 sm:px-8 lg:px-12">
           <SectionHeading
-            eyebrow="Seis bônus"
+            eyebrow="Bônus"
             title="Uma estrutura reservada para o que vem depois."
-            description="As seis coleções têm nomes oficiais e capas próprias; seus conteúdos continuam sujeitos às revisões e à liberação comercial."
+            description="As coleções têm nomes oficiais e capas próprias; seus conteúdos continuam sujeitos às revisões e à liberação comercial."
             action={
-              <Link to="/bonus" className="inline-flex items-center gap-2 text-sm font-bold text-foreground underline decoration-coral decoration-2 underline-offset-8">
+              <Link
+                to="/bonus"
+                className="inline-flex items-center gap-2 text-sm font-bold text-foreground underline decoration-coral decoration-2 underline-offset-8"
+              >
                 Ver página de bônus
                 <ArrowRight className="size-4" aria-hidden="true" />
               </Link>
             }
           />
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {bonuses.map((bonus) => <BonusCard key={bonus.id} bonus={bonus} />)}
+            {bonuses.map((bonus) => (
+              <BonusCard key={bonus.id} bonus={bonus} />
+            ))}
           </div>
         </div>
       </section>
@@ -237,9 +307,16 @@ function HomePage() {
       <section className="px-5 py-12 sm:px-8 sm:py-16 lg:px-12">
         <div className="mx-auto flex w-full max-w-[1180px] flex-col items-start justify-between gap-6 rounded-[28px] border border-foreground/10 bg-coral-soft p-7 sm:p-10 md:flex-row md:items-center">
           <div className="max-w-2xl">
-            <p className="text-xs font-bold uppercase tracking-[0.16em] text-coral-dark">Transparência editorial</p>
-            <h2 className="mt-3 font-display text-2xl leading-tight tracking-[-0.03em] text-foreground sm:text-3xl">Nenhum conteúdo terapêutico está liberado nesta versão.</h2>
-            <p className="mt-3 text-sm leading-6 text-muted-foreground">Esta fundação apresenta somente navegação, estrutura e estados de produção. Não há liberação comercial.</p>
+            <p className="text-xs font-bold uppercase tracking-[0.16em] text-coral-dark">
+              Transparência editorial
+            </p>
+            <h2 className="mt-3 font-display text-2xl leading-tight tracking-[-0.03em] text-foreground sm:text-3xl">
+              Nenhum conteúdo terapêutico está liberado nesta versão.
+            </h2>
+            <p className="mt-3 text-sm leading-6 text-muted-foreground">
+              Esta fundação apresenta somente navegação, estrutura e estados de produção. Não há
+              liberação comercial.
+            </p>
           </div>
           <StatusBadge>Conteúdo em revisão</StatusBadge>
         </div>

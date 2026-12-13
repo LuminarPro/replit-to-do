@@ -7,7 +7,7 @@ import { routeTree } from "@/routeTree.gen";
 // Match routes without running loaders or rendering: loaders may need a server or
 // network the test run lacks, and jsdom never loads the stylesheets React waits on.
 describe("App routing", () => {
-  it.each(["/", "/recursos", "/guias-profissionais", "/bonus", "/demonstracoes"])(
+  it.each(["/", "/recursos", "/guias-profissionais", "/bonus"])(
     "matches the content page for %s instead of falling back to not found",
     (path) => {
       const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
@@ -17,14 +17,4 @@ describe("App routing", () => {
       expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
     },
   );
-
-  it("matches the Freio Rápido game outside the bonus-list layout", () => {
-    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
-
-    const matches = router.matchRoutes("/bonus/freio-rapido");
-    const routeIds = matches.map((match) => match.routeId);
-
-    expect(routeIds.at(-1)).toBe("/bonus_/freio-rapido");
-    expect(routeIds).not.toContain("/bonus");
-  });
 });

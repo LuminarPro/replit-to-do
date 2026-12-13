@@ -11,11 +11,9 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as BonusRouteImport } from './routes/bonus'
-import { Route as DemonstracoesRouteImport } from './routes/demonstracoes'
 import { Route as EntrarRouteImport } from './routes/entrar'
 import { Route as GuiasProfissionaisRouteImport } from './routes/guias-profissionais'
 import { Route as RecursosRouteImport } from './routes/recursos'
-import { Route as BonusFreioRapidoRouteImport } from './routes/bonus_.freio-rapido'
 import { Route as DesignSystemPreviewRouteImport } from './routes/design-system.preview'
 
 const IndexRoute = IndexRouteImport.update({
@@ -26,11 +24,6 @@ const IndexRoute = IndexRouteImport.update({
 const BonusRoute = BonusRouteImport.update({
   id: '/bonus',
   path: '/bonus',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const DemonstracoesRoute = DemonstracoesRouteImport.update({
-  id: '/demonstracoes',
-  path: '/demonstracoes',
   getParentRoute: () => rootRouteImport,
 } as any)
 const EntrarRoute = EntrarRouteImport.update({
@@ -48,11 +41,6 @@ const RecursosRoute = RecursosRouteImport.update({
   path: '/recursos',
   getParentRoute: () => rootRouteImport,
 } as any)
-const BonusFreioRapidoRoute = BonusFreioRapidoRouteImport.update({
-  id: '/bonus_/freio-rapido',
-  path: '/bonus/freio-rapido',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const DesignSystemPreviewRoute = DesignSystemPreviewRouteImport.update({
   id: '/design-system/preview',
   path: '/design-system/preview',
@@ -62,32 +50,26 @@ const DesignSystemPreviewRoute = DesignSystemPreviewRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/bonus': typeof BonusRoute
-  '/demonstracoes': typeof DemonstracoesRoute
   '/entrar': typeof EntrarRoute
   '/guias-profissionais': typeof GuiasProfissionaisRoute
   '/recursos': typeof RecursosRoute
-  '/bonus/freio-rapido': typeof BonusFreioRapidoRoute
   '/design-system/preview': typeof DesignSystemPreviewRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/bonus': typeof BonusRoute
-  '/demonstracoes': typeof DemonstracoesRoute
   '/entrar': typeof EntrarRoute
   '/guias-profissionais': typeof GuiasProfissionaisRoute
   '/recursos': typeof RecursosRoute
-  '/bonus/freio-rapido': typeof BonusFreioRapidoRoute
   '/design-system/preview': typeof DesignSystemPreviewRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/bonus': typeof BonusRoute
-  '/demonstracoes': typeof DemonstracoesRoute
   '/entrar': typeof EntrarRoute
   '/guias-profissionais': typeof GuiasProfissionaisRoute
   '/recursos': typeof RecursosRoute
-  '/bonus_/freio-rapido': typeof BonusFreioRapidoRoute
   '/design-system/preview': typeof DesignSystemPreviewRoute
 }
 export interface FileRouteTypes {
@@ -95,42 +77,34 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/bonus'
-    | '/demonstracoes'
     | '/entrar'
     | '/guias-profissionais'
     | '/recursos'
-    | '/bonus/freio-rapido'
     | '/design-system/preview'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/bonus'
-    | '/demonstracoes'
     | '/entrar'
     | '/guias-profissionais'
     | '/recursos'
-    | '/bonus/freio-rapido'
     | '/design-system/preview'
   id:
     | '__root__'
     | '/'
     | '/bonus'
-    | '/demonstracoes'
     | '/entrar'
     | '/guias-profissionais'
     | '/recursos'
-    | '/bonus_/freio-rapido'
     | '/design-system/preview'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   BonusRoute: typeof BonusRoute
-  DemonstracoesRoute: typeof DemonstracoesRoute
   EntrarRoute: typeof EntrarRoute
   GuiasProfissionaisRoute: typeof GuiasProfissionaisRoute
   RecursosRoute: typeof RecursosRoute
-  BonusFreioRapidoRoute: typeof BonusFreioRapidoRoute
   DesignSystemPreviewRoute: typeof DesignSystemPreviewRoute
 }
 
@@ -148,13 +122,6 @@ declare module '@tanstack/react-router' {
       path: '/bonus'
       fullPath: '/bonus'
       preLoaderRoute: typeof BonusRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/demonstracoes': {
-      id: '/demonstracoes'
-      path: '/demonstracoes'
-      fullPath: '/demonstracoes'
-      preLoaderRoute: typeof DemonstracoesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/entrar': {
@@ -178,13 +145,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RecursosRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/bonus_/freio-rapido': {
-      id: '/bonus_/freio-rapido'
-      path: '/bonus/freio-rapido'
-      fullPath: '/bonus/freio-rapido'
-      preLoaderRoute: typeof BonusFreioRapidoRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/design-system/preview': {
       id: '/design-system/preview'
       path: '/design-system/preview'
@@ -198,11 +158,9 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   BonusRoute: BonusRoute,
-  DemonstracoesRoute: DemonstracoesRoute,
   EntrarRoute: EntrarRoute,
   GuiasProfissionaisRoute: GuiasProfissionaisRoute,
   RecursosRoute: RecursosRoute,
-  BonusFreioRapidoRoute: BonusFreioRapidoRoute,
   DesignSystemPreviewRoute: DesignSystemPreviewRoute,
 }
 export const routeTree = rootRouteImport

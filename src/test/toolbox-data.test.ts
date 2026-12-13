@@ -4,7 +4,7 @@ import { bonuses, fronts, moments, officialMetrics, situations } from "@/data/to
 
 describe("Estrutura oficial TOD", () => {
   it("mantém os quatro indicadores oficiais", () => {
-    expect(officialMetrics.map((metric) => metric.value)).toEqual([40, 40, 5, 6]);
+    expect(officialMetrics.map((metric) => metric.value)).toEqual([40, 40, 5, 5]);
     expect(officialMetrics.map((metric) => metric.label)).toEqual([
       "recursos",
       "guias profissionais",
@@ -14,23 +14,33 @@ describe("Estrutura oficial TOD", () => {
   });
 
   it("mantém os três momentos de navegação", () => {
-    expect(moments.map((moment) => moment.label)).toEqual(["Antes da sessão", "Durante a sessão", "Depois da sessão"]);
+    expect(moments.map((moment) => moment.label)).toEqual([
+      "Antes da sessão",
+      "Durante a sessão",
+      "Depois da sessão",
+    ]);
   });
 
   it("mantém exatamente seis atalhos provisórios de situação", () => {
     expect(situations).toHaveLength(6);
-    expect(situations.map((situation) => situation.id)).toEqual(["recusa", "frustracao", "esperar-a-vez", "irritabilidade", "engajamento", "alternativa"]);
+    expect(situations.map((situation) => situation.id)).toEqual([
+      "recusa",
+      "frustracao",
+      "esperar-a-vez",
+      "irritabilidade",
+      "engajamento",
+      "alternativa",
+    ]);
   });
 
-  it("mantém exatamente seis bônus sem nomes comerciais inventados", () => {
-    expect(bonuses).toHaveLength(6);
+  it("mantém os cinco bônus definidos sem nomes comerciais inventados", () => {
+    expect(bonuses).toHaveLength(5);
     expect(bonuses.map((bonus) => bonus.label)).toEqual([
       "Kit Plano B",
       "Kit Planejamento de Sessões TOD",
       "Mapa das Pequenas Conquistas",
       "Kit Devolutivas TOD",
       "Kit Da Sessão para Casa",
-      "Desafio Freio Rápido",
     ]);
   });
 

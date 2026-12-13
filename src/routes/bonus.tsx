@@ -9,9 +9,15 @@ export const Route = createFileRoute("/bonus")({
   head: () => ({
     meta: [
       { title: "Bônus interativos e coleções | TOD" },
-      { name: "description", content: "Explore as coleções complementares da Caixa de Ferramentas Terapêuticas TOD e conheça o jogo interativo Desafio Freio Rápido." },
+      {
+        name: "description",
+        content: "Explore as coleções complementares da Caixa de Ferramentas Terapêuticas TOD.",
+      },
       { property: "og:title", content: "Bônus interativos e coleções | TOD" },
-      { property: "og:description", content: "Coleções complementares e o jogo interativo Desafio Freio Rápido." },
+      {
+        property: "og:description",
+        content: "Coleções complementares da Caixa de Ferramentas Terapêuticas TOD.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -23,9 +29,9 @@ function BonusPage() {
   return (
     <main id="topo">
       <PageIntro
-        eyebrow="Seis bônus oficiais"
+        eyebrow="Bônus oficiais"
         title="Materiais para ampliar a sessão."
-        description="Explore as coleções complementares. O Desafio Freio Rápido já pode ser aberto como experiência interativa; as demais coleções seguem em preparação."
+        description="Explore as coleções complementares da biblioteca profissional."
       >
         <Link to="/" className="inline-flex items-center gap-2 text-sm font-bold text-foreground">
           <ArrowLeft className="size-4" aria-hidden="true" />
@@ -35,7 +41,9 @@ function BonusPage() {
       <section className="section-space">
         <div className="mx-auto w-full max-w-[1100px] px-5 sm:px-8 lg:px-12">
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {bonuses.map((bonus) => <BonusCard key={bonus.id} bonus={bonus} />)}
+            {bonuses.map((bonus) => (
+              <BonusCard key={bonus.id} bonus={bonus} />
+            ))}
           </div>
         </div>
       </section>
