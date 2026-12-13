@@ -50,7 +50,8 @@ function isH3SwallowedErrorBody(body: string): boolean {
 }
 
 function isPublicAssetPath(pathname: string): boolean {
-  return pathname === "/favicon.ico"
+  return pathname === "/entrar"
+    || pathname === "/favicon.ico"
     || pathname === "/robots.txt"
     || pathname === "/assets"
     || pathname.startsWith("/assets/")
@@ -81,7 +82,7 @@ export default {
       if (!isPublicAssetPath(pathname) && !(await homologationWorker.isAuthenticated(request, runtimeEnv))) {
         return new Response(null, {
           status: 303,
-          headers: { location: "/homologacao", "cache-control": "private, no-store" },
+          headers: { location: "/entrar", "cache-control": "private, no-store" },
         });
       }
       const handler = await getServerEntry();
