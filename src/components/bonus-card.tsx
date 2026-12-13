@@ -14,8 +14,8 @@ export function BonusCard({ bonus }: { bonus: Bonus }) {
       className="group block overflow-hidden rounded-[24px] border border-foreground/10 bg-paper transition-colors hover:border-coral/50"
       aria-label={interactive ? "Abrir o jogo Desafio Freio Rápido" : "Ver a coleção " + bonus.label}
     >
-      <div className="flex aspect-[1.75] items-center justify-center bg-secondary/45 p-4">
-        <img src={"/interface-art/" + bonus.artwork} alt={"Capa oficial de " + bonus.label} className="h-full w-full object-contain" width={560} height={320} loading="lazy" />
+      <div className="flex aspect-[1.75] items-center justify-center overflow-hidden bg-secondary/45">
+        <img src={"/interface-art/" + bonus.artwork + "?v=bonus-20261213"} alt={"Capa oficial de " + bonus.label} className="h-full w-full object-cover" width={840} height={480} loading="lazy" />
       </div>
       <div className="p-5 sm:p-6">
         <div className="flex items-center justify-between gap-3">
