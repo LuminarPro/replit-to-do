@@ -75,8 +75,8 @@ function makeTargets(mode: GameMode, reversed: boolean, version: number): Target
   const allowed: TargetKind[] = mode === "troca" && reversed ? ["shield", "hand"] : ["star", "sun"];
   const blocked: TargetKind[] = mode === "troca" && reversed ? ["star", "sun"] : ["shield", "hand"];
   const choices: TargetKind[] = version % 2 === 0
-    ? [allowed[0], blocked[0], allowed[1], blocked[1]]
-    : [blocked[0], allowed[1], blocked[1], allowed[0]];
+    ? [allowed[0]!, blocked[0]!, allowed[1]!, blocked[1]!]
+    : [blocked[0]!, allowed[1]!, blocked[1]!, allowed[0]!];
   return choices.map((kind, id) => ({ id, kind }));
 }
 
@@ -210,7 +210,7 @@ export function BonusFreioRapido() {
 
   const beginHold = (event?: PointerEvent<HTMLButtonElement>) => {
     if (!isPlaying || mode !== "segura" || holdTimer.current !== null) return;
-    if (event && event.pointerType !== "keyboard") {
+    if (event) {
       try { event.currentTarget.setPointerCapture(event.pointerId); } catch { /* captura pode não estar disponível */ }
     }
     holdStart.current = Date.now();
