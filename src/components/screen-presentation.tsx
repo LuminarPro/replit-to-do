@@ -83,6 +83,7 @@ export function ScreenPresentation({ resource, onBack }: { resource: OfficialRes
   const stageRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const currentTask = useRef<RenderTask | null>(null);
+  const renderQueue = useRef<Promise<void>>(Promise.resolve());
   const isInteractiveWheel = resource.id === "REC-13";
   const isInteractiveSelector = ["REC-10", "REC-13", "REC-27"].includes(resource.id);
 
@@ -131,54 +132,71 @@ export function ScreenPresentation({ resource, onBack }: { resource: OfficialRes
     let disposed = false;
     let task: RenderTask | null = null;
     let retrying = false;
-    const renderPage = async () => {
-      const stage = stageRef.current;
-      const canvas = canvasRef.current;
-      if (!stage || !canvas || stage.clientWidth < 40) return;
-      task?.cancel();
-      currentTask.current?.cancel();
-      setRendering(true);
-      setError("");
-      setCanvasSize(null);
-      try {
-        const page = await pdf.getPage(pageNumber);
+    const renderPage = () => {
+      const queuedRender = renderQueue.current.catch(() => undefined).then(async () => {
         if (disposed) return;
-        const baseViewport = page.getViewport({ scale: 1 });
-        const logicalScale = Math.min((stage.clientWidth - 28) / baseViewport.width, 2.3) * zoom;
-        const maxPixels = 14_000_000;
-        const requestedRatio = Math.min(Math.max(window.devicePixelRatio || 1, 1), 1.5);
-        const ratioLimit = Math.sqrt(maxPixels / (baseViewport.width * baseViewport.height * logicalScale * logicalScale));
-        const pixelRatio = Math.min(requestedRatio, ratioLimit);
-        const logicalViewport = page.getViewport({ scale: logicalScale });
-        const draw = async (ratio: number) => {
-          const viewport = page.getViewport({ scale: logicalScale * ratio });
-          const context = canvas.getContext("2d");
-          if (!context || disposed) return;
-          canvas.width = Math.ceil(viewport.width);
-          canvas.height = Math.ceil(viewport.height);
-          canvas.style.width = logicalViewport.width + "px";
-          canvas.style.height = logicalViewport.height + "px";
-          task = page.render({ canvasContext: context, viewport });
-          currentTask.current = task;
-          await task.promise;
-        };
+        const stage = stageRef.current;
+        const canvas = canvasRef.current;
+        if (!stage || !canvas || stage.clientWidth < 40 || stage.clientHeight < 40) return;
+
+        task?.cancel();
+        currentTask.current?.cancel();
+        setRendering(true);
+        setError("");
+        setCanvasSize(null);
+
         try {
-          await draw(pixelRatio);
-        } catch (firstError) {
-          if (disposed || (firstError instanceof Error && firstError.name === "RenderingCancelledException")) throw firstError;
-          retrying = true;
-          await draw(Math.max(0.65, pixelRatio * 0.55));
+          const page = await pdf.getPage(pageNumber);
+          if (disposed) return;
+
+          const baseViewport = page.getViewport({ scale: 1 });
+          const style = window.getComputedStyle(stage);
+          const horizontalPadding = (Number.parseFloat(style.paddingLeft) || 0) + (Number.parseFloat(style.paddingRight) || 0);
+          const verticalPadding = (Number.parseFloat(style.paddingTop) || 0) + (Number.parseFloat(style.paddingBottom) || 0);
+          const availableWidth = Math.max(1, stage.clientWidth - horizontalPadding - 2);
+          const availableHeight = Math.max(1, stage.clientHeight - verticalPadding - 2);
+          const fitScale = Math.min(availableWidth / baseViewport.width, availableHeight / baseViewport.height, 2.3);
+          const logicalScale = fitScale * zoom;
+          const maxPixels = 14_000_000;
+          const requestedRatio = Math.min(Math.max(window.devicePixelRatio || 1, 1), 1.5);
+          const ratioLimit = Math.sqrt(maxPixels / (baseViewport.width * baseViewport.height * logicalScale * logicalScale));
+          const pixelRatio = Math.min(requestedRatio, ratioLimit);
+          const logicalViewport = page.getViewport({ scale: logicalScale });
+
+          const draw = async (ratio: number) => {
+            const viewport = page.getViewport({ scale: logicalScale * ratio });
+            const context = canvas.getContext("2d");
+            if (!context || disposed) return;
+            canvas.width = Math.ceil(viewport.width);
+            canvas.height = Math.ceil(viewport.height);
+            canvas.style.width = logicalViewport.width + "px";
+            canvas.style.height = logicalViewport.height + "px";
+            task = page.render({ canvasContext: context, viewport });
+            currentTask.current = task;
+            await task.promise;
+          };
+
+          try {
+            await draw(pixelRatio);
+          } catch (firstError) {
+            if (disposed || (firstError instanceof Error && firstError.name === "RenderingCancelledException")) throw firstError;
+            retrying = true;
+            await draw(Math.max(0.65, pixelRatio * 0.55));
+          }
+
+          if (!disposed) setCanvasSize({ width: logicalViewport.width, height: logicalViewport.height });
+        } catch (cause) {
+          if (!disposed && (!(cause instanceof Error) || cause.name !== "RenderingCancelledException")) {
+            setError(retrying ? "Não foi possível renderizar esta página. Tente reduzir a ampliação." : "Não foi possível exibir esta página do PDF.");
+          }
+        } finally {
+          if (!disposed) setRendering(false);
         }
-        if (!disposed) setCanvasSize({ width: logicalViewport.width, height: logicalViewport.height });
-      } catch (cause) {
-        if (!disposed && (!(cause instanceof Error) || cause.name !== "RenderingCancelledException")) {
-          setError(retrying ? "Não foi possível renderizar esta página. Tente reduzir a ampliação." : "Não foi possível exibir esta página do PDF.");
-        }
-      } finally {
-        if (!disposed) setRendering(false);
-      }
+      });
+      renderQueue.current = queuedRender;
+      void queuedRender;
     };
-    const observer = new ResizeObserver(() => void renderPage());
+    const observer = new ResizeObserver(() => renderPage());
     if (stageRef.current) observer.observe(stageRef.current);
     void renderPage();
     return () => {
@@ -242,7 +260,7 @@ export function ScreenPresentation({ resource, onBack }: { resource: OfficialRes
               <button type="button" onClick={() => void toggleFullscreen()} aria-label={fullscreen ? "Sair da tela cheia" : "Abrir em tela cheia"} className="inline-flex min-h-10 items-center gap-2 rounded-full bg-foreground px-4 text-xs font-bold text-background"><Maximize className="size-4" aria-hidden="true" /><span className="hidden sm:inline">{fullscreen ? "Sair da tela cheia" : "Tela cheia"}</span></button>
             </div>
           </div>
-          <div ref={stageRef} className="flex min-h-[55vh] max-h-[calc(100dvh-15rem)] justify-center overflow-auto bg-[#eae8e1] p-3 sm:p-6">
+          <div ref={stageRef} className="flex min-h-[55vh] max-h-[calc(100dvh-15rem)] justify-center overflow-hidden bg-[#eae8e1] p-3 sm:p-6">
             {loading && <p role="status" className="self-center text-sm text-muted-foreground">Abrindo o material oficial…</p>}
             {!loading && error && <p role="alert" className="self-center rounded-xl bg-white px-4 py-3 text-sm text-coral-dark">{error}</p>}
             {!loading && !error && (
