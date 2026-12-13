@@ -200,19 +200,6 @@ export function ScreenPresentation({ resource, onBack }: { resource: OfficialRes
     };
   }, [pdf, pageCount]);
 
-  const clearSelections = () => { setSelectedChoice(null); setSelectedSupports([]); };
-  const onChoiceKey = (event: KeyboardEvent<SVGPathElement | SVGRectElement>, id: string) => {
-    if (event.key === "Enter" || event.key === " ") {
-      event.preventDefault();
-      selectChoice(id);
-    }
-  };
-  const choiceLabel = (id: string) => wheelChoices.find((choice) => choice.id === id)?.label
-    ?? thermometerBands.find((choice) => choice.id === id)?.label
-    ?? thermometerNoChoice.find((choice) => choice.id === id)?.label
-    ?? actionChoices.find((choice) => choice.id === id)?.label
-    ?? "Possibilidade";
-
   const selectChoice = (id: string) => setSelectedChoice(id);
   const toggleSupport = (id: string) => setSelectedSupports((current) => current.includes(id) ? current.filter((value) => value !== id) : [...current, id]);
   const clearSelections = () => { setSelectedChoice(null); setSelectedSupports([]); };
