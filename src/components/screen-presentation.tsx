@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import type { KeyboardEvent } from "react";
-import { ArrowLeft, ChevronLeft, ChevronRight, Maximize, Minus, Plus } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import * as pdfjsLib from "pdfjs-dist";
 import type { PDFDocumentProxy, RenderTask } from "pdfjs-dist";
 import pdfWorkerUrl from "pdfjs-dist/build/pdf.worker.min.mjs?url";
@@ -69,20 +69,16 @@ const cardSlots = [
 
 export function ScreenPresentation({ resource, onBack }: { resource: OfficialResourceMetadata; onBack: () => void }) {
   const [pdf, setPdf] = useState<PDFDocumentProxy | null>(null);
-  const [pageNumber, setPageNumber] = useState(1);
   const [pageCount, setPageCount] = useState(0);
-  const [zoom, setZoom] = useState(1);
   const [loading, setLoading] = useState(true);
   const [rendering, setRendering] = useState(false);
   const [error, setError] = useState("");
-  const [fullscreen, setFullscreen] = useState(false);
-  const [canvasSize, setCanvasSize] = useState<{ width: number; height: number } | null>(null);
+  const [pageSizes, setPageSizes] = useState<Array<{ width: number; height: number }>>([]);
   const [selectedChoice, setSelectedChoice] = useState<string | null>(null);
   const [selectedSupports, setSelectedSupports] = useState<string[]>([]);
-  const viewerRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const currentTask = useRef<RenderTask | null>(null);
+  const canvasRefs = useRef<Array<HTMLCanvasElement | null>>([]);
+  const currentTasks = useRef<RenderTask[]>([]);
   const renderQueue = useRef<Promise<void>>(Promise.resolve());
   const isInteractiveWheel = resource.id === "REC-13";
   const isInteractiveSelector = ["REC-10", "REC-13", "REC-27"].includes(resource.id);
@@ -104,7 +100,6 @@ export function ScreenPresentation({ resource, onBack }: { resource: OfficialRes
         }
         setPdf(document);
         setPageCount(document.numPages);
-        setPageNumber(1);
         setSelectedChoice(null);
         setSelectedSupports([]);
       } catch (cause) {
@@ -116,110 +111,108 @@ export function ScreenPresentation({ resource, onBack }: { resource: OfficialRes
     void load();
     return () => {
       disposed = true;
-      currentTask.current?.cancel();
+      currentTasks.current.forEach((task) => task.cancel());
       if (loadingTask) void loadingTask.destroy();
     };
   }, [resource.id]);
 
   useEffect(() => {
-    const updateFullscreen = () => setFullscreen(document.fullscreenElement === viewerRef.current);
-    document.addEventListener("fullscreenchange", updateFullscreen);
-    return () => document.removeEventListener("fullscreenchange", updateFullscreen);
-  }, []);
-
-  useEffect(() => {
-    if (!pdf) return;
+    if (!pdf || pageCount === 0) return;
     let disposed = false;
-    let task: RenderTask | null = null;
-    let retrying = false;
-    const renderPage = () => {
+
+    const renderAllPages = () => {
       const queuedRender = renderQueue.current.catch(() => undefined).then(async () => {
         if (disposed) return;
         const stage = stageRef.current;
-        const canvas = canvasRef.current;
-        if (!stage || !canvas || stage.clientWidth < 40 || stage.clientHeight < 40) return;
+        if (!stage || stage.clientWidth < 40) return;
 
-        task?.cancel();
-        currentTask.current?.cancel();
+        currentTasks.current.forEach((task) => task.cancel());
+        currentTasks.current = [];
         setRendering(true);
         setError("");
-        setCanvasSize(null);
 
         try {
-          const page = await pdf.getPage(pageNumber);
-          if (disposed) return;
-
-          const baseViewport = page.getViewport({ scale: 1 });
           const style = window.getComputedStyle(stage);
           const horizontalPadding = (Number.parseFloat(style.paddingLeft) || 0) + (Number.parseFloat(style.paddingRight) || 0);
-          const verticalPadding = (Number.parseFloat(style.paddingTop) || 0) + (Number.parseFloat(style.paddingBottom) || 0);
           const availableWidth = Math.max(1, stage.clientWidth - horizontalPadding - 2);
-          const availableHeight = Math.max(1, stage.clientHeight - verticalPadding - 2);
-          const fitScale = Math.min(availableWidth / baseViewport.width, availableHeight / baseViewport.height, 2.3);
-          const logicalScale = fitScale * zoom;
-          const maxPixels = 14_000_000;
-          const requestedRatio = Math.min(Math.max(window.devicePixelRatio || 1, 1), 1.5);
-          const ratioLimit = Math.sqrt(maxPixels / (baseViewport.width * baseViewport.height * logicalScale * logicalScale));
-          const pixelRatio = Math.min(requestedRatio, ratioLimit);
-          const logicalViewport = page.getViewport({ scale: logicalScale });
+          const renderedSizes: Array<{ width: number; height: number }> = [];
 
-          const draw = async (ratio: number) => {
-            const viewport = page.getViewport({ scale: logicalScale * ratio });
-            const context = canvas.getContext("2d");
-            if (!context || disposed) return;
-            canvas.width = Math.ceil(viewport.width);
-            canvas.height = Math.ceil(viewport.height);
-            canvas.style.width = logicalViewport.width + "px";
-            canvas.style.height = logicalViewport.height + "px";
-            task = page.render({ canvasContext: context, viewport });
-            currentTask.current = task;
-            await task.promise;
-          };
+          for (let pageNumber = 1; pageNumber <= pdf.numPages; pageNumber += 1) {
+            if (disposed) return;
+            const canvas = canvasRefs.current[pageNumber - 1];
+            if (!canvas) return;
 
-          try {
-            await draw(pixelRatio);
-          } catch (firstError) {
-            if (disposed || (firstError instanceof Error && firstError.name === "RenderingCancelledException")) throw firstError;
-            retrying = true;
-            await draw(Math.max(0.65, pixelRatio * 0.55));
+            const page = await pdf.getPage(pageNumber);
+            if (disposed) return;
+            const baseViewport = page.getViewport({ scale: 1 });
+            const logicalScale = Math.min((availableWidth - 2) / baseViewport.width, 1.5);
+            const maxPixels = 14_000_000;
+            const requestedRatio = Math.min(Math.max(window.devicePixelRatio || 1, 1), 1.5);
+            const ratioLimit = Math.sqrt(maxPixels / (baseViewport.width * baseViewport.height * logicalScale * logicalScale));
+            const pixelRatio = Math.min(requestedRatio, ratioLimit);
+            const logicalViewport = page.getViewport({ scale: logicalScale });
+
+            const draw = async (ratio: number) => {
+              const viewport = page.getViewport({ scale: logicalScale * ratio });
+              const context = canvas.getContext("2d");
+              if (!context || disposed) return;
+              canvas.width = Math.ceil(viewport.width);
+              canvas.height = Math.ceil(viewport.height);
+              canvas.style.width = logicalViewport.width + "px";
+              canvas.style.height = logicalViewport.height + "px";
+              const task = page.render({ canvasContext: context, viewport });
+              currentTasks.current.push(task);
+              await task.promise;
+            };
+
+            try {
+              await draw(pixelRatio);
+            } catch (firstError) {
+              if (disposed || (firstError instanceof Error && firstError.name === "RenderingCancelledException")) throw firstError;
+              await draw(Math.max(0.65, pixelRatio * 0.55));
+            }
+
+            renderedSizes.push({ width: logicalViewport.width, height: logicalViewport.height });
           }
 
-          if (!disposed) setCanvasSize({ width: logicalViewport.width, height: logicalViewport.height });
+          if (!disposed) setPageSizes(renderedSizes);
         } catch (cause) {
           if (!disposed && (!(cause instanceof Error) || cause.name !== "RenderingCancelledException")) {
-            setError(retrying ? "Não foi possível renderizar esta página. Tente reduzir a ampliação." : "Não foi possível exibir esta página do PDF.");
+            setError("Não foi possível exibir todas as páginas do PDF oficial.");
           }
         } finally {
+          currentTasks.current = [];
           if (!disposed) setRendering(false);
         }
       });
       renderQueue.current = queuedRender;
       void queuedRender;
     };
-    const observer = new ResizeObserver(() => renderPage());
+
+    const observer = new ResizeObserver(() => renderAllPages());
     if (stageRef.current) observer.observe(stageRef.current);
-    void renderPage();
+    void renderAllPages();
+
     return () => {
       disposed = true;
       observer.disconnect();
-      task?.cancel();
+      currentTasks.current.forEach((task) => task.cancel());
     };
-  }, [pdf, pageNumber, zoom]);
+  }, [pdf, pageCount]);
 
-  const changePage = (delta: number) => {
-    setSelectedChoice(null);
-    setPageNumber((current) => Math.min(Math.max(current + delta, 1), pageCount));
-  };
-  const toggleFullscreen = async () => {
-    const element = viewerRef.current;
-    if (!element) return;
-    try {
-      if (document.fullscreenElement === element) await document.exitFullscreen();
-      else await element.requestFullscreen();
-    } catch {
-      setError("O navegador não permitiu abrir a tela cheia.");
+  const clearSelections = () => { setSelectedChoice(null); setSelectedSupports([]); };
+  const onChoiceKey = (event: KeyboardEvent<SVGPathElement | SVGRectElement>, id: string) => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      selectChoice(id);
     }
   };
+  const choiceLabel = (id: string) => wheelChoices.find((choice) => choice.id === id)?.label
+    ?? thermometerBands.find((choice) => choice.id === id)?.label
+    ?? thermometerNoChoice.find((choice) => choice.id === id)?.label
+    ?? actionChoices.find((choice) => choice.id === id)?.label
+    ?? "Possibilidade";
+
   const selectChoice = (id: string) => setSelectedChoice(id);
   const toggleSupport = (id: string) => setSelectedSupports((current) => current.includes(id) ? current.filter((value) => value !== id) : [...current, id]);
   const clearSelections = () => { setSelectedChoice(null); setSelectedSupports([]); };
@@ -236,37 +229,29 @@ export function ScreenPresentation({ resource, onBack }: { resource: OfficialRes
     ?? "Possibilidade";
 
   return (
-    <main ref={viewerRef} className="min-h-[calc(100dvh-5rem)] bg-background px-4 py-5 text-foreground sm:px-7">
+    <main className="min-h-[calc(100dvh-5rem)] bg-background px-4 py-5 text-foreground sm:px-7">
       <div className="mx-auto w-full max-w-6xl">
         <button type="button" onClick={onBack} className="mb-4 inline-flex min-h-10 items-center gap-2 rounded-full border border-foreground/10 bg-paper px-4 text-sm font-semibold hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-coral">
           <ArrowLeft className="size-4" aria-hidden="true" />Voltar ao recurso
         </button>
         <header className="mb-4 rounded-2xl border border-foreground/10 bg-paper p-4 sm:p-5">
-          <p className="text-[10px] font-extrabold uppercase tracking-[.15em] text-coral-dark">{resource.id} · {isInteractiveSelector ? (resource.id === "REC-13" ? "Roda interativa na tela" : "Escolha interativa na tela") : "Apoio visual na tela"}</p>
+          <p className="text-[10px] font-extrabold uppercase tracking-[.15em] text-coral-dark">{resource.id} · {isInteractiveSelector ? "Recurso interativo na tela" : "Material digital completo"}</p>
           <h1 className="mt-1 font-display text-2xl font-semibold sm:text-3xl">{resource.name}</h1>
           <p className="mt-2 text-sm leading-6 text-muted-foreground">{isInteractiveWheel ? "Selecione uma possibilidade diretamente na roda ou em um dos cartões. A profissional confirma se a opção está disponível. A criança também pode mudar de ideia ou passar." : resource.id === "REC-10" ? "A criança pode indicar uma faixa se quiser e selecionar formas de apoio. As faixas são exemplos, não uma avaliação; também é possível não responder." : resource.id === "REC-27" ? "Clique em pausar, escolher ou seguir/encerrar. A cor organiza alternativas; não indica nível, nota ou resposta certa. Também é possível passar." : "PDF oficial para a profissional apresentar as imagens e conduzir a atividade. A criança pode apontar ou conversar; esta visualização não registra escolhas."}</p>
         </header>
-        <section aria-label={"Apresentação do material " + resource.name} className="overflow-hidden rounded-2xl border border-foreground/10 bg-paper shadow-[var(--shadow-card)]">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-foreground/10 px-3 py-3 sm:px-5">
-            <div className="flex items-center gap-2">
-              <button type="button" onClick={() => setZoom((value) => Math.max(0.7, Number((value - 0.15).toFixed(2))))} disabled={zoom <= 0.7} aria-label="Diminuir ampliação" className="inline-flex size-10 items-center justify-center rounded-full border border-foreground/15 bg-background disabled:opacity-40"><Minus className="size-4" aria-hidden="true" /></button>
-              <span className="min-w-12 text-center text-xs font-semibold tabular-nums">{Math.round(zoom * 100)}%</span>
-              <button type="button" onClick={() => setZoom((value) => Math.min(2, Number((value + 0.15).toFixed(2))))} disabled={zoom >= 2} aria-label="Aumentar ampliação" className="inline-flex size-10 items-center justify-center rounded-full border border-foreground/15 bg-background disabled:opacity-40"><Plus className="size-4" aria-hidden="true" /></button>
-            </div>
-            <div className="flex items-center gap-2">
-              <button type="button" onClick={() => changePage(-1)} disabled={pageNumber <= 1 || loading} aria-label="Página anterior" className="inline-flex min-h-10 items-center gap-1 rounded-full border border-foreground/15 bg-background px-3 text-xs font-semibold disabled:opacity-40"><ChevronLeft className="size-4" aria-hidden="true" /><span className="hidden sm:inline">Anterior</span></button>
-              <span className="min-w-20 text-center text-xs font-semibold tabular-nums" aria-live="polite">{loading ? "Carregando…" : "Página " + pageNumber + " de " + pageCount}</span>
-              <button type="button" onClick={() => changePage(1)} disabled={pageNumber >= pageCount || loading} aria-label="Próxima página" className="inline-flex min-h-10 items-center gap-1 rounded-full border border-foreground/15 bg-background px-3 text-xs font-semibold disabled:opacity-40"><span className="hidden sm:inline">Próxima</span><ChevronRight className="size-4" aria-hidden="true" /></button>
-              <button type="button" onClick={() => void toggleFullscreen()} aria-label={fullscreen ? "Sair da tela cheia" : "Abrir em tela cheia"} className="inline-flex min-h-10 items-center gap-2 rounded-full bg-foreground px-4 text-xs font-bold text-background"><Maximize className="size-4" aria-hidden="true" /><span className="hidden sm:inline">{fullscreen ? "Sair da tela cheia" : "Tela cheia"}</span></button>
-            </div>
-          </div>
-          <div ref={stageRef} className="flex min-h-[55vh] max-h-[calc(100dvh-15rem)] justify-center overflow-hidden bg-[#eae8e1] p-3 sm:p-6">
-            {loading && <p role="status" className="self-center text-sm text-muted-foreground">Abrindo o material oficial…</p>}
-            {!loading && error && <p role="alert" className="self-center rounded-xl bg-white px-4 py-3 text-sm text-coral-dark">{error}</p>}
-            {!loading && !error && (
-              <div className="relative shrink-0 self-start bg-white shadow-[0_8px_30px_-12px_rgba(32,56,75,.35)]" style={canvasSize ? { width: canvasSize.width, height: canvasSize.height } : undefined}>
-                <canvas ref={canvasRef} aria-label={"Página " + pageNumber + " do material " + resource.name} className="block max-w-none" />
-                {isInteractiveSelector && canvasSize && pageNumber === 1 && (
+        <section aria-label={"Material completo " + resource.name} className="w-full">
+          {loading && <p role="status" className="py-10 text-center text-sm text-muted-foreground">Abrindo o material oficial…</p>}
+          {!loading && error && <p role="alert" className="py-10 text-center text-sm text-coral-dark">{error}</p>}
+          {!loading && !error && (
+            <div ref={stageRef} className="w-full space-y-8">
+              {Array.from({ length: pageCount }, (_, pageIndex) => (
+                <div key={pageIndex} className="relative mx-auto w-full" style={pageSizes[pageIndex] ? { width: pageSizes[pageIndex].width, maxWidth: "100%" } : undefined}>
+                  <canvas
+                    ref={(element) => { canvasRefs.current[pageIndex] = element; }}
+                    aria-label={"Página " + (pageIndex + 1) + " de " + pageCount + " do material " + resource.name}
+                    className="block h-auto w-full"
+                  />
+                {isInteractiveSelector && pageSizes[pageIndex] && pageIndex === 0 && (
                   <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="absolute inset-0 size-full" aria-label={resource.id === "REC-13" ? "Escolha uma possibilidade na roda ou nos cartões" : resource.id === "REC-10" ? "Selecione uma faixa ou formas de apoio opcionais" : "Selecione uma ação ou passe"}>
                     {resource.id === "REC-13" && wheelChoices.map((choice) => {
                       const selected = selectedChoice === choice.id;
@@ -296,12 +281,13 @@ export function ScreenPresentation({ resource, onBack }: { resource: OfficialRes
                     {isInteractiveWheel && <circle cx="50" cy="41.5" r="5.7" role="button" tabIndex={0} aria-label="Passar sem escolher" onClick={clearSelections} onKeyDown={(event) => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); clearSelections(); } }} fill="transparent" className="cursor-pointer focus:outline-none focus-visible:stroke-foreground" />}
                   </svg>
                 )}
-              </div>
-            )}
-            {rendering && !loading && <span className="sr-only" role="status">Atualizando página</span>}
-          </div>
+                </div>
+              ))}
+            </div>
+          )}
+          {rendering && !loading && <span className="sr-only" role="status">Atualizando o material</span>}
           {isInteractiveSelector && (
-            <div className="border-t border-foreground/10 bg-paper px-4 py-3 text-center" aria-live="polite">
+            <div className="mt-6 text-center" aria-live="polite">
               {selectedChoice || selectedSupports.length > 0 ? (
                 <p className="text-sm font-semibold text-foreground">
                   {selectedChoice ? choiceLabel(selectedChoice) + " selecionado(a)." : ""}
@@ -314,10 +300,7 @@ export function ScreenPresentation({ resource, onBack }: { resource: OfficialRes
               <button type="button" onClick={clearSelections} className="mt-2 min-h-9 rounded-full border border-foreground/15 px-4 text-xs font-semibold hover:bg-white">Passar / limpar seleção</button>
             </div>
           )}
-          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-foreground/10 px-4 py-3 text-[11px] text-muted-foreground sm:px-5">
-            <span>{isInteractiveSelector ? "A escolha não é guardada; confirme se as opções fazem sentido no momento." : "Use as setas para avançar pelas páginas; a profissional conduz a atividade."}</span>
-            <span>As escolhas não são guardadas.</span>
-          </div>
+          <p className="mt-6 text-center text-[11px] text-muted-foreground">As páginas fazem parte do material e seguem em sequência na página.</p>
         </section>
       </div>
     </main>
