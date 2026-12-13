@@ -8,10 +8,10 @@ import { bonuses } from "@/data/toolbox";
 export const Route = createFileRoute("/bonus")({
   head: () => ({
     meta: [
-      { title: "Bônus em preparação | TOD" },
-      { name: "description", content: "Estrutura reservada aos seis bônus oficiais TOD, com nomes e conteúdos aguardando aprovação." },
-      { property: "og:title", content: "Bônus em preparação | TOD" },
-      { property: "og:description", content: "Seis espaços reservados na estrutura TOD. Nenhum conteúdo está liberado." },
+      { title: "Bônus interativos e coleções | TOD" },
+      { name: "description", content: "Explore as coleções complementares da Caixa de Ferramentas Terapêuticas TOD e conheça o jogo interativo Desafio Freio Rápido." },
+      { property: "og:title", content: "Bônus interativos e coleções | TOD" },
+      { property: "og:description", content: "Coleções complementares e o jogo interativo Desafio Freio Rápido." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -24,8 +24,8 @@ function BonusPage() {
     <main id="topo">
       <PageIntro
         eyebrow="Seis bônus oficiais"
-        title="Seis espaços, nenhum conteúdo antecipado."
-        description="Conheça os nomes e as capas oficiais das seis coleções complementares. O acesso aos materiais será liberado após as revisões necessárias."
+        title="Materiais para ampliar a sessão."
+        description="Explore as coleções complementares. O Desafio Freio Rápido já pode ser aberto como experiência interativa; as demais coleções seguem em preparação."
       >
         <Link to="/" className="inline-flex items-center gap-2 text-sm font-bold text-foreground">
           <ArrowLeft className="size-4" aria-hidden="true" />

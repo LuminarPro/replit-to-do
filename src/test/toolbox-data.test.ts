@@ -30,7 +30,7 @@ describe("Estrutura oficial TOD", () => {
       "Mapa das Pequenas Conquistas",
       "Kit Devolutivas TOD",
       "Kit Da Sessão para Casa",
-      "Central de Demonstrações Visuais",
+      "Desafio Freio Rápido",
     ]);
   });
 

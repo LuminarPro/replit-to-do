@@ -109,7 +109,7 @@ export const bonuses: Bonus[] = [
   { id: "B03", number: "03", label: "Mapa das Pequenas Conquistas", artwork: "bonus-b03.webp" },
   { id: "B04", number: "04", label: "Kit Devolutivas TOD", artwork: "bonus-b04.webp" },
   { id: "B05", number: "05", label: "Kit Da Sessão para Casa", artwork: "bonus-b05.webp" },
-  { id: "B06", number: "06", label: "Central de Demonstrações Visuais", artwork: "bonus-b06.webp" },
+  { id: "B06", number: "06", label: "Desafio Freio Rápido", artwork: "bonus-b06.webp" },
 ];
 
 export const editorialStatus = {

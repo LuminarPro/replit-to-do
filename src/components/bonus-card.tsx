@@ -5,8 +5,15 @@ import { StatusBadge } from "@/components/status-badge";
 import type { Bonus } from "@/data/toolbox";
 
 export function BonusCard({ bonus }: { bonus: Bonus }) {
+  const interactive = bonus.id === "B06";
+  const destination = interactive ? "/bonus/freio-rapido" : "/bonus";
+
   return (
-    <article className="group overflow-hidden rounded-[24px] border border-foreground/10 bg-paper transition-colors hover:border-coral/50">
+    <Link
+      to={destination}
+      className="group block overflow-hidden rounded-[24px] border border-foreground/10 bg-paper transition-colors hover:border-coral/50"
+      aria-label={interactive ? "Abrir o jogo Desafio Freio Rápido" : "Ver a coleção " + bonus.label}
+    >
       <div className="flex aspect-[1.75] items-center justify-center bg-secondary/45 p-4">
         <img src={"/interface-art/" + bonus.artwork} alt={"Capa oficial de " + bonus.label} className="h-full w-full object-contain" width={560} height={320} loading="lazy" />
       </div>
@@ -17,12 +24,14 @@ export function BonusCard({ bonus }: { bonus: Bonus }) {
         </div>
         <h3 className="mt-3 font-display text-xl leading-tight tracking-[-0.025em] text-foreground sm:text-2xl">{bonus.label}</h3>
         <div className="mt-5 flex items-center justify-between gap-3 border-t border-foreground/10 pt-4">
-          <StatusBadge className="border-foreground/10 bg-background px-2.5 py-1 text-[9px]">Conteúdo em revisão</StatusBadge>
-          <Link to="/bonus" className="flex size-9 items-center justify-center rounded-full border border-foreground/15 text-foreground transition-colors group-hover:bg-primary group-hover:text-primary-foreground" aria-label={"Ver estado de " + bonus.label}>
-            <ArrowUpRight className="size-4" aria-hidden="true" />
-          </Link>
+          {interactive
+            ? <StatusBadge className="border-[#DDF0DF] bg-[#DDF0DF] px-2.5 py-1 text-[9px] text-[#365F45]">Interativo · Pronto para sessão</StatusBadge>
+            : <StatusBadge className="border-foreground/10 bg-background px-2.5 py-1 text-[9px]">Conteúdo em revisão</StatusBadge>}
+          <span className="flex size-9 items-center justify-center rounded-full border border-foreground/15 text-foreground transition-colors group-hover:bg-primary group-hover:text-primary-foreground" aria-hidden="true">
+            <ArrowUpRight className="size-4" />
+          </span>
         </div>
       </div>
-    </article>
+    </Link>
   );
 }
