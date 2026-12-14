@@ -126,7 +126,7 @@ function RootComponent() {
   const pathname = useRouterState({ select: (state) => state.location.pathname });
   return (
     <QueryClientProvider client={queryClient}>
-      {pathname === "/entrar" ? (
+      {pathname === "/entrar" || pathname === "/bonus/freio-rapido" ? (
         <Outlet />
       ) : (
         <div className="app-frame min-h-screen">
