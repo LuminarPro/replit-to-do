@@ -10,9 +10,16 @@
 - O servidor verifica o direito no login, nas requisições de páginas protegidas e na entrega dos documentos. A rota `/api/documentos` aceita GET e HEAD, inclusive leitura parcial e download. A rota antiga `/homologacao/arquivo` continua exclusiva dos testes. Uma sessão comercial não abre a homologação. O botão de saída encerra as sessões desse navegador.
 - Arquivos estáticos e conteúdo já carregado no navegador não são uma fronteira de segurança. Mantenha PDFs comerciais exclusivamente no bucket privado. Não é possível retirar cópias já baixadas.
 
-## Dados a obter na Wiapy
+## Ofertas conferidas na Wiapy
 
-Em Produtos, localizar o ID do Plano Completo. Em Checkout → Meus checkouts, localizar os dois IDs distintos de checkout e conferir que ambos estão associados ao mesmo produto. Os links de venda só são necessários se houver dúvida. Não inferir IDs pela URL ou pelo preço.
+| Checkout | Preço observado | ID na página pública | Direito |
+|---|---|---|---|
+| [Plano Completo](https://pay.wiapy.com/4yVJ90yt4Nr) | R$ 27,90 | `6b1eea548e5ac86a66385a69` | Biblioteca completa vitalícia |
+| [Promoção do pop-up](https://pay.wiapy.com/tNlJlEtvWQU) | R$ 22,90 | `6b209278d7ccec9ebafac977` | Biblioteca completa vitalícia |
+
+O preço é informativo. Os dois IDs coincidem com os da seleção da integração. Falta confirmar o campo `products[].id` do entregável em cada checkout. Em Checkout → Meus checkouts, conferir o item em Produtos do Checkout. Se ambos apontarem ao mesmo cadastro em Produtos, usar o mesmo ID de produto nos dois pares.
+
+O arquivo `config/wiapy-completo.json` é um rascunho local da variável `WIAPY_COMPLETE_CHECKOUTS`. O Worker não o carrega automaticamente. Enquanto houver `productId` nulo, a validação recusa o conjunto. Antes da ativação, conferir também `checkout.id` em notificações autenticadas de teste.
 
 Em Integrações → Webhook, verificar filtros por checkout, eventos de aprovação, estorno e chargeback, suporte a teste e reenvio. Confirmar que a notificação traz `payment.id`, `payment.status`, `payment.dt_update` com fuso, `customer.email` e os IDs mapeados.
 
