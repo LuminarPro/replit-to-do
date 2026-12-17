@@ -108,12 +108,11 @@ export function SiteHeader() {
             Conteúdos em produção e revisão.
           </p>
         </div>
-        <a
-          href="/homologacao/sair"
-          className="mt-3 flex min-h-10 items-center rounded-xl px-3 text-xs font-semibold text-muted-foreground transition-colors hover:bg-background hover:text-foreground"
-        >
-          Encerrar sessão de teste
-        </a>
+        <form method="post" action="/api/acesso/sair">
+          <button type="submit" className="mt-3 flex min-h-10 items-center rounded-xl px-3 text-xs font-semibold text-muted-foreground transition-colors hover:bg-background hover:text-foreground">
+            Encerrar sessão
+          </button>
+        </form>
       </aside>
 
       <header className="sticky top-0 z-50 border-b border-foreground/10 bg-background/95 backdrop-blur-md lg:hidden">
@@ -188,12 +187,11 @@ export function SiteHeader() {
                 ))}
               </div>
             </details>
-            <a
-              href="/homologacao/sair"
-              className="mt-3 flex min-h-11 items-center rounded-xl border-t border-foreground/10 px-3 pt-3 text-sm font-semibold text-muted-foreground"
-            >
-              Encerrar sessão de teste
-            </a>
+            <form method="post" action="/api/acesso/sair">
+              <button type="submit" className="mt-3 flex min-h-11 items-center rounded-xl border-t border-foreground/10 px-3 pt-3 text-sm font-semibold text-muted-foreground">
+                Encerrar sessão
+              </button>
+            </form>
           </nav>
         )}
       </header>

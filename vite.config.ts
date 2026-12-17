@@ -10,12 +10,26 @@
 // retain the same protected R2 storage binding configured for caixatod.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
+// Build-time opt-in only. Never provision an implicit database during a deploy.
+const databaseId = process.env["CAIXATOD_D1_ID"];
+if (databaseId && !/^[a-f\d]{8}-(?:[a-f\d]{4}-){3}[a-f\d]{12}$/i.test(databaseId)) {
+  throw new Error("CAIXATOD_D1_ID inválido");
+}
+
 export default defineConfig({
   nitro: {
     cloudflare: {
       wrangler: {
         r2_buckets: [{ binding: "PRIVATE_FILES", bucket_name: "caixa-tod-private" }],
         name: "caixatod",
+        ...(databaseId
+          ? {
+              keep_vars: true,
+              d1_databases: [
+                { binding: "DB", database_id: databaseId, database_name: "caixatod-access" },
+              ],
+            }
+          : {}),
       },
     },
   } as never,

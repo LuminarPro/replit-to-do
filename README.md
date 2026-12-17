@@ -17,7 +17,7 @@ bun run typecheck
 
 - React, TypeScript, TanStack Start/Router e Vite.
 - Páginas em `src/routes`, componentes compartilhados em `src/components` e estrutura oficial em `src/data`.
-- Aplicação estática e orientada a dados nesta etapa; não há login, pagamento, banco de dados nem armazenamento de informações clínicas.
+- O servidor protege os documentos do R2. O [acesso comercial](./ACESSO.md) depende de configuração explícita e vem desativado. A homologação mantém sessão própria.
 - Artes públicas em `public/interface-art` são WebP de marca, capas e prévias reduzidas autorizadas. PDFs, guias completos e vídeos comerciais não fazem parte do bundle.
 
 ## Estado desta base
