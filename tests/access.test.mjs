@@ -282,6 +282,23 @@ test("outra compra ativa preserva o acesso", async (t) => {
   assert.equal((await call(guide, { headers: { cookie } })).status, 200);
 });
 
+test("os dois checkouts do Plano Completo dão acesso vitalício ao mesmo produto", async (t) => {
+  const { env, paid, pairs, webhook, sql, send, deliveries } = setup(t);
+  delete env.ACCESS_VALIDITY;
+  pairs[1].productId = pairs[0].productId;
+  env.WIAPY_COMPLETE_CHECKOUTS = JSON.stringify(pairs);
+  for (const index of [0, 1]) {
+    const order = paid(index);
+    order.payment.dt_update = "2000-01-01T00:00:00Z";
+    assert.equal((await webhook(order)).status, 204);
+  }
+  const grants = sql.prepare("SELECT expires_at FROM purchases WHERE status='paid'").all();
+  assert.equal(grants.length, 2);
+  assert.ok(grants.every((grant) => grant.expires_at === null));
+  await send();
+  assert.equal(deliveries.length, 1);
+});
+
 test("validade comercial expirada não libera código", async (t) => {
   const { paid, env, webhook, deliveries, send } = setup(t);
   env.ACCESS_VALIDITY = "1";

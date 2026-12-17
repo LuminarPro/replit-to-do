@@ -12,9 +12,9 @@
 
 ## Dados a obter na Wiapy
 
-No painel, conferir para cada oferta a URL do checkout, o ID real de `checkout.id`, o ID do produto em `products[].id`, a modalidade da venda e o prazo prometido. O identificador do Básico só serve para conferir sua exclusão. Não inferir IDs pela URL ou pelo preço.
+Em Produtos, localizar o ID do Plano Completo. Em Checkout → Meus checkouts, localizar os dois IDs distintos de checkout e conferir que ambos estão associados ao mesmo produto. Os links de venda só são necessários se houver dúvida. Não inferir IDs pela URL ou pelo preço.
 
-Em Integrações → Webhook, verificar filtros por checkout, eventos de aprovação, estorno e chargeback, suporte a teste e reenvio. Confirmar que a notificação traz `payment.id`, `payment.status`, `payment.dt_update` com fuso, `customer.email` e os IDs mapeados. Se houver assinatura, revisar o tratamento de renovação e cancelamento antes de ativar. O código atual não interpreta ciclos de assinatura. Para prazo em dias, confirmar que a atualização do evento pago é a referência correta.
+Em Integrações → Webhook, verificar filtros por checkout, eventos de aprovação, estorno e chargeback, suporte a teste e reenvio. Confirmar que a notificação traz `payment.id`, `payment.status`, `payment.dt_update` com fuso, `customer.email` e os IDs mapeados.
 
 Destino **futuro** — `https://caixatod.luminareduca.workers.dev/api/webhooks/wiapy`. A Wiapy envia POST JSON com o token diretamente em `Authorization`. Nenhum token vai na URL. [Referência oficial da Wiapy](https://help.wiapy.com/pt-br/article/webhook-jtggmu/).
 
@@ -53,12 +53,12 @@ Manter `HOMOLOGATION_PASSWORD` e `HOMOLOGATION_SIGNING_KEY` exclusivos da propri
 | Variável de execução, tipo texto | Conteúdo |
 |---|---|
 | `WIAPY_COMPLETE_CHECKOUTS` | Vetor JSON com exatamente dois objetos. Cada objeto tem as propriedades de texto `checkoutId` e `productId`. Os checkouts devem ser distintos. |
-| `ACCESS_VALIDITY` | Pendente. Aceita um número inteiro positivo de dias a partir de `payment.dt_update` ou a palavra `unlimited` se a oferta confirmar acesso sem vencimento. Sem padrão. A validade é gravada por compra e não muda retroativamente. |
+| `ACCESS_VALIDITY` | Plano Completo vitalício confirmado para os dois checkouts. O padrão é `unlimited`, sem vencimento. Manter ausente ou definir explicitamente `unlimited`. A sessão de 30 dias pode ser renovada sem nova compra. Estorno e chargeback continuam revogando o direito daquela compra. |
 | `EMAIL_PROVIDER` | `brevo` após validar a conta |
 | `EMAIL_FROM` | Endereço do remetente já verificado |
 | `COMMERCIAL_ACCESS` | Manter ausente ou desativada. Somente o valor exato `enabled` habilita o fluxo. Reservar para a última etapa autorizada. |
 
-O endpoint comercial desativado responde 503. Sem os pares e o prazo, pagamentos aprovados não são liberados. Antes de aceitar vendas, confirmar a configuração e uma compra simulada de ponta a ponta. Quando desativado, também será necessário reconciliar eventos perdidos, inclusive estornos. Não presumir que a Wiapy fará reenvio automático.
+O endpoint comercial desativado responde 503. Sem os dois pares, pagamentos aprovados não são liberados. Antes de aceitar vendas, confirmar a configuração e uma compra simulada de ponta a ponta. Quando desativado, também será necessário reconciliar eventos perdidos, inclusive estornos. Não presumir que a Wiapy fará reenvio automático.
 
 ## Operação e consumo
 

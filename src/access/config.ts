@@ -29,7 +29,8 @@ export function emailAddress(value: unknown) {
 }
 
 export function policy(env: Bindings) {
-  const validity = env.ACCESS_VALIDITY;
+  // Both Plano Completo checkouts grant lifetime access. Login sessions expire separately.
+  const validity = env.ACCESS_VALIDITY ?? "unlimited";
   if (!validity) return null;
   const days = validity === "unlimited" ? null : Number(validity);
   if (days !== null && (!/^[1-9]\d*$/.test(validity) || !Number.isSafeInteger(days * 86400000)))
