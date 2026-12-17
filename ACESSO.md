@@ -12,16 +12,24 @@
 
 ## Ofertas conferidas na Wiapy
 
-| Checkout | Preço observado | ID na página pública | Direito |
+| Oferta | Preço observado | ID do produto no painel | Direito |
 |---|---|---|---|
 | [Plano Completo](https://pay.wiapy.com/4yVJ90yt4Nr) | R$ 27,90 | `6b1eea548e5ac86a66385a69` | Biblioteca completa vitalícia |
 | [Promoção do pop-up](https://pay.wiapy.com/tNlJlEtvWQU) | R$ 22,90 | `6b209278d7ccec9ebafac977` | Biblioteca completa vitalícia |
 
-O preço é informativo. Os dois IDs coincidem com os da seleção da integração. Falta confirmar o campo `products[].id` do entregável em cada checkout. Em Checkout → Meus checkouts, conferir o item em Produtos do Checkout. Se ambos apontarem ao mesmo cadastro em Produtos, usar o mesmo ID de produto nos dois pares.
+Os dois IDs aparecem em “Selecione um ou mais produtos” no formulário de integração e nas páginas das ofertas. Isso não confirma a posição deles em uma notificação. Preço e link servem apenas para identificar a oferta visualmente.
 
-O arquivo `config/wiapy-completo.json` é um rascunho local da variável `WIAPY_COMPLETE_CHECKOUTS`. O Worker não o carrega automaticamente. Enquanto houver `productId` nulo, a validação recusa o conjunto. Antes da ativação, conferir também `checkout.id` em notificações autenticadas de teste.
+O rascunho local `config/wiapy-completo.json` registra em `productId` os produtos do painel. Os dois `checkoutId` ficam nulos até confirmação. O Worker não lê o arquivo automaticamente e a política recusa essa configuração incompleta. Antes de usar `WIAPY_COMPLETE_CHECKOUTS`, confirmar separadamente `checkout.id` e `products[].id` em cada oferta. Se os campos tiverem outro significado, ajustar o mapeamento com base na evidência.
 
-Em Integrações → Webhook, verificar filtros por checkout, eventos de aprovação, estorno e chargeback, suporte a teste e reenvio. Confirmar que a notificação traz `payment.id`, `payment.status`, `payment.dt_update` com fuso, `customer.email` e os IDs mapeados.
+## Diagnóstico sem compra
+
+Em Integrações → Webhook, o painel oferece seleção de produtos, pagamento aprovado, pagamento estornado, chargeback e Testar. Não há prévia visível no formulário observado. A documentação apresenta um exemplo de pagamento, sem garantir que o teste reproduza os dados do produto escolhido. Não enviar testes à rota comercial.
+
+O utilitário `tools/wiapy-inspect.mjs` roda somente em loopback com Node 24. Não integra o Worker. Aceita POST local de JSON em `/completo` e `/promocao`, extrai só os IDs e não autentica pagamentos, persiste dados ou concede acesso. O nome da rota identifica a simulação, sem comprovar a origem. Não expor o utilitário à internet. A Wiapy não alcança o endereço local. O teste automatizado usa eventos simulados e encerra o servidor.
+
+Para confirmar sem comprar, solicitar à Wiapy um exemplo específico de cada oferta, limitado aos dois campos de identificação, ou usar futuramente um receptor HTTPS isolado e autorizado, sem credenciais comerciais, com autenticação própria e sem logs de corpo ou cabeçalhos. Simular uma oferta por vez. Não aceitar dados genéricos como evidência. Se o teste misturar as duas ofertas ou sempre retornar IDs fictícios, manter a ativação bloqueada.
+
+**Alternativa proposta, ainda desativada.** Se faltar `checkout.id`, confirmar com a Wiapy que os IDs do painel aparecem em `products[].id` e identificam exclusivamente a oferta principal do Completo. A lista pode incluir adicionais. Exigir filtro de integração restrito aos dois produtos, autenticação da notificação, pagamento aprovado, transação identificada, e-mail válido e correspondência inequívoca de um único produto autorizado. Recusar ausência de ID, carrinhos mistos ou ambíguos, dados de teste e produto Básico. Preservar deduplicação e revogação. Não aceitar somente preço, título, URL ou a ausência de checkout. Se a exclusividade não for demonstrável, manter a exigência dos pares.
 
 Destino **futuro** — `https://caixatod.luminareduca.workers.dev/api/webhooks/wiapy`. A Wiapy envia POST JSON com o token diretamente em `Authorization`. Nenhum token vai na URL. [Referência oficial da Wiapy](https://help.wiapy.com/pt-br/article/webhook-jtggmu/).
 
