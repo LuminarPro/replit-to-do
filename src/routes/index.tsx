@@ -2,8 +2,6 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight, CalendarRange, Info, Layers3 } from "lucide-react";
 
 import { BonusCard } from "@/components/bonus-card";
-import { FrontCard } from "@/components/front-card";
-import { HeroIllustration } from "@/components/hero-illustration";
 import { SectionHeading } from "@/components/section-heading";
 import { StatusBadge } from "@/components/status-badge";
 import { bonuses, fronts, moments, officialMetrics, situations } from "@/data/toolbox";
@@ -63,55 +61,53 @@ export const Route = createFileRoute("/")({
 function HomePage() {
   return (
     <main id="topo">
-      <section className="relative overflow-hidden border-b border-foreground/10">
-        <div className="editorial-grid pointer-events-none absolute inset-0" aria-hidden="true" />
-        <div className="relative mx-auto grid w-full max-w-[1280px] items-center gap-10 px-5 py-12 sm:px-8 sm:py-16 lg:grid-cols-[1.02fr_0.98fr] lg:gap-4 lg:px-12 lg:py-20">
-          <div className="max-w-[650px]">
+      <section className="border-b border-foreground/10 bg-paper">
+        <div className="mx-auto w-full max-w-[1280px] px-5 py-10 sm:px-8 sm:py-14 lg:px-12">
+          <div className="max-w-3xl">
             <StatusBadge>Biblioteca profissional</StatusBadge>
-            <h1 className="mt-6 font-display text-[2.75rem] font-semibold leading-[0.99] tracking-[-0.055em] text-foreground min-[420px]:text-5xl sm:text-6xl lg:text-[4.6rem]">
-              Uma caixa.
-              <br />
-              Cinco frentes.
-              <br />
-              <span className="relative inline-block text-coral-dark">
-                Muitas possibilidades.
-                <svg
-                  viewBox="0 0 420 16"
-                  className="absolute -bottom-2 left-0 w-full text-coral"
-                  preserveAspectRatio="none"
-                  aria-hidden="true"
-                >
-                  <path
-                    d="M3 11c100-8 251-9 414-3"
-                    stroke="currentColor"
-                    strokeWidth="4"
-                    strokeLinecap="round"
-                    fill="none"
-                  />
-                </svg>
-              </span>
+            <h1 className="mt-5 font-display text-4xl font-semibold leading-[1.03] tracking-[-0.05em] text-foreground sm:text-5xl lg:text-6xl">
+              Encontre um recurso para sua próxima sessão.
             </h1>
-            <p className="mt-8 max-w-[540px] text-base leading-7 text-muted-foreground sm:text-lg sm:leading-8">
-              Acesse os recursos e guias da biblioteca. Filtre por frente, idade, situação e formato; em Bônus, abra o Desafio Freio Rápido.
+            <p className="mt-4 max-w-2xl text-base leading-7 text-muted-foreground">
+              Explore os materiais, consulte os guias de aplicação e use os filtros para chegar ao que procura.
             </p>
-            <div className="mt-8 flex flex-col gap-3 min-[420px]:flex-row">
-              <Link
-                to="/recursos"
-                search={{}}
-                className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-primary px-6 text-sm font-bold text-primary-foreground shadow-soft transition-transform hover:-translate-y-0.5"
-              >
-                Explorar recursos e filtros
-                <ArrowRight className="size-4" aria-hidden="true" />
-              </Link>
-              <a
-                href="#frentes"
-                className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-foreground/20 bg-paper px-6 text-sm font-bold text-foreground transition-colors hover:border-foreground/40"
-              >
-                Conhecer as frentes
-              </a>
-            </div>
           </div>
-          <HeroIllustration />
+          <nav aria-label="Atalhos da biblioteca" className="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            <Link
+              to="/recursos"
+              search={{}}
+              className="group flex min-h-[112px] items-center justify-between gap-4 rounded-2xl border border-foreground/10 bg-[#D6EBF6]/60 px-5 py-4 transition-all hover:-translate-y-0.5 hover:border-foreground/20 hover:shadow-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral"
+            >
+              <span>
+                <span className="block text-[10px] font-extrabold uppercase tracking-[0.16em] text-[#365F78]">Catálogo</span>
+                <span className="mt-1 block text-lg font-bold text-foreground">Explorar recursos</span>
+                <span className="mt-1 block text-xs leading-5 text-muted-foreground">Filtre por frente, idade, situação ou formato.</span>
+              </span>
+              <ArrowRight className="size-5 shrink-0 text-coral-dark transition-transform group-hover:translate-x-1" aria-hidden="true" />
+            </Link>
+            <Link
+              to="/guias-profissionais"
+              className="group flex min-h-[112px] items-center justify-between gap-4 rounded-2xl border border-foreground/10 bg-[#FADDDC]/55 px-5 py-4 transition-all hover:-translate-y-0.5 hover:border-foreground/20 hover:shadow-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral"
+            >
+              <span>
+                <span className="block text-[10px] font-extrabold uppercase tracking-[0.16em] text-coral-dark">Orientação</span>
+                <span className="mt-1 block text-lg font-bold text-foreground">Consultar guias</span>
+                <span className="mt-1 block text-xs leading-5 text-muted-foreground">Encontre a orientação ligada a cada recurso.</span>
+              </span>
+              <ArrowRight className="size-5 shrink-0 text-coral-dark transition-transform group-hover:translate-x-1" aria-hidden="true" />
+            </Link>
+            <Link
+              to="/bonus"
+              className="group flex min-h-[112px] items-center justify-between gap-4 rounded-2xl border border-foreground/10 bg-[#E9DCF5]/65 px-5 py-4 transition-all hover:-translate-y-0.5 hover:border-foreground/20 hover:shadow-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral"
+            >
+              <span>
+                <span className="block text-[10px] font-extrabold uppercase tracking-[0.16em] text-[#68527E]">Complementos</span>
+                <span className="mt-1 block text-lg font-bold text-foreground">Acessar bônus</span>
+                <span className="mt-1 block text-xs leading-5 text-muted-foreground">Veja as coleções e abra o jogo disponível.</span>
+              </span>
+              <ArrowRight className="size-5 shrink-0 text-coral-dark transition-transform group-hover:translate-x-1" aria-hidden="true" />
+            </Link>
+          </nav>
         </div>
       </section>
 
@@ -251,31 +247,36 @@ function HomePage() {
       <section id="frentes" className="scroll-mt-24 section-space">
         <div className="mx-auto w-full max-w-[1280px] px-5 sm:px-8 lg:px-12">
           <SectionHeading
-            eyebrow="As cinco frentes"
-            title="Cada frente tem seu lugar."
-            description="Explore as cinco frentes e use cada cartão para filtrar os recursos correspondentes."
+            eyebrow="Navegue por frente"
+            title="Escolha um tema para explorar."
+            description="Cada atalho abre os recursos relacionados à frente selecionada."
             action={
               <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.12em] text-muted-foreground">
                 <Layers3 className="size-4" aria-hidden="true" />
-                Filtros do catálogo
+                5 filtros do catálogo
               </span>
             }
           />
-          <div className="grid grid-cols-1 gap-3 min-[480px]:grid-cols-6 sm:gap-5 lg:grid-cols-12">
-            {fronts.map((front, index) => {
-              const placement =
-                index === 3
-                  ? "min-[480px]:col-span-3 min-[740px]:col-span-2 min-[740px]:col-start-2 lg:col-span-4 lg:col-start-3"
-                  : index === 4
-                    ? "min-[480px]:col-span-3 min-[480px]:col-start-4 min-[740px]:col-span-2 min-[740px]:col-start-4 lg:col-span-4 lg:col-start-7"
-                    : "min-[480px]:col-span-3 min-[740px]:col-span-2 lg:col-span-4";
-              return (
-                <div key={front.id} className={placement}>
-                  <FrontCard front={front} />
-                </div>
-              );
-            })}
-          </div>
+          <nav aria-label="Filtrar recursos por frente" className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+            {fronts.map((front) => (
+              <Link
+                key={front.id}
+                to="/recursos"
+                search={{ frente: front.id }}
+                className="group flex min-h-[112px] flex-col justify-between rounded-2xl border border-foreground/10 p-4 transition-all hover:-translate-y-0.5 hover:border-foreground/20 hover:shadow-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral"
+                style={{ backgroundColor: front.hex }}
+              >
+                <span className="text-[10px] font-extrabold tracking-[0.14em] text-foreground/60">FRENTE {front.number}</span>
+                <span className="mt-4 flex items-end justify-between gap-2">
+                  <span>
+                    <span className="block text-sm font-bold leading-snug text-foreground">{front.name}</span>
+                    <span className="mt-1 block text-[11px] font-medium text-muted-foreground">Filtrar recursos</span>
+                  </span>
+                  <ArrowUpRight className="mb-1 size-4 shrink-0 text-coral-dark transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
+                </span>
+              </Link>
+            ))}
+          </nav>
         </div>
       </section>
 
