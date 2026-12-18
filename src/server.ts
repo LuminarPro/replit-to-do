@@ -2,11 +2,7 @@ import "./lib/error-capture";
 
 import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
-import homologationWorkerEntry from "../homologation-work/worker-entry.mjs";
-
-const homologationWorker = homologationWorkerEntry as typeof homologationWorkerEntry & {
-  isAuthenticated(request: Request, env: unknown): Promise<boolean>;
-};
+import { gate } from "./access/gate";
 
 type ServerEntry = {
   fetch: (request: Request, env: unknown, ctx: unknown) => Promise<Response> | Response;
@@ -49,13 +45,22 @@ function isH3SwallowedErrorBody(body: string): boolean {
   }
 }
 
-function isPublicAssetPath(pathname: string): boolean {
-  return pathname === "/entrar"
-    || pathname === "/favicon.ico"
-    || pathname === "/robots.txt"
-    || pathname === "/assets"
-    || pathname.startsWith("/assets/")
-    || pathname.startsWith("/interface-art/");
+function withWebSecurityHeaders(response: Response): Response {
+  const headers = new Headers(response.headers);
+  headers.set("referrer-policy", "no-referrer");
+  headers.set("x-content-type-options", "nosniff");
+  headers.set("x-frame-options", "DENY");
+  if (headers.get("content-type")?.includes("text/html")) {
+    headers.set(
+      "content-security-policy",
+      "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com; frame-src 'self'; worker-src 'self' blob:",
+    );
+  }
+  return new Response(response.body, {
+    status: response.status,
+    statusText: response.statusText,
+    headers,
+  });
 }
 
 // Hosting compresses every response at the edge. Never compress a body (gzip, brotli,
@@ -66,34 +71,34 @@ export default {
     try {
       const pathname = new URL(request.url).pathname;
       const candidate = env && typeof env === "object" ? env as Record<string, unknown> : undefined;
-      const hasHomologationBindings = candidate
-        && "HOMOLOGATION_PASSWORD" in candidate
-        && "HOMOLOGATION_SIGNING_KEY" in candidate
-        && "PRIVATE_FILES" in candidate;
       // Nitro invokes this entry with Request only. Read runtime bindings from its request context.
       const requestRuntime = request as Request & {
-        runtime?: { cloudflare?: { env?: unknown } };
+        runtime?: { cloudflare?: { env?: unknown; context?: unknown; ctx?: unknown } };
       };
-      const runtimeEnv = hasHomologationBindings ? candidate : requestRuntime.runtime?.cloudflare?.env;
-
-      if (pathname === "/homologacao" || pathname.startsWith("/homologacao/")) {
-        return await homologationWorker.fetch(request, runtimeEnv, ctx);
-      }
-      if (!isPublicAssetPath(pathname) && !(await homologationWorker.isAuthenticated(request, runtimeEnv))) {
-        return new Response(null, {
-          status: 303,
-          headers: { location: "/entrar", "cache-control": "private, no-store" },
+      const runtime = requestRuntime.runtime?.cloudflare;
+      const runtimeEnv = runtime?.env ?? candidate;
+      try {
+        const result = await gate(request, runtimeEnv, runtime?.context ?? runtime?.ctx ?? ctx);
+        if (result) return result;
+      } catch {
+        console.error("Caixa TOD: serviço de acesso indisponível");
+        return new Response("Serviço temporariamente indisponível.", {
+          status: 503,
+          headers: { "cache-control": "private, no-store" },
         });
       }
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
-      return await normalizeCatastrophicSsrResponse(response);
+      if (!pathname.startsWith("/assets/") && !pathname.startsWith("/interface-art/")) {
+        response.headers.set("cache-control", "private, no-store");
+      }
+      return withWebSecurityHeaders(await normalizeCatastrophicSsrResponse(response));
     } catch (error) {
       console.error(error);
-      return new Response(renderErrorPage(), {
+      return withWebSecurityHeaders(new Response(renderErrorPage(), {
         status: 500,
         headers: { "content-type": "text/html; charset=utf-8" },
-      });
+      }));
     }
   },
 };

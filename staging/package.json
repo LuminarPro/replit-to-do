@@ -1,0 +1,7 @@
+{
+  "name": "caixatod-local-tools",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node --test isolation.test.mjs" },
+  "dependencies": { "miniflare": "4.20260730.0" }
+}

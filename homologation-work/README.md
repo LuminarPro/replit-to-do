@@ -1,6 +1,6 @@
 # Homologação protegida da Caixa TOD
 
-Este diretório contém a camada de acesso temporário aos arquivos do R2 privado. Ela ainda não está ativa no Worker `caixatod`.
+O Worker `caixatod` já utiliza esta camada para testes privados. A senha e o cookie de homologação são exclusivos da proprietária. A entrada comercial usa outra sessão e exige compra válida. Consulte o [guia de acesso](../ACESSO.md).
 
 ## Conteúdo
 
@@ -15,7 +15,9 @@ node --check .\homologation-work\worker-entry.mjs
 node --test .\homologation-work\worker-entry.test.mjs
 ```
 
-## Requisitos antes de ativar
+## Registro histórico de preparação em 11/12/2026
+
+Os requisitos e o status abaixo pertencem à versão experimental anterior à integração com `src/server.ts`. Não siga o procedimento de substituição do Worker. O build atual usa Nitro e mantém o R2 privado.
 
 1. Confirmar que o plano e os limites ativos da conta não geram cobrança adicional. Não alterar plano, spending limit ou produtos pagos.
 2. Fazer cópia reversível do conteúdo e configurações atuais do Worker `caixatod`.

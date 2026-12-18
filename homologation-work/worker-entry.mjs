@@ -185,7 +185,8 @@ function parseRange(value, size) {
   return { start, end };
 }
 
-async function handlePrivateFile(request, env, url) {
+// Internal helper. Both entry points authenticate the caller before invoking it.
+export async function handlePrivateFile(request, env, url) {
   const ref = url.searchParams.get("ref") ?? "";
   const doc = documentForRef(ref);
   if (!doc?.key) return response("Material não encontrado.", 404);
