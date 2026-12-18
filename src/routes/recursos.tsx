@@ -217,7 +217,7 @@ function ResourceDetailPage({
               )}
             </div>
             {!resource.useModes.includes("apoio_visual_tela") && <p className="mt-3 text-[11px] leading-5 text-muted-foreground">
-              {resource.printerlessPlatformAvailable ? (resource.useModes.includes("digital_interativo") || resource.useModes.includes("preenchimento_digital") ? "A opção digital está disponível e pode ser usada sem impressão." : "O PDF pode ser usado na tela como apoio visual, sem impressão, conforme a orientação do material.") : resource.printerlessSuitable ? "O material é adequado para uso na tela, mas ainda não está disponível nesta biblioteca." : "A mecânica integral depende do material impresso."}
+              {resource.printerlessPlatformAvailable ? (resource.useModes.includes("digital_interativo") || resource.useModes.includes("preenchimento_digital") ? "A opção digital está disponível e pode ser usada sem impressão." : "O PDF pode ser usado na tela como apoio visual, sem impressão, conforme a orientação do material.") : resource.printerlessSuitable ? "O material é adequado para uso na tela, mas ainda não está disponível nesta biblioteca." : resource.id === "REC-02" ? "Para jogar, imprima o tabuleiro, as cartas e as fichas." : "A mecânica integral depende do material impresso."}
             </p>}
           </section>
           <p className="mt-4 text-[11px] leading-5 text-muted-foreground">
