@@ -109,6 +109,11 @@ function EntryPage() {
               "Entre com o mesmo e-mail usado na compra do Plano Completo."
             )}
           </p>
+          {checking && (
+            <p className="text-sm" role="status">
+              Aguarde até 2 minutos e confira a caixa de Spam/Promoções antes de pedir um novo código.
+            </p>
+          )}
           <form className="customer-entry-form" onSubmit={handleSubmit} aria-busy={busy}>
             {checking ? (
               <>
