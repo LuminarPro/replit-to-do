@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight, CalendarRange, Info, Layers3 } from "lucide-react";
 
 import { BonusCard } from "@/components/bonus-card";
+import { HeroIllustration } from "@/components/hero-illustration";
 import { SectionHeading } from "@/components/section-heading";
 import { StatusBadge } from "@/components/status-badge";
 import { bonuses, fronts, moments, officialMetrics, situations } from "@/data/toolbox";
@@ -63,7 +64,8 @@ function HomePage() {
     <main id="topo">
       <section className="border-b border-foreground/10 bg-paper">
         <div className="mx-auto w-full max-w-[1280px] px-5 py-10 sm:px-8 sm:py-14 lg:px-12">
-          <div className="max-w-3xl">
+          <div className="grid items-center gap-3 sm:grid-cols-[minmax(0,1fr)_190px] sm:gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
+            <div className="max-w-3xl">
             <StatusBadge>Biblioteca profissional</StatusBadge>
             <h1 className="mt-5 font-display text-4xl font-semibold leading-[1.03] tracking-[-0.05em] text-foreground sm:text-5xl lg:text-6xl">
               Encontre um recurso para sua próxima sessão.
@@ -71,6 +73,10 @@ function HomePage() {
             <p className="mt-4 max-w-2xl text-base leading-7 text-muted-foreground">
               Explore os materiais, consulte os guias de aplicação e use os filtros para chegar ao que procura.
             </p>
+            </div>
+            <div className="mx-auto w-full max-w-[140px] sm:max-w-none">
+              <HeroIllustration />
+            </div>
           </div>
           <nav aria-label="Atalhos da biblioteca" className="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             <Link
