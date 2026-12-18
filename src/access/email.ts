@@ -2,9 +2,13 @@ import { emailAddress, type Bindings } from "./config.ts";
 
 export type Mailer = (recipient: string, code: string) => Promise<void>;
 
-function safeDiagnostic(value: unknown): string | undefined {
+function safeDiagnostic(value: unknown, secrets: string[] = []): string | undefined {
   if (typeof value !== "string" && typeof value !== "number") return undefined;
-  const text = String(value)
+  let text = String(value);
+  for (const secret of secrets) {
+    if (secret) text = text.split(secret).join("[redigido]");
+  }
+  text = text
     .replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi, "[redigido]")
     .replace(/\b\d{6}\b/g, "[redigido]")
     .replace(/\b(?:xkeysib-)?[A-Za-z0-9_-]{32,}\b/gi, "[redigido]")
@@ -32,27 +36,35 @@ async function brevoErrorDetails(response: Response) {
 }
 
 export function configuredMailer(env: Bindings): Mailer | null {
-  const from = emailAddress(env.EMAIL_FROM);
-  const key = env.BREVO_API_KEY;
-  if (env.EMAIL_PROVIDER !== "brevo" || !from || !key?.trim()) return null;
+  const from = emailAddress(env.EMAIL_FROM?.trim());
+  const key = env.BREVO_API_KEY?.trim();
+  const endpoint = "https://api.brevo.com/v3/smtp/email".trim();
+  if (env.EMAIL_PROVIDER?.trim() !== "brevo" || !from || !key) return null;
+
   return async (recipient, code) => {
     let response: Response;
     try {
-      response = await fetch("https://api.brevo.com/v3/smtp/email", {
+      const headers = new Headers({
+        "api-key": key,
+        "content-type": "application/json",
+        accept: "application/json",
+      });
+      const request = new Request(endpoint, {
         method: "POST",
-        redirect: "error",
-        signal: AbortSignal.timeout(8000),
-        headers: { "api-key": key, "content-type": "application/json", accept: "application/json" },
+        headers,
         body: JSON.stringify({
-          sender: { email: from, name: "Caixa de Ferramentas TOD" },
-          to: [{ email: recipient }],
+          sender: { email: from.trim(), name: "Caixa de Ferramentas TOD" },
+          to: [{ email: recipient.trim() }],
           subject: "Seu código de acesso à Caixa TOD",
           textContent: `Seu código de acesso é ${code}. Ele vale por 24 horas e só pode ser usado uma vez. Não compartilhe esse código. Se você não o solicitou, ignore esta mensagem.`,
         }),
       });
+      response = await fetch(request);
     } catch (error) {
+      const errorMessage = error instanceof Error ? error.message : String(error);
       console.error("Caixa TOD: falha de conexão com Brevo", {
         errorType: error instanceof Error ? error.name : "UnknownError",
+        message: safeDiagnostic(errorMessage, [key, from, recipient, code]),
       });
       throw new Error("Falha no envio");
     }
