@@ -23,9 +23,9 @@ function BonusPage() {
   return (
     <main id="topo">
       <PageIntro
-        eyebrow="Seis bônus cadastrados"
+        eyebrow="Seis bônus do Plano Completo"
         title="Materiais para ampliar a sessão."
-        description="Abra o jogo Desafio Freio Rápido. Os outros cinco bônus estão listados, mas ainda não têm conteúdo acessível nesta plataforma."
+        description="Acesse as cinco coleções de PDFs protegidos e o jogo interativo Desafio Freio Rápido."
       >
         <Link to="/" className="inline-flex items-center gap-2 text-sm font-bold text-foreground">
           <ArrowLeft className="size-4" aria-hidden="true" />

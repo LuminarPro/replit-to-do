@@ -35,7 +35,7 @@ export const officialMetrics = [
   { value: 40, label: "recursos", detail: "PDFs na biblioteca" },
   { value: 40, label: "guias profissionais", detail: "Orientações ligadas aos recursos" },
   { value: 5, label: "frentes", detail: "Filtros do catálogo" },
-  { value: 6, label: "bônus cadastrados", detail: "1 disponível nesta plataforma" },
+  { value: 6, label: "bônus", detail: "6 disponíveis · 5 coleções e 1 jogo" },
 ] as const;
 
 export const moments: Moment[] = [
@@ -114,5 +114,5 @@ export const bonuses: Bonus[] = [
 
 export const editorialStatus = {
   preparation: "Disponível na biblioteca",
-  approval: "Ainda não disponível nesta plataforma",
+  approval: "Disponível na plataforma",
 } as const;

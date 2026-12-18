@@ -291,7 +291,7 @@ function HomePage() {
           <SectionHeading
             eyebrow="Bônus"
             title="Bônus da biblioteca"
-            description="O Desafio Freio Rápido está disponível para abrir. Os outros cinco bônus ainda não têm conteúdo acessível nesta plataforma."
+            description="Acesse as cinco coleções de PDFs protegidos e o jogo interativo Desafio Freio Rápido."
             action={
               <Link
                 to="/bonus"
@@ -320,7 +320,7 @@ function HomePage() {
               Como encontrar o que você precisa
             </h2>
             <p className="mt-3 text-sm leading-6 text-muted-foreground">
-              Abra Recursos para consultar materiais e filtrar por frente, idade, situação ou formato. Em Guias profissionais, encontre a orientação correspondente; em Bônus, acesse o Desafio Freio Rápido.
+              Abra Recursos para consultar materiais e filtrar por frente, idade, situação ou formato. Em Guias profissionais, encontre a orientação correspondente; em Bônus, consulte as cinco coleções e abra o jogo.
             </p>
           </div>
           <StatusBadge>Biblioteca disponível</StatusBadge>

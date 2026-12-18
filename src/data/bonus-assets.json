@@ -1,0 +1,242 @@
+[
+  {
+    "bonusId": "B01",
+    "assetRef": "bonus/B01/pdf/b01-kit-plano-b",
+    "label": "Kit Plano B",
+    "category": "pdf"
+  },
+  {
+    "bonusId": "B02",
+    "assetRef": "bonus/B02/fillable/b02-kit-planejamento-de-sessoes-tod-preenchivel",
+    "label": "Kit Planejamento De Sessoes Tod — Versão Preenchível",
+    "category": "fillable"
+  },
+  {
+    "bonusId": "B02",
+    "assetRef": "bonus/B02/fillable/b02-m01-preenchivel",
+    "label": "M01 — Versão Preenchível",
+    "category": "fillable"
+  },
+  {
+    "bonusId": "B02",
+    "assetRef": "bonus/B02/fillable/b02-m02-preenchivel",
+    "label": "M02 — Versão Preenchível",
+    "category": "fillable"
+  },
+  {
+    "bonusId": "B02",
+    "assetRef": "bonus/B02/fillable/b02-m03-preenchivel",
+    "label": "M03 — Versão Preenchível",
+    "category": "fillable"
+  },
+  {
+    "bonusId": "B02",
+    "assetRef": "bonus/B02/fillable/b02-m04-preenchivel",
+    "label": "M04 — Versão Preenchível",
+    "category": "fillable"
+  },
+  {
+    "bonusId": "B02",
+    "assetRef": "bonus/B02/fillable/b02-m05-preenchivel",
+    "label": "M05 — Versão Preenchível",
+    "category": "fillable"
+  },
+  {
+    "bonusId": "B02",
+    "assetRef": "bonus/B02/printable/b02-kit-planejamento-de-sessoes-tod-imprimivel",
+    "label": "Kit Planejamento De Sessoes Tod — Versão Para Imprimir",
+    "category": "printable"
+  },
+  {
+    "bonusId": "B02",
+    "assetRef": "bonus/B02/printable/b02-m01-imprimivel",
+    "label": "M01 — Versão Para Imprimir",
+    "category": "printable"
+  },
+  {
+    "bonusId": "B02",
+    "assetRef": "bonus/B02/printable/b02-m02-imprimivel",
+    "label": "M02 — Versão Para Imprimir",
+    "category": "printable"
+  },
+  {
+    "bonusId": "B02",
+    "assetRef": "bonus/B02/printable/b02-m03-imprimivel",
+    "label": "M03 — Versão Para Imprimir",
+    "category": "printable"
+  },
+  {
+    "bonusId": "B02",
+    "assetRef": "bonus/B02/printable/b02-m04-imprimivel",
+    "label": "M04 — Versão Para Imprimir",
+    "category": "printable"
+  },
+  {
+    "bonusId": "B02",
+    "assetRef": "bonus/B02/printable/b02-m05-imprimivel",
+    "label": "M05 — Versão Para Imprimir",
+    "category": "printable"
+  },
+  {
+    "bonusId": "B03",
+    "assetRef": "bonus/B03/fillable/b03-f01-observacoes-da-sessao-preenchivel",
+    "label": "F01 Observacoes Da Sessao — Versão Preenchível",
+    "category": "fillable"
+  },
+  {
+    "bonusId": "B03",
+    "assetRef": "bonus/B03/fillable/b03-f02-demandas-percebidas-preenchivel",
+    "label": "F02 Demandas Percebidas — Versão Preenchível",
+    "category": "fillable"
+  },
+  {
+    "bonusId": "B03",
+    "assetRef": "bonus/B03/fillable/b03-f03-pequenas-conquistas-percebidas-preenchivel",
+    "label": "F03 Pequenas Conquistas Percebidas — Versão Preenchível",
+    "category": "fillable"
+  },
+  {
+    "bonusId": "B03",
+    "assetRef": "bonus/B03/fillable/b03-f04-alem-do-consultorio-preenchivel",
+    "label": "F04 Alem Do Consultorio — Versão Preenchível",
+    "category": "fillable"
+  },
+  {
+    "bonusId": "B03",
+    "assetRef": "bonus/B03/fillable/b03-f05-proximos-passos-preenchivel",
+    "label": "F05 Proximos Passos — Versão Preenchível",
+    "category": "fillable"
+  },
+  {
+    "bonusId": "B03",
+    "assetRef": "bonus/B03/fillable/b03-mapa-das-pequenas-conquistas-preenchivel",
+    "label": "Mapa Das Pequenas Conquistas — Versão Preenchível",
+    "category": "fillable"
+  },
+  {
+    "bonusId": "B03",
+    "assetRef": "bonus/B03/printable/b03-f01-observacoes-da-sessao-imprimivel",
+    "label": "F01 Observacoes Da Sessao — Versão Para Imprimir",
+    "category": "printable"
+  },
+  {
+    "bonusId": "B03",
+    "assetRef": "bonus/B03/printable/b03-f02-demandas-percebidas-imprimivel",
+    "label": "F02 Demandas Percebidas — Versão Para Imprimir",
+    "category": "printable"
+  },
+  {
+    "bonusId": "B03",
+    "assetRef": "bonus/B03/printable/b03-f03-pequenas-conquistas-percebidas-imprimivel",
+    "label": "F03 Pequenas Conquistas Percebidas — Versão Para Imprimir",
+    "category": "printable"
+  },
+  {
+    "bonusId": "B03",
+    "assetRef": "bonus/B03/printable/b03-f04-alem-do-consultorio-imprimivel",
+    "label": "F04 Alem Do Consultorio — Versão Para Imprimir",
+    "category": "printable"
+  },
+  {
+    "bonusId": "B03",
+    "assetRef": "bonus/B03/printable/b03-f05-proximos-passos-imprimivel",
+    "label": "F05 Proximos Passos — Versão Para Imprimir",
+    "category": "printable"
+  },
+  {
+    "bonusId": "B03",
+    "assetRef": "bonus/B03/printable/b03-mapa-das-pequenas-conquistas-imprimivel",
+    "label": "Mapa Das Pequenas Conquistas — Versão Para Imprimir",
+    "category": "printable"
+  },
+  {
+    "bonusId": "B04",
+    "assetRef": "bonus/B04/fillable/r01-devolutiva-inicial-preenchivel",
+    "label": "R01 Devolutiva Inicial — Versão Preenchível",
+    "category": "fillable"
+  },
+  {
+    "bonusId": "B04",
+    "assetRef": "bonus/B04/fillable/r02-devolutiva-acompanhamento-preenchivel",
+    "label": "R02 Devolutiva Acompanhamento — Versão Preenchível",
+    "category": "fillable"
+  },
+  {
+    "bonusId": "B04",
+    "assetRef": "bonus/B04/fillable/r03-alinhamento-expectativas-preenchivel",
+    "label": "R03 Alinhamento Expectativas — Versão Preenchível",
+    "category": "fillable"
+  },
+  {
+    "bonusId": "B04",
+    "assetRef": "bonus/B04/printable/r01-devolutiva-inicial-imprimivel",
+    "label": "R01 Devolutiva Inicial — Versão Para Imprimir",
+    "category": "printable"
+  },
+  {
+    "bonusId": "B04",
+    "assetRef": "bonus/B04/printable/r02-devolutiva-acompanhamento-imprimivel",
+    "label": "R02 Devolutiva Acompanhamento — Versão Para Imprimir",
+    "category": "printable"
+  },
+  {
+    "bonusId": "B04",
+    "assetRef": "bonus/B04/printable/r03-alinhamento-expectativas-imprimivel",
+    "label": "R03 Alinhamento Expectativas — Versão Para Imprimir",
+    "category": "printable"
+  },
+  {
+    "bonusId": "B05",
+    "assetRef": "bonus/B05/fillable/b05-kit-da-sessao-para-casa-preenchivel",
+    "label": "Kit Da Sessao Para Casa — Versão Preenchível",
+    "category": "fillable"
+  },
+  {
+    "bonusId": "B05",
+    "assetRef": "bonus/B05/fillable/b05-m03-preenchivel",
+    "label": "M03 — Versão Preenchível",
+    "category": "fillable"
+  },
+  {
+    "bonusId": "B05",
+    "assetRef": "bonus/B05/fillable/b05-m04-preenchivel",
+    "label": "M04 — Versão Preenchível",
+    "category": "fillable"
+  },
+  {
+    "bonusId": "B05",
+    "assetRef": "bonus/B05/pdf/b05-m01-entendendo-o-tod",
+    "label": "M01 Entendendo O Tod",
+    "category": "pdf"
+  },
+  {
+    "bonusId": "B05",
+    "assetRef": "bonus/B05/printable/b05-kit-da-sessao-para-casa-imprimivel",
+    "label": "Kit Da Sessao Para Casa — Versão Para Imprimir",
+    "category": "printable"
+  },
+  {
+    "bonusId": "B05",
+    "assetRef": "bonus/B05/printable/b05-m02-imprimivel",
+    "label": "M02 — Versão Para Imprimir",
+    "category": "printable"
+  },
+  {
+    "bonusId": "B05",
+    "assetRef": "bonus/B05/printable/b05-m03-imprimivel",
+    "label": "M03 — Versão Para Imprimir",
+    "category": "printable"
+  },
+  {
+    "bonusId": "B05",
+    "assetRef": "bonus/B05/printable/b05-m04-imprimivel",
+    "label": "M04 — Versão Para Imprimir",
+    "category": "printable"
+  },
+  {
+    "bonusId": "B05",
+    "assetRef": "bonus/B05/printable/b05-m05-imprimivel",
+    "label": "M05 — Versão Para Imprimir",
+    "category": "printable"
+  }
+]
