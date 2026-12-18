@@ -10,12 +10,13 @@ function worksheet(id: string) {
 }
 
 describe("FillableWorksheet", () => {
-  it("shows the official REC-07 worksheet fields and prints the filled official pages", () => {
+  it("shows the official REC-07 worksheet fields and prints the filled official pages", async () => {
     const print = vi.spyOn(window, "print").mockImplementation(() => undefined);
     render(<FillableWorksheet resource={worksheet("REC-07")} onBack={vi.fn()} />);
-    fireEvent.change(screen.getByLabelText("O que eu escolho fazer ou experimentar?"), { target: { value: "Desenhar" } });
+    const activityField = await screen.findByLabelText("Minha atividade ou ideia — espaço para escrever");
+    fireEvent.change(activityField, { target: { value: "Desenhar" } });
     fireEvent.click(screen.getByRole("button", { name: "Pedir ajuda" }));
-    expect(screen.getByLabelText("O que eu escolho fazer ou experimentar?")).toHaveValue("Desenhar");
+    expect(activityField).toHaveValue("Desenhar");
     fireEvent.click(screen.getByRole("button", { name: /Imprimir/ }));
     expect(print).toHaveBeenCalledOnce();
     print.mockRestore();

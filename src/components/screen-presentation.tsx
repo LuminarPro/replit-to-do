@@ -95,7 +95,6 @@ export function ScreenPresentation({ resource, onBack }: { resource: OfficialRes
         loadingTask = pdfjsLib.getDocument({ data: new Uint8Array(await response.arrayBuffer()) });
         const document = await loadingTask.promise;
         if (disposed) {
-          await document.destroy();
           return;
         }
         setPdf(document);
@@ -160,7 +159,7 @@ export function ScreenPresentation({ resource, onBack }: { resource: OfficialRes
               canvas.height = Math.ceil(viewport.height);
               canvas.style.width = logicalViewport.width + "px";
               canvas.style.height = logicalViewport.height + "px";
-              const task = page.render({ canvasContext: context, viewport });
+              const task = page.render({ canvas, canvasContext: context, viewport });
               currentTasks.current.push(task);
               await task.promise;
             };
