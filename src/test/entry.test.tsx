@@ -40,3 +40,13 @@ it("não promete envio se o serviço estiver desativado", async () => {
   expect(await screen.findByRole("alert")).toHaveTextContent("temporariamente indisponível");
   expect(screen.queryByLabelText("Código de 6 dígitos")).toBeNull();
 });
+
+it("mostra o estado de código expirado e leva de volta à solicitação", async () => {
+  vi.stubGlobal("fetch", vi.fn().mockResolvedValueOnce({ status: 202 }).mockResolvedValueOnce({ status: 410 }));
+  openForm();
+  const input = await screen.findByLabelText("Código de 6 dígitos");
+  fireEvent.change(input, { target: { value: "123456" } });
+  fireEvent.click(screen.getByRole("button", { name: "Entrar na biblioteca" }));
+  expect(await screen.findByText("Esse código expirou.")).toBeInTheDocument();
+  expect(screen.getByRole("link", { name: "Pedir novo código" })).toHaveAttribute("href", "/entrar");
+});

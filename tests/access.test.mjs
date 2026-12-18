@@ -73,6 +73,7 @@ function setup(t) {
     assert.ok(init.headers["api-key"] === env.BREVO_API_KEY);
     const mail = JSON.parse(init.body);
     assert.equal(mail.to[0].email, email);
+    assert.match(mail.textContent, /24 horas/);
     deliveries.push(mail.textContent.match(/\d{6}/)[0]);
     return new Response(null, { status: 201 });
   });
@@ -100,6 +101,9 @@ function setup(t) {
     assert.equal(result.status, 204);
     const cookie = result.headers.get("set-cookie");
     assert.ok(["Secure", "HttpOnly", "SameSite=Lax", "Path=/"].every((x) => cookie.includes(x)));
+    assert.ok(cookie.includes("Max-Age=34560000"));
+    const session = sql.prepare("SELECT expires_at FROM sessions").get();
+    assert.ok(Math.abs(session.expires_at - Date.now() - 400 * 86400000) < 1000);
     return cookie.split(";")[0];
   }
   return { sql, env, pairs, deliveries, reads, call, post, webhook, paid, send, check, enter };
@@ -126,6 +130,9 @@ if (built)
     const page = await hit("/entrar");
     assert.equal(page.status, 200);
     assert.ok((await page.text()).includes("Receber código"));
+    assert.equal(page.headers.get("referrer-policy"), "no-referrer");
+    assert.equal(page.headers.get("x-frame-options"), "DENY");
+    assert.match(page.headers.get("content-security-policy"), /frame-ancestors 'none'/);
     assert.equal((await hit(file)).status, 401);
     assert.equal((await hit(routes.webhook, paid())).status, 204);
     assert.equal((await hit(routes.send, { email })).status, 202);
@@ -315,8 +322,10 @@ test("expiração, intervalo entre envios e cinco tentativas", async (t) => {
   await send();
   await send();
   assert.equal(deliveries.length, 1);
+  const issued = sql.prepare("SELECT issued_at, expires_at FROM login_codes WHERE email=?").get(email);
+  assert.equal(issued.expires_at - issued.issued_at, 86400000);
   sql.exec("UPDATE login_codes SET expires_at=0, issued_at=0");
-  assert.equal((await check()).status, 401);
+  assert.equal((await check()).status, 410);
   await send();
   const wrong = deliveries.at(-1) === "000000" ? "111111" : "000000";
   for (let i = 0; i < 5; i++) assert.equal((await check(wrong)).status, 401);

@@ -2,6 +2,9 @@ import { emailAddress, readJson, reply, sign, type Database, type Bindings } fro
 import { configuredMailer, type Mailer } from "./email.ts";
 
 const DAY = 86400000;
+const OTP_LIFETIME = 24 * 60 * 60 * 1000;
+const SESSION_LIFETIME_DAYS = 400;
+const SESSION_MAX_AGE = SESSION_LIFETIME_DAYS * 24 * 60 * 60;
 const COOKIE = "__Host-tod_session";
 const COOKIE_OPTIONS = "Secure; HttpOnly; SameSite=Lax; Path=/";
 const active = "p.status='paid' AND (p.expires_at IS NULL OR p.expires_at>?)";
@@ -83,7 +86,7 @@ async function issue(db: Database, email: string, key: string, send: Mailer) {
     ON CONFLICT(email) DO UPDATE SET digest=excluded.digest,issued_at=excluded.issued_at,
       expires_at=excluded.expires_at,attempts=0 WHERE issued_at<=? RETURNING issued_at`,
     )
-    .bind(email, digest, now, now + 600000, now - 60000)
+    .bind(email, digest, now, now + OTP_LIFETIME, now - 60000)
     .first();
   if (!reserved) return;
   try {
@@ -111,18 +114,24 @@ async function verify(db: Database, email: string, code: string, key: string, se
     )
     .bind(digest, email, now, digest)
     .first<{ matched: number }>();
-  if (valid?.matched !== 1) return reply(401);
+  if (valid?.matched !== 1) {
+    const current = await db
+      .prepare("SELECT expires_at FROM login_codes WHERE email=?")
+      .bind(email)
+      .first<{ expires_at: number }>();
+    return current && current.expires_at <= now ? reply(410) : reply(401);
+  }
   const token = crypto.randomUUID() + crypto.randomUUID();
   const session = await db
     .prepare(
       `INSERT INTO sessions(digest,email,expires_at)
     SELECT ?,p.email,? FROM purchases p WHERE p.email=? AND ${active} LIMIT 1 RETURNING expires_at`,
     )
-    .bind(await sign(sessionKey, token), now + 30 * DAY, email, now)
+    .bind(await sign(sessionKey, token), now + SESSION_LIFETIME_DAYS * DAY, email, now)
     .first();
   if (!session) return reply(401);
   return reply(204, {
-    "set-cookie": COOKIE + "=" + token + "; Max-Age=2592000; " + COOKIE_OPTIONS,
+    "set-cookie": COOKIE + "=" + token + "; Max-Age=" + SESSION_MAX_AGE + "; " + COOKIE_OPTIONS,
   });
 }
 

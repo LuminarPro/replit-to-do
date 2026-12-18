@@ -16,7 +16,7 @@ export function configuredMailer(env: Bindings): Mailer | null {
         sender: { email: from, name: "Caixa de Ferramentas TOD" },
         to: [{ email: recipient }],
         subject: "Seu código de acesso à Caixa TOD",
-        textContent: `Seu código de acesso é ${code}. Ele vale por 10 minutos e só pode ser usado uma vez. Não compartilhe esse código. Se você não o solicitou, ignore esta mensagem.`,
+        textContent: `Seu código de acesso é ${code}. Ele vale por 24 horas e só pode ser usado uma vez. Não compartilhe esse código. Se você não o solicitou, ignore esta mensagem.`,
       }),
     });
     if (!response.ok) throw new Error("Falha no envio");

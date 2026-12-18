@@ -22,6 +22,22 @@ export default defineConfig({
       wrangler: {
         r2_buckets: [{ binding: "PRIVATE_FILES", bucket_name: "caixa-tod-private" }],
         name: "caixatod",
+        vars: {
+          COMMERCIAL_ACCESS: "enabled",
+          ACCESS_VALIDITY: "unlimited",
+          EMAIL_PROVIDER: "brevo",
+          EMAIL_FROM: "acesso@luminarpro.online",
+          WIAPY_COMPLETE_CHECKOUTS: JSON.stringify([
+            {
+              checkoutId: "6b1eea548e5ac86a66385a69",
+              productId: "6b244f8214bbf1ee843e8db3",
+            },
+            {
+              checkoutId: "6b209278d7ccec9ebafac977",
+              productId: "6b244fb3422cc8b6123e7266",
+            },
+          ]),
+        },
         ...(databaseId
           ? {
               keep_vars: true,

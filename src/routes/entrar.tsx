@@ -14,6 +14,7 @@ export const Route = createFileRoute("/entrar")({
 
 function EntryPage() {
   const [notice, setNotice] = useState("");
+  const [codeExpired, setCodeExpired] = useState(false);
 
   const [email, setEmail] = useState("");
   const [code, setCode] = useState("");
@@ -30,6 +31,7 @@ function EntryPage() {
     if (busy) return;
     setBusy(true);
     setNotice("");
+    setCodeExpired(false);
     try {
       const res = await fetch(validate ? "/api/acesso/validar" : "/api/acesso/codigo", {
         method: "POST",
@@ -46,12 +48,12 @@ function EntryPage() {
         setChecking(true);
         setCode("");
         setWait(60);
+      } else if (validate && res.status === 410) {
+        setCodeExpired(true);
       } else if (res.status === 429) {
         setNotice("Muitas tentativas. Aguarde alguns minutos e tente novamente.");
       } else if (res.status === 401) {
-        setNotice(
-          "Código inválido, expirado ou já utilizado. Confira o e-mail ou solicite outro código.",
-        );
+        setNotice("Código inválido ou já utilizado. Confira os seis dígitos e tente novamente.");
       } else {
         setNotice("O acesso está temporariamente indisponível. Tente novamente mais tarde.");
       }
@@ -101,7 +103,7 @@ function EntryPage() {
               <>
                 Se houver uma compra ativa do Plano Completo para{" "}
                 <strong className="break-all">{email}</strong>, você receberá um código válido por
-                10 minutos. Confira também o spam.
+                24 horas. Confira também o spam.
               </>
             ) : (
               "Entre com o mesmo e-mail usado na compra do Plano Completo."
@@ -168,6 +170,14 @@ function EntryPage() {
               </div>
             )}
           </form>
+          {codeExpired && (
+            <div className="customer-entry-notice" role="alert">
+              <p>Esse código expirou.</p>
+              <a className="underline" href="/entrar">
+                Pedir novo código
+              </a>
+            </div>
+          )}
           {notice && (
             <p className="customer-entry-notice" role="alert">
               {notice}
