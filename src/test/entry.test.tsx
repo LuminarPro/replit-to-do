@@ -25,6 +25,9 @@ it("troca e-mail por código, limita reenvio e permite corrigir o endereço", as
   openForm();
   const input = await screen.findByLabelText("Código de 6 dígitos");
   expect(api.mock.calls[0]?.[0]).toBe("/api/acesso/codigo");
+  expect(await screen.findByRole("status")).toHaveTextContent(
+    "Aguarde até 2 minutos e confira a caixa de Spam/Promoções antes de pedir um novo código.",
+  );
   expect(screen.getByRole("button", { name: /Reenviar em/ })).toBeDisabled();
   fireEvent.change(input, { target: { value: "012345" } });
   fireEvent.click(screen.getByRole("button", { name: "Entrar na biblioteca" }));
