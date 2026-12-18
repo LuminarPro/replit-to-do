@@ -14,6 +14,7 @@ import {
 import { DetailLayout } from "@/components/layout-primitives";
 import { ResourceCard } from "@/components/resource-card";
 import { ResourceModeIcons } from "@/components/resource-mode-icons";
+import { ResourceUsageOptions } from "@/components/resource-usage-options";
 import { officialResources, type OfficialResourceMetadata } from "@/data/resources";
 import { fronts, moments, situations } from "@/data/toolbox";
 import { resourceArtworkSrc } from "@/data/resource-art";
@@ -172,11 +173,15 @@ function ResourceDetailPage({
           </div>
 
           <section className="mt-6 border-t border-foreground/10 pt-5">
-            <div className="mb-3 grid gap-2">
-              <h2 className="font-display text-xl font-semibold text-foreground sm:text-2xl">Escolha como utilizar</h2>
-              <ResourceModeIcons resource={resource} />
-              {resource.useModes.length > 1 && <p className="text-[10px] leading-4 text-muted-foreground">{resource.useModes.includes("hibrido_impresso_e_tela") ? "O modo híbrido exige papel e tela ao mesmo tempo. As demais opções podem ser escolhidas separadamente." : "Escolha uma das formas disponíveis; papel e tela são alternativas, não precisam ser usados juntos."}</p>}
-            </div>
+            {resource.useModes.includes("apoio_visual_tela") ? (
+              <ResourceUsageOptions resource={resource} />
+            ) : (
+              <div className="mb-3 grid gap-2">
+                <h2 className="font-display text-xl font-semibold text-foreground sm:text-2xl">Escolha como utilizar</h2>
+                <ResourceModeIcons resource={resource} />
+                {resource.useModes.length > 1 && <p className="text-[10px] leading-4 text-muted-foreground">{resource.useModes.includes("hibrido_impresso_e_tela") ? "O modo híbrido exige papel e tela ao mesmo tempo. As demais opções podem ser escolhidas separadamente." : "Escolha uma das formas disponíveis; papel e tela são alternativas, não precisam ser usados juntos."}</p>}
+              </div>
+            )}
             <div className="grid gap-2">
               <ResourceAccessOption icon={Printer} title="Material em PDF" detail="Arquivo oficial servido pelo acesso protegido." href={protectedDocumentUrl(resource.id, "resource")} downloadHref={protectedDocumentUrl(resource.id, "resource", true)} downloadLabel="Baixar PDF" />
               <ResourceAccessOption icon={BookOpen} title="Guia profissional" detail="Guia oficial servido pelo acesso protegido." href={protectedDocumentUrl(resource.id, "guide")} downloadHref={protectedDocumentUrl(resource.id, "guide", true)} downloadLabel="Baixar guia" />
@@ -192,28 +197,28 @@ function ResourceDetailPage({
                   <span><span className="block text-sm font-bold text-foreground">{resource.id === "REC-13" ? "Explorar a roda na tela" : resource.id === "REC-10" ? "Usar o termômetro na tela" : "Escolher uma ação na tela"}</span><span className="mt-1 block text-[11px] leading-4 text-muted-foreground">{resource.id === "REC-13" ? "Selecione uma possibilidade no próprio recurso, troque de ideia ou passe. Nada fica registrado." : resource.id === "REC-10" ? "Indique uma faixa opcional e, se quiser, escolha formas de apoio. Nada é avaliado ou registrado." : "Escolha pausar, escolher ou seguir/encerrar; você também pode passar. Nada fica registrado."}</span></span>
                 </button>
               )}
-                            {resource.useModes.includes("apoio_visual_tela") && (
+              {resource.useModes.includes("apoio_visual_tela") && (
                 <button type="button" onClick={onUseOnScreen} className="flex min-h-[76px] items-center gap-3 rounded-2xl border border-foreground/10 bg-[#EAF5F3] px-3 py-3 text-left transition hover:bg-[#D8ECE9] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-coral sm:px-4">
                   <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-white text-[#285D5A] shadow-sm"><Monitor className="size-5" aria-hidden="true" /></span>
-                  <span><span className="block text-sm font-bold text-foreground">Usar na tela</span><span className="mt-1 block text-[11px] leading-4 text-muted-foreground">Apresente o PDF original; a profissional conduz por fala, imagem ou apontamento.</span></span>
+                  <span><span className="block text-sm font-bold text-foreground">Apresentar PDF na tela</span><span className="mt-1 block text-[11px] leading-4 text-muted-foreground">Abra o PDF oficial para apresentar.</span></span>
                 </button>
               )}
               {["REC-07", "REC-11", "REC-32"].includes(resource.id) && (
                 <button type="button" onClick={onFillWorksheet} className="flex min-h-[76px] items-center gap-3 rounded-2xl border border-foreground/10 bg-[#E9DCF5]/65 px-3 py-3 text-left transition hover:bg-[#E9DCF5] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-coral sm:px-4">
                   <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-white text-foreground shadow-sm"><Monitor className="size-5" aria-hidden="true" /></span>
-                  <span><span className="block text-sm font-bold text-foreground">Preencher na tela</span><span className="mt-1 block text-[11px] leading-4 text-muted-foreground">Campos temporários; imprimir ou salvar uma cópia em PDF.</span></span>
+                  <span><span className="block text-sm font-bold text-foreground">Preencher na tela</span><span className="mt-1 block text-[11px] leading-4 text-muted-foreground">Escreva, desenhe ou marque opções. Ao sair, tudo é apagado; imprima ou salve em PDF para guardar.</span></span>
                 </button>
               )}
               {resource.id === "REC-34" && (
                 <button type="button" onClick={onStartDigital} className="flex min-h-[76px] items-center gap-3 rounded-2xl border border-foreground/10 bg-[#DDF0DF]/65 px-3 py-3 text-left transition hover:bg-[#DDF0DF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-coral sm:px-4">
                   <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-white text-[#286B68] shadow-sm"><Monitor className="size-5" aria-hidden="true" /></span>
-                  <span><span className="block text-sm font-bold text-foreground">Usar na tela</span><span className="mt-1 block text-[11px] leading-4 text-muted-foreground">Prepare e apresente as opções disponíveis neste encontro.</span></span>
+                  <span><span className="block text-sm font-bold text-foreground">Usar na tela</span><span className="mt-1 block text-[11px] leading-4 text-muted-foreground">Prepare até quatro atividades; a criança escolhe, sugere outra ou passa. Nada fica registrado.</span></span>
                 </button>
               )}
             </div>
-            <p className="mt-3 text-[11px] leading-5 text-muted-foreground">
+            {!resource.useModes.includes("apoio_visual_tela") && <p className="mt-3 text-[11px] leading-5 text-muted-foreground">
               {resource.printerlessPlatformAvailable ? (resource.useModes.includes("digital_interativo") || resource.useModes.includes("preenchimento_digital") ? "A opção digital está disponível e pode ser usada sem impressão." : "O PDF pode ser usado na tela como apoio visual, sem impressão, conforme a orientação do material.") : resource.printerlessSuitable ? "O material é adequado para uso na tela, mas ainda não está disponível nesta biblioteca." : "A mecânica integral depende do material impresso."}
-            </p>
+            </p>}
           </section>
           <p className="mt-4 text-[11px] leading-5 text-muted-foreground">
             A prévia reúne apenas recortes visuais reduzidos; os arquivos integrais permanecem fora do bundle público.
