@@ -240,11 +240,13 @@ export function FillableWorksheet({ resource, onBack }: { resource: OfficialReso
     const undoDrawing = () => setDrawings((old) => ({ ...old, [key]: (old[key] ?? []).slice(0, -1) }));
     return (
       <div className="worksheet-drawing-zone" key={key} style={positionStyle(position)}>
-        <div className="worksheet-drawing-controls worksheet-screen-only">
-          <span className="worksheet-sr-only">{label}: desenho opcional</span>
-          <button type="button" aria-label={"Desfazer último traço — " + label} title="Desfazer traço" onClick={undoDrawing} disabled={!strokes.length}><Undo2 size={12} /></button>
-          <button type="button" aria-label={"Apagar desenho — " + label} title="Apagar desenho" onClick={clearDrawing} disabled={!strokes.length}><Eraser size={12} /></button>
-        </div>
+        {strokes.length > 0 && (
+          <div className="worksheet-drawing-controls worksheet-screen-only">
+            <span className="worksheet-sr-only">{label}: desenho opcional</span>
+            <button type="button" aria-label={"Desfazer último traço — " + label} title="Desfazer traço" onClick={undoDrawing}><Undo2 size={12} /></button>
+            <button type="button" aria-label={"Apagar desenho — " + label} title="Apagar desenho" onClick={clearDrawing}><Eraser size={12} /></button>
+          </div>
+        )}
         <div
           className={"worksheet-drawing-surface" + (tool === "draw" ? " is-active" : "")}
           role="img"
