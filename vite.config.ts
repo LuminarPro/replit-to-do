@@ -22,6 +22,16 @@ export default defineConfig({
       wrangler: {
         r2_buckets: [{ binding: "PRIVATE_FILES", bucket_name: "caixa-tod-private" }],
         name: "caixatod",
+        observability: {
+          enabled: true,
+          logs: {
+            enabled: true,
+            head_sampling_rate: 1,
+            invocation_logs: true,
+            persist: true,
+          },
+          traces: { enabled: false },
+        },
         vars: {
           COMMERCIAL_ACCESS: "enabled",
           ACCESS_VALIDITY: "unlimited",
