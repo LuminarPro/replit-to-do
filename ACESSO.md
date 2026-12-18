@@ -1,6 +1,8 @@
 # Caixa TOD • revisão do acesso pós-compra
 
-**Estado da entrega** — o código comercial está sendo preparado para publicação a partir desta branch. O D1 de produção `caixatod-access` foi criado com as quatro tabelas definitivas vazias; a variável de build que incluirá o binding está configurada. O Worker em produção ainda não tem esse binding nem o novo código. Os secrets `WIAPY_WEBHOOK_TOKEN` e `BREVO_API_KEY` foram cadastrados no Worker. A proprietária informou que concluiu a configuração do webhook da Wiapy; a tela do painel não pôde ser conferida nesta sessão. O PDF continua apontando para [a entrada da biblioteca](https://caixatod.luminareduca.workers.dev/entrar). Após validar o código, a rota comercial leva à plataforma em `/`; a tela “Biblioteca de teste” existe apenas no Worker isolado de convite.
+**Estado atual (18/12/2026)** — a proprietária confirmou compra aprovada do Plano Completo promocional, recebimento do código por e-mail e login bem-sucedido na biblioteca. O Worker `caixatod` está em produção; a implantação automática acompanha commits em `main`. O código valida a compra e a sessão no D1 e entrega documentos por rota protegida via R2 privado. O PDF de obrigado continua apontando para [a entrada da biblioteca](https://caixatod.luminareduca.workers.dev/entrar). O Plano Básico mantém sua entrega independente e não libera a biblioteca. Secrets e configurações externas permanecem nos painéis Wiapy, Brevo e Cloudflare; nunca registrar seus valores aqui.
+
+As seções seguintes contêm decisões e passos de configuração da implantação inicial. Quando forem descritos como pendentes, são registros históricos; não repetir sem conferir o estado atual dos painéis.
 
 ## Regras de acesso
 
@@ -21,7 +23,7 @@ Os dois IDs aparecem em “Selecione um ou mais produtos” no formulário de in
 
 O mapeamento foi confirmado pelo teste de webhook da própria Wiapy (17/12/2026). O checkout padrão `6b1eea548e5ac86a66385a69` enviou o produto `6b244f8214bbf1ee843e8db3`; o checkout promocional `6b209278d7ccec9ebafac977` enviou o produto `6b244fb3422cc8b6123e7266`. `checkout.id` e `products[].id` são campos distintos. O arquivo `config/wiapy-completo.json` registra esses pares. O teste usou payload fictício e não concedeu acesso nem criou uma integração persistente na Wiapy.
 
-## Diagnóstico sem compra
+## Diagnóstico histórico sem compra (staging)
 
 Em Integrações → Webhook, o painel oferece seleção de produtos, pagamento aprovado, pagamento estornado, chargeback e Testar. Em um Worker HTTPS separado, sem banco, R2 ou integração comercial, os dois testes de pagamento aprovado retornaram HTTP 200. O teste do checkout padrão e o promocional enviaram os pares acima. A Wiapy informou que o teste usa dados fictícios; isso confirma o formato/mapeamento apresentado no teste, não prova uma transação financeira real.
 
@@ -33,9 +35,9 @@ Para confirmar sem comprar, solicitar à Wiapy um exemplo específico de cada of
 
 Destino **futuro** — `https://caixatod.luminareduca.workers.dev/api/webhooks/wiapy`. A Wiapy envia POST JSON com o token diretamente em `Authorization`. Nenhum token vai na URL. [Referência oficial da Wiapy](https://help.wiapy.com/pt-br/article/webhook-jtggmu/).
 
-## Configuração de produção pendente
+## Registro histórico da configuração inicial
 
-Primeiro testar em ambiente isolado, com banco, credenciais e arquivos de teste próprios. Não reutilizar credenciais de produção em previews. Uma alteração na main aciona a publicação automática. Salvar variáveis no painel também pode criar uma nova versão.
+Este checklist registra a preparação anterior ao primeiro deploy comercial. Os itens abaixo não representam pendências atuais. Para mudanças futuras, confira primeiro o Worker e os serviços externos; commits em `main` acionam a implantação automática. Salvar variáveis no painel também pode criar uma nova versão.
 
 ### 1. Infraestrutura
 
@@ -85,4 +87,4 @@ Sem o binding D1, os secrets ou os dois pares de checkout/produto, o sistema fal
 
 ## Validação local
 
-Usar Node 24 e dependências do lockfile. `bun run test:access` executa a suíte de acesso e a de homologação. Para incluir o Worker compilado, executar o build local, definir `TEST_BUILT_WORKER=1` apenas no processo de teste e repetir a suíte. Os testes usam SQLite em memória, um bucket fictício, IDs aleatórios e a API Brevo simulada. Não fazem chamadas reais. Antes de publicar, validar também D1, provedor, domínio, formulários em celular e comportamento de expiração em um ambiente isolado.
+Usar Node 24 e dependências do lockfile. `bun run test:access` executa a suíte de acesso e a de homologação. Para incluir o Worker compilado, executar o build local, definir `TEST_BUILT_WORKER=1` apenas no processo de teste e repetir a suíte. Os testes usam SQLite em memória, um bucket fictício, IDs aleatórios e a API Brevo simulada. Não fazem chamadas reais. Esses passos foram o procedimento de validação anterior à publicação comercial. Para alterações futuras, valide com o ambiente apropriado e confira as configurações externas sem expor credenciais.

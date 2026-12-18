@@ -19,7 +19,7 @@ O catálogo não associa recursos individuais a Antes/Durante/Depois nem define 
 PDFs e guias integrais são entregues pelo bucket privado R2 após verificação de sessão e permissão no D1. O Plano Completo concede acesso à biblioteca atual; o Plano Básico tem entrega independente. O Desafio Freio Rápido é o único bônus acessível nesta plataforma no estado verificado em 18/12/2026; os outros cinco bônus estão apenas listados e não têm conteúdo vinculado aqui. Nunca incluir PDFs, guias integrais, credenciais ou dados clínicos em assets públicos.
 
 ## Validação e checkpoint
-Scripts: `bun run typecheck`, `bun run lint`, `bun run build`, `bun run test`. A inspeção visual deve cobrir 1440, 1280, 1024, 768, 390 e 360 px. Não marcar build/test/visual como concluído sem execução e inspeção. Stage 03 parcial: prévias, catálogo filtrável, detalhe via query e biblioteca de guias associada. Commits aditivos; não reescrever histórico.
+Scripts: `bun run typecheck`, `bun run lint`, `bun run build`, `bun run test`. A inspeção visual deve cobrir 1440, 1280, 1024, 768, 390 e 360 px. Não marcar build/test/visual como concluído sem execução e inspeção. A área de membros, filtros, guias e acesso pós-compra já estão publicados. O B06 tem experiência interativa própria; B01–B05 ainda não têm documentos ou experiências ligados nesta plataforma. Commits aditivos; não reescrever histórico.
 
 ## Aprovação e integração das revisões (10/12/2026)
 - A proprietária aprovou as versões candidatas de REC-02, REC-03, REC-04, REC-07, REC-10, REC-11, REC-12, REC-15 e REC-26.
@@ -93,7 +93,7 @@ Scripts: `bun run typecheck`, `bun run lint`, `bun run build`, `bun run test`. A
 
 
 ## Estado atual da disponibilidade (verificado em 18/12/2026)
-- Conferidos o `main` do GitHub e o Worker `caixatod`: versão 80 recebeu 100% do tráfego na última implantação consultada.
+- No início da auditoria, a versão 80 recebia 100% do tráfego. As mudanças de comunicação nesta revisão foram compiladas e implantadas pelo fluxo automático de `main`.
 - A rota de acesso comercial exige compra/permissão e sessão; documentos usam `/api/documentos` protegido e armazenamento privado R2. A biblioteca mostra 40 recursos e 40 guias no catálogo, acessíveis a quem tem o Plano Completo.
 - O Plano Básico não concede acesso à biblioteca; sua entrega permanece independente.
 - O B06, Desafio Freio Rápido, tem rota e experiência interativa; B01–B05 aparecem no catálogo, mas seus cartões não apontam para documentos ou experiências próprias e não estão disponíveis nesta plataforma.
