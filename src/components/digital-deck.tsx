@@ -43,7 +43,6 @@ export function DigitalDeck({ resource, onBack }: { resource: OfficialResourceMe
         loadingTask = pdfjsLib.getDocument({ data: new Uint8Array(await response.arrayBuffer()) });
         const document = await loadingTask.promise;
         if (disposed) {
-          await document.destroy();
           return;
         }
         setPdf(document);
@@ -83,12 +82,13 @@ export function DigitalDeck({ resource, onBack }: { resource: OfficialResourceMe
           pageCanvas.height = Math.ceil(viewport.height);
           const context = pageCanvas.getContext("2d");
           if (!context) throw new Error("O navegador não conseguiu preparar as cartas.");
-          task = page.render({ canvasContext: context, viewport });
+          task = page.render({ canvas: pageCanvas, canvasContext: context, viewport });
           currentRender.current = task;
           await task.promise;
           if (disposed) return;
           for (let cardOnPage = 0; cardOnPage < cardBoxes.length; cardOnPage += 1) {
             const box = cardBoxes[cardOnPage];
+            if (!box) continue;
             const x = Math.round(box.x * pageCanvas.width);
             const y = Math.round(box.y * pageCanvas.height);
             const width = Math.min(Math.round(box.width * pageCanvas.width), pageCanvas.width - x);
@@ -148,11 +148,12 @@ export function DigitalDeck({ resource, onBack }: { resource: OfficialResourceMe
         pageCanvas.height = Math.ceil(viewport.height);
         const context = pageCanvas.getContext("2d");
         if (!context) throw new Error("O navegador não conseguiu ampliar esta carta.");
-        task = page.render({ canvasContext: context, viewport });
+        task = page.render({ canvas: pageCanvas, canvasContext: context, viewport });
         currentRender.current = task;
         await task.promise;
         if (disposed) return;
         const box = cardBoxes[selectedCard.cardOnPage];
+        if (!box) throw new Error("Não foi possível localizar esta carta no baralho oficial.");
         const x = Math.round(box.x * pageCanvas.width);
         const y = Math.round(box.y * pageCanvas.height);
         const width = Math.min(Math.round(box.width * pageCanvas.width), pageCanvas.width - x);

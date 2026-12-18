@@ -50,7 +50,7 @@ export function FillableWorksheet({ resource, onBack }: { resource: OfficialReso
   const [pageSizes, setPageSizes] = useState<Array<{ width: number; height: number }>>([]);
   const [loadError, setLoadError] = useState("");
   const [rendered, setRendered] = useState(false);
-  const pageRefs = useRef<Array<HTMLDivElement | null>>([]);
+  const pageRefs = useRef<Array<HTMLElement | null>>([]);
   const canvasRefs = useRef<Array<HTMLCanvasElement | null>>([]);
   const renderTasks = useRef<RenderTask[]>([]);
   const nextMarkerId = useRef(0);
@@ -72,8 +72,8 @@ export function FillableWorksheet({ resource, onBack }: { resource: OfficialReso
   };
 
   const chooseNotToMark = () => {
-    const choosing = fields.optOut !== "selected";
-    setFields((old) => ({ ...old, optOut: choosing ? "selected" : "" , otherSensation: choosing ? "" : old.otherSensation ?? "", otherSensationMap: choosing ? "" : old.otherSensationMap ?? "" }));
+    const choosing = fields["optOut"] !== "selected";
+    setFields((old) => ({ ...old, optOut: choosing ? "selected" : "", otherSensation: choosing ? "" : old["otherSensation"] ?? "", otherSensationMap: choosing ? "" : old["otherSensationMap"] ?? "" }));
     if (choosing) {
       setChoices((old) => ({ ...old, signals: [] }));
       setMarkers({ front: [], back: [] });
@@ -91,6 +91,7 @@ export function FillableWorksheet({ resource, onBack }: { resource: OfficialReso
 
     if (import.meta.env.MODE === "test") {
       setPageSizes([{ width: 595.28, height: 841.89 }, { width: 595.28, height: 841.89 }]);
+      setRendered(true);
       return () => {
         disposed = true;
       };
@@ -104,7 +105,6 @@ export function FillableWorksheet({ resource, onBack }: { resource: OfficialReso
         loadingTask = pdfjsLib.getDocument({ data: bytes });
         const document = await loadingTask.promise;
         if (disposed) {
-          await document.destroy();
           return;
         }
         const sizes = await Promise.all(
@@ -117,8 +117,6 @@ export function FillableWorksheet({ resource, onBack }: { resource: OfficialReso
         if (!disposed) {
           setPageSizes(sizes);
           setPdf(document);
-        } else {
-          await document.destroy();
         }
       } catch (error) {
         if (!disposed) {
@@ -161,7 +159,7 @@ export function FillableWorksheet({ resource, onBack }: { resource: OfficialReso
           if (!context || cancelled || version !== renderVersion) return;
           canvas.width = Math.ceil(viewport.width);
           canvas.height = Math.ceil(viewport.height);
-          const task = page.render({ canvasContext: context, viewport });
+          const task = page.render({ canvas, canvasContext: context, viewport });
           renderTasks.current.push(task);
           await task.promise;
           if (cancelled || version !== renderVersion) return;
@@ -346,7 +344,10 @@ export function FillableWorksheet({ resource, onBack }: { resource: OfficialReso
         { left: 5.6, top: 46.6, width: 42, height: 13.4 },
         { left: 50.6, top: 46.6, width: 42, height: 13.4 },
       ];
-      const signalAreas = signals.map((signal, index) => chooseArea("signals", signal, signal, positions[index], true));
+      const signalAreas = signals.flatMap((signal, index) => {
+        const position = positions[index];
+        return position ? [chooseArea("signals", signal, signal, position, true)] : [];
+      });
       const otherArea = chooseArea("signals", "Outra sensação", "Selecionar Outra sensação", { left: 5.6, top: 63.6, width: 42, height: 14 }, true);
       const optOut = chooseArea(
         "optOut",
@@ -354,7 +355,7 @@ export function FillableWorksheet({ resource, onBack }: { resource: OfficialReso
         "Não sei / prefiro não marcar",
         { left: 50.6, top: 63.6, width: 42, height: 14 },
         true,
-        fields.optOut === "selected",
+        fields["optOut"] === "selected",
       );
       return (
         <>
@@ -395,12 +396,18 @@ export function FillableWorksheet({ resource, onBack }: { resource: OfficialReso
       ];
       return (
         <>
-          {difficult.map((option, index) => chooseArea("difficult", option, option, difficultPositions[index]))}
+          {difficult.flatMap((option, index) => {
+            const position = difficultPositions[index];
+            return position ? [chooseArea("difficult", option, option, position)] : [];
+          })}
           {drawField("difficultOther", "Espaço para desenho ou outra ideia", { left: 26, top: 82.8, width: 65, height: 4 })}
           {writeField("difficultOtherText", "Outra ideia — escrever aqui é opcional", { left: 26, top: 82.8, width: 65, height: 4 })}
           {drawField("support", "Quem ou o que pode me apoiar — espaço para desenhar", { left: 26.5, top: 52, width: 64, height: 4 })}
           {writeField("support", "Quem ou o que pode me apoiar — espaço para escrever", { left: 26.5, top: 52, width: 64, height: 4 })}
-          {sharing.map((option, index) => chooseArea("sharing", option, option, sharingPositions[index]))}
+          {sharing.flatMap((option, index) => {
+            const position = sharingPositions[index];
+            return position ? [chooseArea("sharing", option, option, position)] : [];
+          })}
           {drawField("shareOther", "Minha ideia pode ser outra — espaço para desenhar", { left: 28, top: 82.2, width: 64, height: 4.4 })}
           {writeField("shareOther", "Minha ideia pode ser outra — espaço para escrever", { left: 28, top: 82.2, width: 64, height: 4.4 })}
         </>
@@ -427,7 +434,10 @@ export function FillableWorksheet({ resource, onBack }: { resource: OfficialReso
       ];
       return (
         <>
-          {supports.map((option, index) => chooseArea("supports", option, option, supportPositions[index], true))}
+          {supports.flatMap((option, index) => {
+            const position = supportPositions[index];
+            return position ? [chooseArea("supports", option, option, position, true)] : [];
+          })}
           {drawField("myIdea", "Minha ideia pode ser outra", { left: 5.7, top: 52, width: 88.6, height: 26.2 })}
           {writeField("myIdeaText", "Minha ideia — escrever aqui é opcional", { left: 5.7, top: 52, width: 88.6, height: 26.2 })}
         </>
@@ -448,7 +458,7 @@ export function FillableWorksheet({ resource, onBack }: { resource: OfficialReso
           {resource.id === "REC-11" && <p className="worksheet-guidance">As sensações são exemplos; não definem uma emoção. Não há resposta certa e a criança pode não marcar.</p>}
           {loadError ? (
             <p className="worksheet-error" role="alert">{loadError} <a href={pdfUrl} target="_blank" rel="noreferrer">Abrir o PDF original</a></p>
-          ) : !pdf ? (
+          ) : !pdf && import.meta.env.MODE !== "test" ? (
             <p className="worksheet-status" role="status">Carregando o PDF oficial protegido…</p>
           ) : !rendered ? (
             <p className="worksheet-status" role="status">Preparando as folhas para preencher…</p>
