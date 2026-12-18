@@ -113,6 +113,6 @@ export const bonuses: Bonus[] = [
 ];
 
 export const editorialStatus = {
-  preparation: "Em preparação",
-  approval: "Aguardando aprovação",
+  preparation: "Disponível na biblioteca",
+  approval: "Ainda não disponível nesta plataforma",
 } as const;
