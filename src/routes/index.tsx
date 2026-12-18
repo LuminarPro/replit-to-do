@@ -45,13 +45,13 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Conheça a estrutura inicial da Caixa de Ferramentas Terapêuticas TOD: cinco frentes, recursos, guias profissionais e bônus em preparação.",
+          "Acesse recursos e guias profissionais, use os filtros do catálogo e explore os bônus disponíveis na biblioteca.",
       },
       { property: "og:title", content: "TOD | Caixa de Ferramentas Terapêuticas" },
       {
         property: "og:description",
         content:
-          "Uma apresentação provisória da estrutura TOD, com conteúdos em produção e revisão.",
+          "Biblioteca profissional com recursos, guias, filtros e bônus interativo.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -67,7 +67,7 @@ function HomePage() {
         <div className="editorial-grid pointer-events-none absolute inset-0" aria-hidden="true" />
         <div className="relative mx-auto grid w-full max-w-[1280px] items-center gap-10 px-5 py-12 sm:px-8 sm:py-16 lg:grid-cols-[1.02fr_0.98fr] lg:gap-4 lg:px-12 lg:py-20">
           <div className="max-w-[650px]">
-            <StatusBadge>Versão inicial · em produção</StatusBadge>
+            <StatusBadge>Biblioteca profissional</StatusBadge>
             <h1 className="mt-6 font-display text-[2.75rem] font-semibold leading-[0.99] tracking-[-0.055em] text-foreground min-[420px]:text-5xl sm:text-6xl lg:text-[4.6rem]">
               Uma caixa.
               <br />
@@ -92,8 +92,7 @@ function HomePage() {
               </span>
             </h1>
             <p className="mt-8 max-w-[540px] text-base leading-7 text-muted-foreground sm:text-lg sm:leading-8">
-              Conheça a estrutura inicial da Caixa de Ferramentas Terapêuticas TOD: recursos, guias
-              profissionais e bônus em produção e revisão.
+              Acesse os recursos e guias da biblioteca. Filtre por frente, idade, situação e formato; em Bônus, abra o Desafio Freio Rápido.
             </p>
             <div className="mt-8 flex flex-col gap-3 min-[420px]:flex-row">
               <Link
@@ -101,7 +100,7 @@ function HomePage() {
                 search={{}}
                 className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-primary px-6 text-sm font-bold text-primary-foreground shadow-soft transition-transform hover:-translate-y-0.5"
               >
-                Ver estrutura do catálogo
+                Explorar recursos e filtros
                 <ArrowRight className="size-4" aria-hidden="true" />
               </Link>
               <a
@@ -254,11 +253,11 @@ function HomePage() {
           <SectionHeading
             eyebrow="As cinco frentes"
             title="Cada frente tem seu lugar."
-            description="Uma estrutura visual para as cinco frentes oficiais. Os recursos e conteúdos de cada recorte permanecem em preparação."
+            description="Explore as cinco frentes e use cada cartão para filtrar os recursos correspondentes."
             action={
               <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.12em] text-muted-foreground">
                 <Layers3 className="size-4" aria-hidden="true" />
-                Estrutura oficial
+                Filtros do catálogo
               </span>
             }
           />
@@ -284,14 +283,14 @@ function HomePage() {
         <div className="mx-auto w-full max-w-[1280px] px-5 sm:px-8 lg:px-12">
           <SectionHeading
             eyebrow="Bônus"
-            title="Uma estrutura reservada para o que vem depois."
-            description="As coleções têm nomes oficiais e capas próprias; seus conteúdos continuam sujeitos às revisões e à liberação comercial."
+            title="Bônus da biblioteca"
+            description="O Desafio Freio Rápido está disponível para abrir. Os outros cinco bônus ainda não têm conteúdo acessível nesta plataforma."
             action={
               <Link
                 to="/bonus"
                 className="inline-flex items-center gap-2 text-sm font-bold text-foreground underline decoration-coral decoration-2 underline-offset-8"
               >
-                Ver página de bônus
+                Explorar bônus
                 <ArrowRight className="size-4" aria-hidden="true" />
               </Link>
             }
@@ -308,17 +307,16 @@ function HomePage() {
         <div className="mx-auto flex w-full max-w-[1180px] flex-col items-start justify-between gap-6 rounded-[28px] border border-foreground/10 bg-coral-soft p-7 sm:p-10 md:flex-row md:items-center">
           <div className="max-w-2xl">
             <p className="text-xs font-bold uppercase tracking-[0.16em] text-coral-dark">
-              Transparência editorial
+              Comece por aqui
             </p>
             <h2 className="mt-3 font-display text-2xl leading-tight tracking-[-0.03em] text-foreground sm:text-3xl">
-              Nenhum conteúdo terapêutico está liberado nesta versão.
+              Como encontrar o que você precisa
             </h2>
             <p className="mt-3 text-sm leading-6 text-muted-foreground">
-              Esta fundação apresenta somente navegação, estrutura e estados de produção. Não há
-              liberação comercial.
+              Abra Recursos para consultar materiais e filtrar por frente, idade, situação ou formato. Em Guias profissionais, encontre a orientação correspondente; em Bônus, acesse o Desafio Freio Rápido.
             </p>
           </div>
-          <StatusBadge>Conteúdo em revisão</StatusBadge>
+          <StatusBadge>Biblioteca disponível</StatusBadge>
         </div>
       </section>
     </main>

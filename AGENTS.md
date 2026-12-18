@@ -31,7 +31,7 @@ use the editor.
 
 ## Architecture
 
-- TOD uses a static, data-driven editorial shell: route pages in `src/routes`, shared presentation in `src/components`, and official catalog structure in `src/data/toolbox.ts`, with no backend or clinical data flow.
+- TOD uses a data-driven member platform: route pages in `src/routes`, shared presentation in `src/components`, and catalog structure in `src/data`. Commercial access and document delivery run through `src/access`, D1 and private R2. Do not add clinical data collection or automated recommendations.
 
 ## Code conventions
 

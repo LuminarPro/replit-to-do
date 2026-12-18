@@ -26,7 +26,7 @@ export function BonusCard({ bonus }: { bonus: Bonus }) {
         <div className="mt-5 flex items-center justify-between gap-3 border-t border-foreground/10 pt-4">
           {interactive
             ? <StatusBadge className="border-[#DDF0DF] bg-[#DDF0DF] px-2.5 py-1 text-[9px] text-[#365F45]">Interativo · Pronto para sessão</StatusBadge>
-            : <StatusBadge className="border-foreground/10 bg-background px-2.5 py-1 text-[9px]">Conteúdo em revisão</StatusBadge>}
+            : <StatusBadge className="border-foreground/10 bg-background px-2.5 py-1 text-[9px]">Ainda não disponível</StatusBadge>}
           <span className="flex size-9 items-center justify-center rounded-full border border-foreground/15 text-foreground transition-colors group-hover:bg-primary group-hover:text-primary-foreground" aria-hidden="true">
             <ArrowUpRight className="size-4" />
           </span>

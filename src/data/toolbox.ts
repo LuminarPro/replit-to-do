@@ -32,10 +32,10 @@ export interface Bonus {
 }
 
 export const officialMetrics = [
-  { value: 40, label: "recursos", detail: "Catálogo em produção" },
-  { value: 40, label: "guias profissionais", detail: "Conteúdo em revisão" },
-  { value: 5, label: "frentes", detail: "Estrutura oficial" },
-  { value: 6, label: "bônus", detail: "Aguardando aprovação" },
+  { value: 40, label: "recursos", detail: "PDFs na biblioteca" },
+  { value: 40, label: "guias profissionais", detail: "Orientações ligadas aos recursos" },
+  { value: 5, label: "frentes", detail: "Filtros do catálogo" },
+  { value: 6, label: "bônus cadastrados", detail: "1 disponível nesta plataforma" },
 ] as const;
 
 export const moments: Moment[] = [

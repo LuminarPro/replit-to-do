@@ -1,7 +1,7 @@
 # Contexto do projeto
 
 ## Produto e arquitetura
-Biblioteca profissional de recursos terapêuticos para psicólogas que trabalham com crianças de 4 a 12 anos com TOD. Fonte de verdade: catálogo oficial, manifesto de bônus e CONTEXTO-MESTRE. React + TypeScript + TanStack Start/Router + Vite. Repositório `LuminarPro/replit-to-do`, branch `main`, preview Lovable. Não usar Replit nem prompts generativos Lovable. Sem banco, checkout, autenticação ou dados clínicos.
+Biblioteca profissional para psicólogas que trabalham com crianças de 4 a 12 anos com TOD. Fonte de verdade: catálogo oficial e manifesto de bônus. React + TypeScript + TanStack Start/Router + Vite. Repositório `LuminarPro/replit-to-do`, branch `main`, conectado ao Lovable. O acesso comercial usa Wiapy, autenticação por código, D1 para compras/sessões e R2 privado para PDFs e guias. Não coletar dados clínicos nem automatizar recomendações.
 
 ## Identidade visual
 Tokens em `src/styles.css`: creme `#F7F4EC`, superfície `#FFFDF8`, navy `#20384B`, coral `#D77B69`; cinco cores terapêuticas oficiais. DM Sans e Newsreader. Sidebar desktop e drawer responsivo existentes.
@@ -16,7 +16,7 @@ Tokens em `src/styles.css`: creme `#F7F4EC`, superfície `#FFFDF8`, navy `#20384
 
 ## Relações ausentes e segurança
 O catálogo não associa recursos individuais a Antes/Durante/Depois nem define modo de uso/preenchimento por recurso. Não inventar relações. Situações são atalhos de catálogo, nunca recomendações clínicas.
-Arquivos integrais dependem de storage privado e autorização server-side não configurados. Não incluir PDFs, guias integrais, baralhos completos, vídeos protegidos, credenciais ou dados clínicos. Bônus e demonstrações seguem sujeitos a revisão. Não publicar comercialmente nem configurar serviço pago.
+PDFs e guias integrais são entregues pelo bucket privado R2 após verificação de sessão e permissão no D1. O Plano Completo concede acesso à biblioteca atual; o Plano Básico tem entrega independente. O Desafio Freio Rápido é o único bônus acessível nesta plataforma no estado verificado em 18/12/2026; os outros cinco bônus estão apenas listados e não têm conteúdo vinculado aqui. Nunca incluir PDFs, guias integrais, credenciais ou dados clínicos em assets públicos.
 
 ## Validação e checkpoint
 Scripts: `bun run typecheck`, `bun run lint`, `bun run build`, `bun run test`. A inspeção visual deve cobrir 1440, 1280, 1024, 768, 390 e 360 px. Não marcar build/test/visual como concluído sem execução e inspeção. Stage 03 parcial: prévias, catálogo filtrável, detalhe via query e biblioteca de guias associada. Commits aditivos; não reescrever histórico.
@@ -90,3 +90,11 @@ Scripts: `bun run typecheck`, `bun run lint`, `bun run build`, `bun run test`. A
 - Classificação etária aprovada preservada. A oferta permanece em 40 recursos; não há Momentos Interativos REC41–45 cadastrados nesta revisão.
 
 - Correção de catalogação durante o teste: REC-33 a REC-40 usam agora o nome canônico da quinta frente, “Engajamento e vínculo”, igual ao filtro oficial. Essa correção evita resultados vazios ao combinar frente com modalidade.
+
+
+## Estado atual da disponibilidade (verificado em 18/12/2026)
+- Conferidos o `main` do GitHub e o Worker `caixatod`: versão 80 recebeu 100% do tráfego na última implantação consultada.
+- A rota de acesso comercial exige compra/permissão e sessão; documentos usam `/api/documentos` protegido e armazenamento privado R2. A biblioteca mostra 40 recursos e 40 guias no catálogo, acessíveis a quem tem o Plano Completo.
+- O Plano Básico não concede acesso à biblioteca; sua entrega permanece independente.
+- O B06, Desafio Freio Rápido, tem rota e experiência interativa; B01–B05 aparecem no catálogo, mas seus cartões não apontam para documentos ou experiências próprias e não estão disponíveis nesta plataforma.
+- Esta verificação confirmou código e implantação, não testou individualmente cada documento numa conta compradora nem substitui auditoria dos painéis Wiapy/Brevo/Cloudflare. As notas históricas deste arquivo descrevem estados anteriores; este bloco e as seções atualizadas acima registram o estado atual verificado.
